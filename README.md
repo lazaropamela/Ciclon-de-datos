@@ -52,7 +52,9 @@ python extraer_fuentes.py --salida datos/evidencia_actual.json
 ```text
 ambientia-coafina-2026/
 ├── README.md                              # Guía principal de entrega (este archivo)
-├── LICENSE                                # Licencia MIT para el código propio
+├── LICENSE                                # Licencia MIT (solo código propio)
+├── ATRIBUCIONES_Y_LICENCIAS.md            # Trazabilidad completa GeoNames + BasinATLAS v1.0 (CC BY 4.0 / ODbL 1.0)
+├── licencias/                             # Respaldos oficiales de licencias GeoNames + BasinATLAS + ODbL 1.0
 ├── .gitignore                             # Exclusión de cachés, CSVs pesados y artefactos regenerables
 ├── web/                                   # Interfaz web oficial (Node.js + HTML/CSS/JS vanilla)
 │   ├── index.html, app.js, map.js         # Explorador interactivo, selector y cartografía LAC
@@ -99,22 +101,26 @@ ambientia-coafina-2026/
 
 ## Fuentes de datos, licencias y atribución
 
-El código propio de este repositorio se distribuye bajo **[MIT License](LICENSE)**. Los conjuntos de datos y recursos de terceros **conservan sus licencias originales** y sus archivos de atribución intactos:
+El código propio de este repositorio se distribuye bajo **[MIT License](LICENSE)**. Los conjuntos de datos de terceros **conservan sus licencias originales** y sus respaldos oficiales se encuentran en [`licencias/`](licencias/) y en el registro maestro **[`ATRIBUCIONES_Y_LICENCIAS.md`](ATRIBUCIONES_Y_LICENCIAS.md)**. El modelo (`model/`) y la aplicación web (`web/`) operan exclusivamente con **GeoNames + BasinATLAS v1.0**.
+
+> **Cumplimiento de ODbL 1.0:** Las bases derivadas publicadas que contienen o derivan de columnas `ODbL 1.0` ([`data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip`](data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip) y [`model/resultados/resumen_perfiles_clusters.csv`](model/resultados/resumen_perfiles_clusters.csv)) se comparten públicamente bajo **ODbL 1.0** con acceso directo, atribución completa y registro exacto de columnas y transformaciones en [`ATRIBUCIONES_Y_LICENCIAS.md`](ATRIBUCIONES_Y_LICENCIAS.md). Esto **no** afecta la licencia **MIT** del código fuente.
 
 | Recurso | Contenido y época | Licencia | Ubicación / Referencia |
 |---|---|---|---|
-| **BasinATLAS v1.0 (HydroATLAS)** | 56 variables / 281 atributos por subcuenca nivel 12 (compilación 2019; clima 1950–2000; bosque 2000; huella 1993–2009). | **CC BY 4.0** | [data/basinatlas/README.md](data/basinatlas/README.md) · Linke et al. (2019) |
-| **SoilGrids1km** *(en BasinATLAS)* | Textura edáfica (`suelo_arcilla`, `suelo_arena`, compilación 2014). | **ODbL 1.0** | [data/basinatlas/glosario_basinatlas_v10.csv](data/basinatlas/glosario_basinatlas_v10.csv) · Hengl et al. (2014) |
-| **GeoNames (`cities500`)** | 32,871 localidades de LAC + ancla Villa Yacanto (corte 2026). | **CC BY 4.0** | [data/kit_ambientia/licencias/GeoNames_README.txt](data/kit_ambientia/licencias/GeoNames_README.txt) |
-| **Natural Earth** | Cartografía base continental adaptada al mapa de la app. | **Dominio público** | [web/assets/maps/natural-earth-lac.json](web/assets/maps/natural-earth-lac.json) |
-| **CHELSA v2.1 & GHSL** | Climatología estacional y población/superficie construida (2000–2025). | **CC BY 4.0** | [data/externos/](data/externos/) · [data/kit_ambientia/licencias/](data/kit_ambientia/licencias/) |
-| **Kit de la retadora (AmbientIA)** | Muestras Climate TRACE, GeoBoundaries, metadatos y manifiesto SHA-256. | Mixta (ver kit) | [data/kit_ambientia/CONDICIONES_DEL_KIT.txt](data/kit_ambientia/CONDICIONES_DEL_KIT.txt) · [ATRIBUCIONES](data/kit_ambientia/ATRIBUCIONES_DE_LAS_COPIAS.md) |
+| **BasinATLAS v1.0 (HydroATLAS)** | 56 variables / 281 atributos por subcuenca nivel 12 (`271` cols ambientales + `17` base bajo CC BY 4.0; clima 1950–2000; hidrología 1971–2000; bosque 2000; huella 1993–2009). | **CC BY 4.0** | [licencias/HydroATLAS_metadata.json](licencias/HydroATLAS_metadata.json) · [data/basinatlas/README.md](data/basinatlas/README.md) · Linke et al. (2019) |
+| **SoilGrids1km** *(en BasinATLAS, `S01–S04`)* | Textura y carbono orgánico del suelo (`8` cols en el `.zip`; `3` usadas en Capa 1: `suelo_arcilla_subcuenca_pct`, `suelo_arena_subcuenca_pct`, `carbono_organico_suelo_subcuenca_t_ha`; compilación 2014). | **ODbL 1.0** | [licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt](licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt) · [ATRIBUCIONES_Y_LICENCIAS.md](ATRIBUCIONES_Y_LICENCIAS.md) · Hengl et al. (2014) |
+| **GRIP v4** *(en BasinATLAS, `A05`)* | Densidad vial (`2` cols en el `.zip`: `densidad_vial_subcuenca_m_km2`, `densidad_vial_aguas_arriba_m_km2`; no usadas en `model/` ni `web/`; 1997–2018). | **ODbL 1.0** | [licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt](licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt) · Meijer et al. (2018) |
+| **GeoNames (`cities500`)** | 32,871 localidades de LAC + ancla Villa Yacanto `3832594` (corte 2026-11-22). | **CC BY 4.0** | [licencias/GeoNames_README.txt](licencias/GeoNames_README.txt) · [licencias/CC_BY_4.0_REFERENCIA.txt](licencias/CC_BY_4.0_REFERENCIA.txt) |
+| **Natural Earth** | Cartografía base continental adaptada al mapa de la app (`1:110m`). | **Dominio público** | [web/assets/maps/natural-earth-lac.json](web/assets/maps/natural-earth-lac.json) |
+| **Kit de la retadora (AmbientIA)** | Muestras Climate TRACE, GeoBoundaries, metadatos y manifiesto SHA-256 (conservado intacto). | Mixta (ver kit) | [data/kit_ambientia/CONDICIONES_DEL_KIT.txt](data/kit_ambientia/CONDICIONES_DEL_KIT.txt) · [ATRIBUCIONES](data/kit_ambientia/ATRIBUCIONES_DE_LAS_COPIAS.md) |
 | **Evidencia pública abierta** | GCBA (`CC BY 2.5 AR`), Banco Mundial (`CC BY 4.0`), Open UNDP (`CC BY 3.0 IGO`). | Abierta (ver ficha) | [evidence/README.md](evidence/README.md) |
+| **Insumos auxiliares (`data/externos/`)** | Capas complementarias archivadas (no usadas por `model/` ni `web/`). | CC BY 4.0 (ver origen) | [data/externos/](data/externos/) |
 
 ---
 
 ## Documentación por módulo
 
+- **Licencias, atribución y trazabilidad de columnas (`GeoNames` + `BasinATLAS v1.0`):** [ATRIBUCIONES_Y_LICENCIAS.md](ATRIBUCIONES_Y_LICENCIAS.md) · [licencias/README.md](licencias/README.md)
 - **Aplicación web oficial:** [web/README.md](web/README.md)
 - **Modelo estadístico y ficha metodológica:** [model/README.md](model/README.md) · [model/FICHA_METODOLOGICA.md](model/FICHA_METODOLOGICA.md)
 - **Extracción y diccionario BasinATLAS:** [data/basinatlas/README.md](data/basinatlas/README.md)

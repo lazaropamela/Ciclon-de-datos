@@ -15,8 +15,8 @@
 
 | Componente | Especificación | Periodo / Época | Licencia y atribución |
 |---|---|---|---|
-| **Unidad espacial** | Subcuenca **BasinATLAS v1.0 nivel 12** (`HYBAS_ID`, entero `int64`) | Compilación 2019 (insumos mixtos: clima 1950–2000 / 1970–2000; bosque año 2000; huella humana 1993 y 2009) | **CC BY 4.0** (Linke et al., 2019; algunas capas ODbL). |
-| **Localidades** | **GeoNames (`cities500` LAC + ancla Villa Yacanto `3832594`)** | Corte 2026 | **CC BY 4.0** (GeoNames). |
+| **Unidad espacial** | Subcuenca **BasinATLAS v1.0 nivel 12** (`HYBAS_ID`, entero `int64`) | Compilación 2019 (insumos mixtos: clima 1950–2000; hidrología 1971–2000; bosque año 2000; huella humana 1993 y 2009; SoilGrids1km 2014) | **CC BY 4.0** (Linke et al., 2019) y **ODbL 1.0** en las 3 variables de SoilGrids1km usadas en Capa 1 (`suelo_arcilla`, `suelo_arena`, `carbono_organico_suelo`; Hengl et al., 2014). Ver [`../ATRIBUCIONES_Y_LICENCIAS.md`](../ATRIBUCIONES_Y_LICENCIAS.md). |
+| **Localidades** | **GeoNames (`cities500` LAC + ancla Villa Yacanto `3832594`)** | Corte 2026-11-22 | **CC BY 4.0** (GeoNames; [`../licencias/GeoNames_README.txt`](../licencias/GeoNames_README.txt)). |
 | **Cobertura verificada** | `32,872` filas originales → `16` excluidas por no intersectar polígono (`sin_poligono_costa_o_isla`) y `2` por nulos en variables de suelo → **`32,854` comunidades válidas (`99.95%`)** en **`16,904` subcuencas únicas** de `48` países/territorios (`51` subcuencas transfronterizas). | — | Política estricta de nulos: nunca se imputa `0`. |
 
 ---

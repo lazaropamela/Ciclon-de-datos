@@ -50,7 +50,7 @@ DATA/
     ├── ambientia_lac_comunidades_basinatlas_v10.csv    # Dataset limpio único (57,56 MB; en Git usar .zip de 12,42 MB)
     ├── glosario_basinatlas_v10.csv                     # Diccionario maestro 1:1 (298 filas · 164,2 KB)
     ├── leyendas/
-    │   └── HydroATLAS_v10_Legends.xlsx                 # [VERIFICAR: copiar desde BasinAtlas_v10/ si se versiona aquí]
+    │   └── HydroATLAS_v10_Legends.xlsx                 # Leyendas oficiales de códigos categóricos (11 hojas)
     ├── scripts/
     │   └── extraer_basinatlas_lac.py                   # [VERIFICAR: unificar construir_csv_unico_lac.py + renombrado con rutas relativas]
     └── raw/                                            # En .gitignore (no subir a GitHub)
@@ -269,9 +269,9 @@ El dataset contiene **315 columnas totales**:
 - **Fuentes y citas obligatorias:**
   - **HydroATLAS / BasinATLAS v1.0** (`https://doi.org/10.6084/m9.figshare.9890531`): Linke, S., Lehner, B., Ouellet Dallaire, C., et al. (2019). *Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution*. Scientific Data 6: 283. `https://doi.org/10.1038/s41597-019-0300-6`. *(Citar también la fuente primaria de cada variable usada, registrada en `glosario_basinatlas_v10.csv` → columna `cita_primaria`.)*
   - **GeoNames (`cities500` + registro `3832594`):** `https://download.geonames.org/export/dump/cities500.zip` — **CC BY 4.0**.
-- **Licencias por columna (crucial para redistribución abierta):**
-  - **271 columnas ambientales + 17 base:** **CC BY 4.0**.
-  - **10 columnas ambientales bajo `ODbL 1.0`:** `suelo_arcilla_*`, `suelo_limo_*`, `suelo_arena_*`, `carbono_organico_suelo_*` (SoilGrids1km) y `densidad_vial_*` (GRIP v4). Si se redistribuye una base derivada con estas 10 columnas, cumplir atribución y compartición de derivados según `ODbL 1.0`.
+- **Licencias por columna y cumplimiento de derivados (`ATRIBUCIONES_Y_LICENCIAS.md`):**
+  - **271 columnas ambientales + 17 base:** **CC BY 4.0** (respaldo oficial en [`../../licencias/HydroATLAS_metadata.json`](../../licencias/HydroATLAS_metadata.json) y [`../../licencias/GeoNames_README.txt`](../../licencias/GeoNames_README.txt)).
+  - **10 columnas ambientales bajo `ODbL 1.0`:** `suelo_arcilla_*`, `suelo_limo_*`, `suelo_arena_*`, `carbono_organico_suelo_*` (SoilGrids1km, Hengl et al., 2014) y `densidad_vial_*` (GRIP v4, Meijer et al., 2018). Debido a que `ambientia_lac_comunidades_basinatlas_v10.zip` conserva estas 10 columnas, esta base de datos derivada se distribuye abiertamente bajo **`ODbL 1.0`** (acceso directo en el repositorio, atribución completa y registro de transformaciones en [`../../ATRIBUCIONES_Y_LICENCIAS.md`](../../ATRIBUCIONES_Y_LICENCIAS.md) y [`../../licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt`](../../licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt)). El código fuente del repositorio permanece separado bajo **MIT License**.
 - **Resumen de transformaciones ya aplicadas (NO repetir al cargar el CSV):**
   1. Reemplazo de `-9999` (global) y `-999` (`tmp_dc_*`) por `NaN`.
   2. Escalado oficial aplicado: `÷10` (`lka_pc_*`, `dor_pc_pva`, `slp_dg_*`, `tmp_dc_*`, `hft_ix_*`), `÷100` (`ari_ix_*`, `cmi_ix_*`, `nli_ix_*`), `÷1000` (`hdi_ix_sav`) y `×1000` (`pop_ct_*`).
@@ -316,5 +316,5 @@ El dataset contiene **315 columnas totales**:
 - [ ] **Agregar suite de pruebas de calidad (`tests/test_dataset.py`):** verificar automáticamente cero `-9999`, rangos físicos plausibles (`-10 °C` a `40 °C`, porcentajes `0–100 %`, IDH `0–1`), ausencia de duplicados en `id_localidad` y consistencia 1:1 con `glosario_basinatlas_v10.csv`.
 - [ ] **Integrar las fuentes complementarias modernas:** unir por `id_localidad` con `ghsl_latam_caribe.csv` (expansión urbana y población 2000–2020), `AmbientIA_CHELSA_Estacional.csv`, ESA WorldCover 2021 y Global Forest Change v1.13.
 - [ ] **Exportar artefactos optimizados para analítica:** generar versión `.parquet` (~10 MB) y base `.sqlite` / DuckDB indexada por `codigo_pais` e `id_subcuenca`.
-- [ ] **Confirmar política de licencias para `ODbL 1.0`:** decidir en el equipo si las 10 columnas de suelos/vías entran en el modelo final (cumpliendo `ODbL 1.0` en derivados) o si el MVP se restringe exclusivamente a las 271 columnas `CC BY 4.0`.
+- [x] **Confirmar política de licencias para `ODbL 1.0`:** definido y documentado en [`../../ATRIBUCIONES_Y_LICENCIAS.md`](../../ATRIBUCIONES_Y_LICENCIAS.md) y [`../../licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt`](../../licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt): Capa 1 utiliza 3 columnas de SoilGrids1km (`suelo_arcilla_subcuenca_pct`, `suelo_arena_subcuenca_pct`, `carbono_organico_suelo_subcuenca_t_ha`), el `.zip` maestro conserva las 10 columnas ODbL 1.0 y las bases derivadas se comparten abiertamente bajo `ODbL 1.0` manteniendo el código bajo `MIT`.
 - [ ] **Automatizar validación en CI (GitHub Actions):** correr verificación de esquema, checksums SHA-256 y diccionario en cada Pull Request.
