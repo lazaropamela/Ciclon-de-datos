@@ -1,0 +1,67 @@
+REFERENCIA DE LICENCIA — CREATIVE COMMONS ATTRIBUTION 4.0 INTERNATIONAL (CC BY 4.0)
+Proyecto: AmbientIA · Reto 05 · CoAfina 2026
+Alcance: GeoNames (cities500 + registro 3832594) y 288 columnas CC BY 4.0 de BasinATLAS v1.0
+Última verificación documental: 2026-11-28
+
+================================================================================
+1. LICENCIA OFICIAL
+================================================================================
+Nombre completo : Creative Commons Attribution 4.0 International (CC BY 4.0)
+Resumen oficial : https://creativecommons.org/licenses/by/4.0/
+Texto legal     : https://creativecommons.org/licenses/by/4.0/legalcode
+
+================================================================================
+2. FUENTES ACTIVAS BAJO CC BY 4.0 EN EL NÚCLEO DEL PROYECTO
+================================================================================
+
+  A) GeoNames Geographical Database (cities500 + ancla Villa Yacanto 3832594)
+     Fuente oficial   : https://download.geonames.org/export/dump/cities500.zip
+                        https://www.geonames.org/export/
+     Respaldo local   : licencias/GeoNames_README.txt
+     Fecha de corte   : 2026-11-22 (kit oficial AmbientIA) + ancla 3832594 verificada
+     Cobertura        : 32,871 localidades de LAC (50 países/territorios) + Villa Yacanto (AR)
+     Atribución       : GeoNames Geographical Database (https://www.geonames.org/),
+                        licenciado bajo CC BY 4.0.
+
+  B) BasinATLAS v1.0 (HydroATLAS v1.0) — 17 columnas base + 271 columnas ambientales
+     Fuente oficial   : https://doi.org/10.6084/m9.figshare.9890531.v1
+                        https://www.hydrosheds.org/hydroatlas
+     Respaldo local   : licencias/HydroATLAS_metadata.json
+     Versión y fecha  : v1.0 (publicación Figshare 2019-12-07; metadatos 2023-05-30)
+     Citación dataset : Lehner, B., Linke, S., & Thieme, M. (2019). HydroATLAS
+                        version 1.0. figshare. Dataset.
+                        https://doi.org/10.6084/m9.figshare.9890531.v1
+     Citación artículo: Linke, S., Lehner, B., Ouellet Dallaire, C., et al. (2019).
+                        Global hydro-environmental sub-basin and river reach
+                        characteristics at high spatial resolution. Scientific Data,
+                        6, 283. https://doi.org/10.1038/s41597-019-0300-6
+     Nota importante  : 5 variables (10 columnas) dentro de BasinATLAS v1.0 poseen
+                        licencia ODbL v1.0 (SoilGrids1km y GRIP v4) y se documentan
+                        por separado en licencias/ODbL_1.0_AVISO_Y_CONDICIONES.txt.
+
+================================================================================
+3. INDICACIÓN DE CAMBIOS REALIZADOS (REQUISITO DE CC BY 4.0 SECCIÓN 3.a.1.B)
+================================================================================
+Sobre los insumos originales de GeoNames y BasinATLAS v1.0 se realizaron y
+documentaron las siguientes modificaciones auditables:
+
+  1. Selección geográfica a 50 países y territorios de América Latina y el Caribe
+     (sin alterar las coordenadas WGS84 EPSG:4326 originales de GeoNames) e
+     incorporación trazada de la localidad ancla Villa Yacanto (geonameid 3832594).
+  2. Unión espacial punto-en-polígono contra BasinATLAS_v10_lev12 (desempate en
+     bordes por menor SUB_AREA; 16 puntos costeros/insulares marcados como
+     sin_poligono_costa_o_isla con valores NaN).
+  3. Reemplazo de valores centinela (-9999 global y -999 en temperatura) por NaN
+     sin imputar ceros.
+  4. Aplicación de los 10 factores de conversión oficiales del catálogo de
+     BasinATLAS v1.0 (÷10, ÷100, ÷1000 y ×1000) para expresar todas las variables
+     en unidades físicas reales.
+  5. Renombrado 1:1 de encabezados a español snake_case (mapeado íntegro en
+     data/basinatlas/glosario_basinatlas_v10.csv) y decodificación de etiquetas
+     desde data/basinatlas/leyendas/HydroATLAS_v10_Legends.xlsx.
+  6. Derivación en model/config_variables.py de 5 indicadores auditables
+     (amplitud_termica_anual_c, estacionalidad_lluvia_cv, meses_deficit_hidrico,
+     cambio_huella_humana_93_09 y manglar_subcuenca_pct) y transformaciones
+     estadísticas reproducibles (Yeo-Johnson/PCA en Capa 1; log1p y P1-P99 en Capa 2).
+
+Detalle columna por columna en ../ATRIBUCIONES_Y_LICENCIAS.md.

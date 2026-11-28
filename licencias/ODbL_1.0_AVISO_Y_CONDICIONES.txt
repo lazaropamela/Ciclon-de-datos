@@ -1,0 +1,96 @@
+AVISO DE LICENCIA Y CUMPLIMIENTO — OPEN DATABASE LICENSE (ODbL) v1.0
+Proyecto: AmbientIA · Reto 05 · CoAfina 2026
+Alcance: Columnas edáficas (SoilGrids1km) y de densidad vial (GRIP v4) integradas en BasinATLAS v1.0
+Última verificación documental: 2026-11-28
+
+================================================================================
+1. LICENCIA OFICIAL
+================================================================================
+Nombre completo : Open Data Commons Open Database License (ODbL) v1.0
+Resumen oficial : https://opendatacommons.org/licenses/odbl/1-0/
+Texto legal     : https://opendatacommons.org/licenses/odbl/1.0/
+
+================================================================================
+2. FUENTES PRIMARIAS BAJO ODbL v1.0 DENTRO DE BasinATLAS v1.0
+================================================================================
+Dentro de las 56 variables (281 atributos hidroambientales) de BasinATLAS v1.0
+(DOI: 10.6084/m9.figshare.9890531.v1; Linke et al., 2019), el catálogo oficial
+(BasinATLAS_Catalog_v10.pdf) declara bajo ODbL v1.0 exactamente 5 variables
+(10 columnas), extraídas de dos fuentes primarias:
+
+  A) SoilGrids1km (0-5 cm de suelo superficial, resolución nativa 30 arc-seg ~1 km)
+     Variables : S01 (arcilla), S02 (limo), S03 (arena), S04 (carbono orgánico)
+     Columnas originales (.gdb) -> Columnas estandarizadas (CSV maestro):
+       1. cly_pc_sav -> suelo_arcilla_subcuenca_pct              [USADA en model/ Capa 1]
+       2. cly_pc_uav -> suelo_arcilla_aguas_arriba_pct           [Solo en dataset maestro]
+       3. slt_pc_sav -> suelo_limo_subcuenca_pct                 [Solo en dataset maestro]
+       4. slt_pc_uav -> suelo_limo_aguas_arriba_pct              [Solo en dataset maestro]
+       5. snd_pc_sav -> suelo_arena_subcuenca_pct                [USADA en model/ Capa 1]
+       6. snd_pc_uav -> suelo_arena_aguas_arriba_pct             [Solo en dataset maestro]
+       7. soc_th_sav -> carbono_organico_suelo_subcuenca_t_ha    [USADA en model/ Capa 1]
+       8. soc_th_uav -> carbono_organico_suelo_aguas_arriba_t_ha [Solo en dataset maestro]
+     Cita oficial:
+       Hengl, T., de Jesus, J.M., MacMillan, R.A., Batjes, N.H., Heuvelink, G.B.,
+       Ribeiro, E., Samuel-Rosa, A., Kempen, B., Leenaars, J., Walsh, M., &
+       Gonzalez, M.R. (2014). SoilGrids1km — Global Soil Information Based on
+       Automated Mapping. PLoS ONE, 9(8), e105992.
+       DOI: https://doi.org/10.1371/journal.pone.0105992
+       Sitio web oficial: http://isric.org/explore/soilgrids
+
+  B) Global Roads Inventory Project (GRIP) v4 (todos los tipos viales, 5 arc-min ~10 km)
+     Variable  : A05 (densidad vial)
+     Columnas originales (.gdb) -> Columnas estandarizadas (CSV maestro):
+       9.  rdd_mk_sav -> densidad_vial_subcuenca_m_km2           [Solo en dataset maestro]
+       10. rdd_mk_uav -> densidad_vial_aguas_arriba_m_km2        [Solo en dataset maestro]
+     Cita oficial:
+       Meijer, J.R., Huijbregts, M.A.J., Schotten, K.C.G.J., & Schipper, A.M. (2018).
+       Global patterns of current and future road infrastructure. Environmental
+       Research Letters, 13, 064006.
+       DOI: https://doi.org/10.1088/1748-9326/aabd42
+       Sitio web oficial: https://www.globio.info/download-grip-dataset
+
+  Compendio integrador (también citado obligatoriamente):
+    Linke, S., Lehner, B., Ouellet Dallaire, C., Ariwi, J., Grill, G., Anand, M.,
+    Beames, P., Burchard-Levine, V., Maxwell, S., Moidu, H., Tan, F., & Thieme, M.
+    (2019). Global hydro-environmental sub-basin and river reach characteristics at
+    high spatial resolution. Scientific Data, 6, 283.
+    DOI: https://doi.org/10.1038/s41597-019-0300-6
+
+================================================================================
+3. BASES DERIVADAS PUBLICADAS EN ESTE REPOSITORIO BAJO ODbL v1.0
+================================================================================
+En cumplimiento de las obligaciones de ODbL v1.0 (Atribución, Compartir Igual /
+Share-Alike y Acceso Abierto sin restricciones técnicas):
+
+  1. data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip
+     (contiene ambientia_lac_comunidades_basinatlas_v10.csv, 32,872 filas x 315 cols,
+     incluyendo las 10 columnas ODbL v1.0 de SoilGrids1km y GRIP v4):
+     -> Se distribuye públicamente en este repositorio bajo ODbL v1.0, con acceso
+        directo, abierto y sin DRM, conservando atribución íntegra a SoilGrids1km
+        (Hengl et al., 2014), GRIP v4 (Meijer et al., 2018), BasinATLAS v1.0
+        (Linke et al., 2019, CC BY 4.0) y GeoNames (CC BY 4.0).
+
+  2. model/resultados/resumen_perfiles_clusters.csv
+     (y las tablas completas comunidades_tipologia_v2.csv y subcuencas_tipologia_v2.csv
+     regenerables mediante model/01_tipologia_subcuencas.py):
+     -> Incorporan o derivan directamente de las 3 columnas SoilGrids1km usadas en
+        Capa 1 (suelo_arcilla_subcuenca_pct, suelo_arena_subcuenca_pct y
+        carbono_organico_suelo_subcuenca_t_ha). Se comparten bajo ODbL v1.0 con
+        trazabilidad completa de columnas y transformaciones en
+        ../ATRIBUCIONES_Y_LICENCIAS.md.
+
+  3. web/data/ambientia-v2.json y resultados de Capa 2 (gemelas_casos_referencia.csv,
+     gemelas_mejor_por_pais.csv):
+     -> Los 5 lentes de similitud de Gower (LENTES_AMBIENTIA) y los 21 indicadores
+        mostrados en la interfaz web utilizan 0 columnas ODbL v1.0 (100% CC BY 4.0).
+        No obstante, incluyen la etiqueta de tipología (typology_v2) asignada por
+        Capa 1, por lo que conservan atribución explícita a BasinATLAS v1.0,
+        SoilGrids1km y GeoNames y se entregan con acceso abierto en este repositorio.
+
+================================================================================
+4. SEPARACIÓN ESTRICTA ENTRE LICENCIA DE DATOS Y LICENCIA DE CÓDIGO
+================================================================================
+La licencia ODbL v1.0 aplica EXCLUSIVAMENTE a las bases de datos derivadas que
+incorporan o dependen de columnas ODbL v1.0. El código fuente propio de este
+repositorio (scripts Python en model/, interfaz web en web/ y utilidades) se
+mantiene licenciado por separado bajo MIT License (ver ../LICENSE).
