@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="description" content="Explora semejanzas y diferencias ambientales entre comunidades de América Latina y el Caribe.">
+  <title>AmbientIA · Explorador ambiental</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="map.css">
+  <script src="map.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-screen="home">
+  <a class="skip-link" id="skip-link" href="#hero-heading">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="brand" href="#hero" data-screen-link="home" aria-label="AmbientIA, inicio" aria-current="page">
+        <svg class="brand-mark" aria-hidden="true" viewBox="0 0 70 24" fill="none"><path d="M2 21c10-2 20-17 29-17 8 0 11 8 18 8 5 0 6-4 10-2l9 8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span>AmbientIA</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-action nav-current" id="explorer-link" href="#explorer" data-screen-link="explorer">Explorar</a>
+        <button class="nav-action" id="sources-open" type="button">Fuentes y método</button>
+        <button class="nav-action" id="guide-open" type="button">Guía</button>
+      </nav>
+    </div>
+  </header>
+  <div class="status-banner" id="status" role="status" hidden></div>
+  <main>
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-heading" tabindex="-1">Encuentra comunidades con un entorno parecido</h1>
+          <p class="lead">Compara el clima, el relieve y el agua en América Latina y el Caribe.</p>
+          <div class="hero-field">
+            <label for="hero-select">Elige una comunidad</label>
+            <div class="hero-control">
+              <div class="select-wrap">
+                <select id="hero-select" disabled>
+                  <option value="">Cargando comunidades…</option>
+                </select>
+              </div>
+              <button class="button primary" id="hero-search" type="button" disabled>Ver comunidades parecidas</button>
+            </div>
+          </div>
+          <div class="example-links" aria-label="Comunidades de ejemplo">
+            <span>Ejemplos</span>
+            <button type="button" data-example="pe-3939459" disabled>Huancayo</button>
+            <button type="button" data-example="ar-3832594" disabled>Villa Yacanto</button>
+          </div>
+        </div>
+        <section class="map-card hero-map-card" aria-labelledby="hero-map-title">
+          <div class="map-card-heading">
+            <h2 id="hero-map-title">Mapa de comunidades</h2>
+            <span class="map-count" id="hero-count" hidden></span>
+          </div>
+          <div class="map-frame hero-map" id="hero-map" aria-label="Mapa de comunidades de América Latina y el Caribe">
+            <p class="map-loading">Cargando el mapa…</p>
+          </div>
+          <p class="map-instruction">Selecciona un punto o usa el selector.</p>
+        </section>
+      </div>
+      <a href="#explorer" class="explore-link" data-screen-link="explorer">Explorar el mapa <span aria-hidden="true">→</span></a>
+    </section>
+    <section id="explorer" class="workspace" aria-labelledby="workspace-heading" hidden>
+      <header class="workspace-banner">
+        <div class="shell workspace-banner-inner">
+          <a class="home-back" id="home-back" href="#hero" data-screen-link="home">Volver al inicio</a>
+          <h2 id="workspace-heading" tabindex="-1">Explorar comunidades</h2>
+        </div>
+      </header>
+      <div class="workspace-toolbar">
+        <div class="shell toolbar-layout">
+          <button class="button secondary workspace-back" id="workspace-back" type="button" hidden>Volver a coincidencias</button>
+          <div class="toolbar-field">
+            <label for="origin-select">Comunidad de origen</label>
+            <div class="select-wrap">
+              <select id="origin-select" disabled>
+                <option value="">Cargando comunidades…</option>
+              </select>
+            </div>
+          </div>
+          <div id="lens-control" class="toolbar-field lens-control" hidden>
+            <label for="lens-select">Enfoque</label>
+            <div class="select-wrap"><select id="lens-select" aria-describedby="lens-help"></select></div>
+            <span class="sr-only" id="lens-help">El enfoque determina qué indicadores tienen más peso.</span>
+          </div>
+          <button class="button primary" type="button" id="workspace-search" disabled>Ver comunidades parecidas</button>
+        </div>
+      </div>
+      <div class="shell workspace-content">
+        <div id="view-tabs" class="view-tabs" role="group" aria-label="Vista de coincidencias" hidden>
+          <button id="tab-results" type="button" aria-pressed="true" aria-controls="workspace-panel">Resultados</button>
+          <button id="tab-map" type="button" aria-pressed="false" aria-controls="workspace-map-pane">Mapa</button>
+        </div>
+        <div class="workspace-grid" id="workspace-grid" data-view="profile" data-mobile="results">
+          <section class="map-card workspace-map-pane" id="workspace-map-pane" aria-labelledby="workspace-map-title">
+            <div class="map-card-heading">
+              <h3 id="workspace-map-title">Mapa de comunidades</h3>
+              <span class="map-count" id="workspace-count" hidden></span>
+            </div>
+            <div class="map-frame workspace-map" id="workspace-map" aria-label="Mapa del explorador">
+              <p class="map-loading">Cargando el mapa…</p>
+            </div>
+            <p class="map-instruction" id="workspace-map-instruction">Elige un punto del mapa o usa el selector.</p>
+          </section>
+          <section id="workspace-panel" class="workspace-panel" aria-label="Información de las comunidades" aria-live="polite">
+            <div class="empty-state">
+              <h3 class="panel-title">Elige un punto de partida</h3>
+              <p>Selecciona una comunidad para consultar su perfil ambiental.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="workspace-footer" hidden>
+    <div class="shell footer-layout">
+      <span>AmbientIA · CoAfina</span>
+      <span>Exploración ambiental con datos de subcuenca</span>
+    </div>
+  </footer>
+  <dialog class="info-dialog" id="sources" aria-labelledby="sources-title">
+    <div class="dialog-top">
+      <h2 id="sources-title">Fuentes y método</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Cerrar fuentes y método">×</button></form>
+    </div>
+    <div class="dialog-content" id="sources-content"></div>
+  </dialog>
+  <dialog class="info-dialog" id="guide" aria-labelledby="guide-title">
+    <div class="dialog-top">
+      <h2 id="guide-title">Guía de AmbientIA</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Cerrar guía">×</button></form>
+    </div>
+    <div class="dialog-content" id="guide-content"></div>
+  </dialog>
+  <noscript><p class="noscript">Activa JavaScript para consultar el mapa y las comparaciones de AmbientIA.</p></noscript>
+</body>
+</html>

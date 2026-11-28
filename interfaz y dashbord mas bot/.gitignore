@@ -1,0 +1,9 @@
+/verificacion/
+/capturas/
+/capturas_verificacion/
+/maquetas/
+/node_modules/
+/.wrangler/
+.env
+.env.*
+*.log
