@@ -1,0 +1,1909 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hallazgos ambientales | AmbientIA · CoAfina 2026</title>
+  <style>
+:root {
+  --paper:#f7f6ef;
+  --ink:#18372f;
+  --muted:#4e625b;
+  --green:#195544;
+  --mint:#e5f1e5;
+  --line:#cbd2c5;
+  --ochre:#8c4c15;
+  --amber:#fbefdc;
+  --gray:#edf0ec;
+  --white:#fffefa;
+  --serif:"Source Serif 4","PT Serif",Georgia,serif;
+  --sans:"Inter","Segoe UI",system-ui,sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.52 var(--sans)
+}
+a {
+  color:var(--green);
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere
+}
+button,select {
+  font:inherit
+}
+button {
+  cursor:pointer
+}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:3px solid #ab651b;
+  outline-offset:3px
+}
+h1,h2,h3,h4,p,dl,dd {
+  margin:0
+}
+.wrap {
+  width:min(1120px,calc(100% - 72px));
+  margin:auto
+}
+.mast {
+  border-bottom:1px solid var(--line)
+}
+.mast .wrap {
+  min-height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px
+}
+.brand {
+  font-size:16px;
+  letter-spacing:.08em;
+  font-weight:750
+}
+.brand em {
+  color:#48714e;
+  font-weight:500;
+  font-style:normal
+}
+.mast aside {
+  font-size:13px;
+  color:var(--muted)
+}
+.hero {
+  padding:52px 0 36px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 295px;
+  gap:65px;
+  align-items:center
+}
+.eyebrow {
+  font-size:12px;
+  letter-spacing:.13em;
+  font-weight:750;
+  text-transform:uppercase;
+  color:var(--green)
+}
+h1,h2,h3,h4 {
+  font-family:var(--serif);
+  font-weight:normal
+}
+h1 {
+  font-size:clamp(36px,5.5vw,76px);
+  line-height:1.01;
+  letter-spacing:-.045em;
+  max-width:730px;
+  margin:10px 0 17px;
+  text-wrap:balance
+}
+.intro {
+  max-width:680px;
+  font-size:17px;
+  color:var(--muted)
+}
+.hero-summary {
+  align-self:stretch;
+  border-left:1px solid var(--line);
+  padding-left:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px
+}
+.hero-summary h2 {
+  font-size:24px;
+  margin-bottom:4px
+}
+.scale {
+  display:flex;
+  gap:3px;
+  height:8px;
+  margin:2px 0 6px
+}
+.scale i:nth-child(1) {
+  background:var(--green);
+  flex:1
+}
+.scale i:nth-child(2) {
+  background:#bd7f3e;
+  flex:2
+}
+.scale i:nth-child(3) {
+  background:#95a59d;
+  flex:7
+}
+.measure {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-size:14px;
+  color:var(--muted)
+}
+.measure b {
+  color:var(--ink);
+  font-size:19px
+}
+.button,.filters select {
+  border:1px solid #a6b6ac;
+  color:var(--ink);
+  border-radius:6px;
+  padding:.55em .9em;
+  background:var(--white);
+  font-size:14px
+}
+.button {
+  text-decoration:none;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center
+}
+.button.strong {
+  background:var(--green);
+  color:white;
+  border-color:var(--green)
+}
+.button:hover,.filters select:hover {
+  border-color:var(--green)
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px
+}
+.filters {
+  border-block:1px solid var(--line);
+  padding:15px 0;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  flex-wrap:wrap
+}
+.filters label {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  color:var(--muted);
+  font-size:14px
+}
+.filters output {
+  margin-left:auto;
+  font-size:14px;
+  color:var(--muted)
+}
+.countries {
+  margin:12px auto 32px
+}
+.country {
+  display:grid;
+  grid-template-columns:158px 1fr;
+  column-gap:25px;
+  border-bottom:1px solid var(--line);
+  padding:28px 0
+}
+.country h2 {
+  font-size:28px;
+  line-height:1.1;
+  letter-spacing:-.025em
+}
+.country-list {
+  display:grid;
+  gap:14px
+}
+.case {
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:21px 25px
+}
+.casehead {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap
+}
+.caseplace {
+  font-size:14px;
+  font-weight:650;
+  color:var(--green)
+}
+.caseplace span {
+  color:var(--muted);
+  font-weight:400
+}
+.tag {
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:12px;
+  background:var(--gray);
+  color:#41534b;
+  font-size:12px;
+  font-weight:650
+}
+.tag.abierta {
+  background:var(--mint);
+  color:#19523d
+}
+.tag.parcial {
+  background:var(--amber);
+  color:#754319
+}
+.case h3 {
+  font-size:clamp(23px,2.5vw,32px);
+  line-height:1.14;
+  margin:9px 0 6px;
+  letter-spacing:-.028em
+}
+.case .actiontext {
+  color:#354d43
+}
+.case details {
+  margin:11px 0 7px
+}
+.case summary,.evidence summary {
+  cursor:pointer;
+  color:var(--green);
+  font-size:14px;
+  font-weight:600;
+  width:fit-content
+}
+.details-body {
+  margin:14px 0 10px;
+  padding-top:12px;
+  border-top:1px solid var(--line)
+}
+.facts {
+  display:grid;
+  gap:6px
+}
+.facts div {
+  display:grid;
+  grid-template-columns:115px 1fr;
+  gap:8px
+}
+.facts dt {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:650;
+  padding-top:2px
+}
+.facts dd {
+  font-size:14px;
+  color:var(--ink)
+}
+.sourcelist {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 15px;
+  padding-top:12px;
+  font-size:13px
+}
+.cardfoot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:13px;
+  padding-top:6px
+}
+.cardfoot .copy {
+  font:inherit;
+  background:transparent;
+  color:var(--green);
+  border:0;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  padding:4px
+}
+.evidence {
+  border-top:3px solid var(--green);
+  padding-top:24px;
+  padding-bottom:32px
+}
+.evidence h2 {
+  font-size:37px;
+  letter-spacing:-.035em;
+  line-height:1.13;
+  margin:6px 0
+}
+.evidence .lead {
+  max-width:820px;
+  color:var(--muted)
+}
+.resource {
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:18px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line)
+}
+.resource .from {
+  font-size:13px;
+  color:var(--muted)
+}
+.resource .from b {
+  display:block;
+  color:var(--green);
+  font-size:15px
+}
+.resource h3 {
+  font-size:23px;
+  line-height:1.12;
+  margin:0 0 5px
+}
+.resource p {
+  font-size:14px
+}
+.resource .links,.resource .attribution {
+  font-size:13px;
+  margin-top:5px;
+  color:var(--muted)
+}
+.resource .attribution {
+  overflow-wrap:anywhere
+}
+.resource details {
+  margin-top:9px
+}
+.resource pre {
+  font:12px/1.5 ui-monospace,Consolas,monospace;
+  background:#eaf0e7;
+  padding:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#243b32;
+  border-radius:4px
+}
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:16px 0
+}
+.foot {
+  padding:18px 0 32px;
+  color:var(--muted);
+  font-size:13px
+}
+.foot a {
+  white-space:normal
+}
+.empty {
+  padding:24px 0
+}
+.copy-feedback {
+  min-height:1em;
+  font-size:13px;
+  color:var(--green);
+  margin-top:6px
+}
+.manual {
+  width:100%;
+  min-height:6em
+}
+.print-brand {
+  display:none
+}
+.skip {
+  position:absolute;
+  left:8px;
+  top:-100px;
+  background:white;
+  padding:8px
+}
+.skip:focus {
+  top:8px
+}
+[hidden] {
+  display:none!important
+}
+@media(max-width:760px) {
+  .wrap {
+    width:calc(100% - 36px)
+  }
+  .hero {
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:30px 0 19px
+  }
+  .hero-summary {
+    padding:13px 0 0;
+    border-left:0;
+    border-top:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:2px 12px;
+    align-items:center
+  }
+  .hero-summary h2 {
+    font-size:18px
+  }
+  .scale {
+    margin:0;
+    min-width:75px
+  }
+  .measure {
+    display:contents
+  }
+  .measure b {
+    text-align:right;
+    font-size:15px
+  }
+  .country {
+    grid-template-columns:1fr;
+    gap:13px;
+    padding:23px 0
+  }
+  .country h2 {
+    font-size:25px
+  }
+  .case {
+    padding:16px
+  }
+  .filters {
+    gap:9px
+  }
+  .filters select {
+    max-width:100%
+  }
+  .filters output {
+    margin:0
+  }
+  .resource {
+    grid-template-columns:1fr;
+    gap:5px
+  }
+  .resource .from b {
+    display:inline
+  }
+  .resource .from b:after {
+    content:" · "
+  }
+  .mast aside {
+    font-size:12px
+  }
+  .facts div {
+    grid-template-columns:1fr;
+    gap:0
+  }
+  .facts {
+    gap:8px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto
+  }
+}
+@page {
+  size:A4;
+  margin:15mm 15mm 17mm;
+  @bottom-left {
+    content:"AmbientIA  /  CoAfina 2026";
+    font:9pt Arial;
+    color:#56665c
+  }
+  @bottom-right {
+    content:counter(page) " / " counter(pages);
+    font:9pt Arial;
+    color:#56665c
+  }
+}
+@media print {
+  html,body {
+    background:white;
+    color:#18372f;
+    font:10pt/1.32 var(--sans);
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact
+  }
+  .wrap {
+    width:100%
+  }
+  .mast .wrap {
+    min-height:7mm
+  }
+  .mast .brand {
+    font-size:11pt
+  }
+  .mast aside {
+    font-size:8pt
+  }
+  .hero {
+    display:block;
+    padding:4mm 0 3mm
+  }
+  .hero h1 {
+    font-size:25pt;
+    max-width:none;
+    margin:0 0 1.5mm
+  }
+  .eyebrow {
+    font-size:8pt
+  }
+  .hero .eyebrow,.hero-summary,.actions,.filters,.cardfoot,.tools,.copy-feedback,.empty,.resource details,.skip,.manual {
+    display:none!important
+  }
+  .intro,.evidence .lead {
+    font-size:9pt
+  }
+  .countries {
+    margin:0
+  }
+  .country {
+    display:block;
+    padding:3mm 0;
+    border:0
+  }
+  .country[hidden],.case[hidden] {
+    display:block!important
+  }
+  .country+.country,.evidence {
+    break-before:page
+  }
+  .country h2 {
+    font-size:19pt;
+    color:var(--green);
+    margin:0 0 3mm
+  }
+  .country-list {
+    display:block
+  }
+  .case {
+    border:0;
+    border-top:1px solid var(--line);
+    background:transparent;
+    border-radius:0;
+    padding:3mm 0 1mm;
+    break-inside:avoid
+  }
+  .case+.case {
+    margin-top:3mm
+  }
+  .casehead {
+    flex-wrap:nowrap
+  }
+  .caseplace {
+    font-size:9pt
+  }
+  .tag {
+    font-size:8pt
+  }
+  .case h3 {
+    font-size:17pt;
+    margin:1.3mm 0 1mm
+  }
+  .case .actiontext {
+    font-size:10pt
+  }
+  .case details {
+    margin:0
+  }
+  .case details>summary {
+    display:none
+  }
+  .case details::details-content {
+    display:block;
+    content-visibility:visible;
+    height:auto
+  }
+  .details-body {
+    margin:1.4mm 0 0;
+    padding:0;
+    border:0
+  }
+  .facts {
+    gap:.6mm
+  }
+  .facts div {
+    display:grid;
+    grid-template-columns:25mm 1fr;
+    gap:2mm
+  }
+  .facts dt {
+    font-size:8.4pt;
+    padding:0
+  }
+  .facts dd {
+    font-size:9pt
+  }
+  .sourcelist {
+    font-size:8.3pt;
+    gap:1mm 4mm;
+    padding-top:1.3mm
+  }
+  .print-brand {
+    display:inline
+  }
+  .evidence {
+    padding-top:4mm;
+    padding-bottom:0
+  }
+  .evidence h2 {
+    font-size:22pt
+  }
+  .resource {
+    display:grid;
+    grid-template-columns:32mm 1fr;
+    gap:2mm;
+    padding:3.5mm 0;
+    break-inside:avoid
+  }
+  .resource .from,.resource .from b {
+    font-size:8.4pt
+  }
+  .resource .from b {
+    display:block
+  }
+  .resource .from b:after {
+    content:""
+  }
+  .resource h3 {
+    font-size:13.5pt
+  }
+  .resource p {
+    font-size:9.2pt
+  }
+  .resource .links,.resource .attribution,.foot {
+    font-size:8pt
+  }
+  .foot {
+    padding:3mm 0 0
+  }
+  .foot p {
+    margin:0
+  }
+  .print-brand {
+    font-size:9pt
+  }
+}
+@media print  {
+  .hero {
+    padding:4mm 0 3mm
+  }
+  .hero h1 {
+    font-size:31pt
+  }
+  .hero .eyebrow,.hero-summary {
+    display:block!important
+  }
+  .hero .eyebrow {
+    margin-bottom:1mm
+  }
+  .hero-summary {
+    border:0;
+    border-block:1px solid var(--line);
+    padding:2mm 0;
+    margin-top:3mm;
+    display:flex!important;
+    flex-direction:row;
+    gap:5mm;
+    justify-content:flex-start
+  }
+  .hero-summary h2,.scale {
+    display:none
+  }
+  .hero-summary .measure {
+    display:flex;
+    gap:1.4mm;
+    font-size:8.5pt;
+    align-items:baseline
+  }
+  .hero-summary .measure b {
+    font-size:11pt
+  }
+  .country {
+    padding:3mm 0;
+    break-inside:avoid
+  }
+  .country+.country {
+    break-before:auto
+  }
+  .country:nth-of-type(3),.country:nth-of-type(5) {
+    break-before:page
+  }
+  .country h2 {
+    font-size:17pt;
+    margin-bottom:1.6mm
+  }
+  .country-list {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5mm
+  }
+  .case {
+    padding:1.5mm 0 0
+  }
+  .case+.case {
+    margin-top:0
+  }
+  .casehead {
+    flex-wrap:wrap;
+    gap:1mm
+  }
+  .caseplace,.tag {
+    font-size:8.3pt
+  }
+  .tag {
+    padding:0.3mm 1.6mm
+  }
+  .case h3 {
+    font-size:14.2pt;
+    margin:.8mm 0
+  }
+  .case .actiontext {
+    font-size:9pt
+  }
+  .facts div {
+    grid-template-columns:20mm 1fr;
+    gap:1.2mm
+  }
+  .facts dt,.facts dd {
+    font-size:8pt;
+    line-height:1.27
+  }
+  .sourcelist {
+    font-size:7.6pt
+  }
+  .evidence .lead {
+    font-size:9pt
+  }
+  .evidence {
+    break-before:auto;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:5mm;
+    margin-top:2mm
+  }
+  .evidence>.eyebrow,.evidence>h2,.evidence>.lead {
+    grid-column:1 / -1
+  }
+  .resource {
+    display:block;
+    padding:1.55mm 0
+  }
+  .resource .from {
+    margin-bottom:.8mm
+  }
+  .resource .from b {
+    display:inline
+  }
+  .resource .from b:after {
+    content:" · "
+  }
+  .resource h3 {
+    font-size:12pt
+  }
+  .resource .attribution {
+    line-height:1.22
+  }
+  .foot {
+    break-inside:avoid;
+    padding-top:2mm
+  }
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#casos">Ir a los casos</a>
+  <header class="mast">
+    <div class="wrap">
+      <p class="brand">AMBIENT<em>IA</em></p>
+      <aside>CoAfina 2026 · 27 de noviembre</aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div>
+        <p class="eyebrow">Hallazgos de investigación</p>
+        <h1 id="titulo">10 casos ambientales en 5 países</h1>
+        <p class="intro">Obras y acciones frente a inundaciones, sequía, calor y otros problemas ambientales. Cada ficha indica dónde ocurrió, qué se hizo, quién lo documenta y qué información se puede reutilizar.</p>
+        <nav class="actions" aria-label="Secciones y descargas">
+          <a class="button strong" href="#casos">Explorar fichas</a>
+          <a class="button" href="#evidencia">Ver datos extraídos</a>
+          <a class="button" href="https://github.com/javierocaru-cyber/2026-equipo-gaaaa/blob/main/info%20de%20noticias/Hallazgos_ambientales.pdf">Abrir PDF</a>
+        </nav>
+      </div>
+      <aside class="hero-summary" aria-label="Estado de la evidencia">
+        <h2>Estado de la evidencia</h2>
+        <div class="scale" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="measure"><span>Evidencia abierta</span><b>1</b></div>
+        <div class="measure"><span>Datos abiertos parciales</span><b>2</b></div>
+        <div class="measure"><span>Referencias documentales</span><b>7</b></div>
+      </aside>
+    </section>
+
+    <div class="wrap filters" id="casos">
+      <label>País
+        <select id="pais">
+          <option value="">Todos los países</option>
+          <option>Argentina</option>
+          <option>Colombia</option>
+          <option>Cuba</option>
+          <option>Ecuador</option>
+          <option>República Dominicana</option>
+        </select>
+      </label>
+      <label>Estado
+        <select id="estado">
+          <option value="">Todos los estados</option>
+          <option value="abierta">Evidencia abierta</option>
+          <option value="parcial">Datos abiertos parciales</option>
+          <option value="referencia">Referencia documental</option>
+        </select>
+      </label>
+      <output id="resultados" aria-live="polite">10 casos</output>
+    </div>
+
+    <div class="wrap countries">
+    <section class="country" data-country="Argentina" aria-labelledby="pais-1">
+      <h2 id="pais-1">Argentina</h2>
+      <div class="country-list">
+        <article class="case" id="caso-3435910" data-status="abierta">
+          <div class="casehead">
+            <p class="caseplace">Buenos Aires <span>· Inundaciones</span></p>
+            <span class="tag abierta">Evidencia abierta</span>
+          </div>
+          <h3>Un segundo túnel para el arroyo Vega</h3>
+          <p class="actiontext">La ciudad construyó un segundo conducto para llevar el agua de lluvia al Río de la Plata. El Banco Mundial registra 8,4 km de túnel construido.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Cuenca del arroyo Vega, entre el cruce de Nueva York y Helguera y el Río de la Plata.</dd></div>
+                <div><dt>Problema</dt><dd>Las lluvias intensas desbordaban la capacidad de drenaje de la cuenca.</dd></div>
+                <div><dt>Cuándo</dt><dd>La ciudad anunció la conexión final de los túneles el 28 de septiembre de 2019. La fecha exacta de entrada en servicio sigue pendiente.</dd></div>
+                <div><dt>Responsable</dt><dd>Gobierno de la Ciudad de Buenos Aires, con financiación del Banco Mundial.</dd></div>
+                <div><dt>Reutilización</dt><dd>La noticia de la conexión y el archivo municipal de obras declaran CC BY 2.5 Argentina. El indicador de longitud del Banco Mundial se publica bajo CC BY 4.0 con sus términos para conjuntos de datos.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Buenos Aires">
+                <a href="https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega" target="_blank" rel="noopener noreferrer">Noticia de la conexión · Gobierno de la Ciudad</a>
+                <a href="https://data.buenosaires.gob.ar/dataset/ba-obras" target="_blank" rel="noopener noreferrer">BA Obras · ficha y licencia del archivo municipal</a>
+                <a href="https://search.worldbank.org/api/v3/projects?format=json&amp;id=P145686&amp;fl=*" target="_blank" rel="noopener noreferrer">Indicador del túnel · Banco Mundial</a>
+                <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener noreferrer">Condiciones de los datos del Banco Mundial</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3435910">Copiar ficha</button>
+          </div>
+        </article>
+        <article class="case" id="caso-3860259" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Córdoba <span>· Residuos textiles</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>El Centro Verde Telas recupera descartes textiles</h3>
+          <p class="actiontext">El municipio abrió un centro para recibir y clasificar descartes textiles y entregarlos a emprendimientos locales que los usan como materia prima.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Barrio 1.º de Mayo, sede del Centro Verde Telas en el balance de 2023.</dd></div>
+                <div><dt>Problema</dt><dd>Talleres, fábricas y hogares generaban retazos y telas que podían aprovecharse.</dd></div>
+                <div><dt>Cuándo</dt><dd>Apertura en octubre de 2022. La Municipalidad publicó su balance el 8 de diciembre de 2023.</dd></div>
+                <div><dt>Responsable</dt><dd>Municipalidad de Córdoba y ente Córdoba Obras y Servicios.</dd></div>
+                <div><dt>Reutilización</dt><dd>El balance sirve como referencia. Falta identificar un archivo con licencia abierta que distinga los textiles recuperados por este centro.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Córdoba">
+                <a href="https://cordoba.gob.ar/centro-verde-telas-desde-su-apertura-se-recolectaron-mas-de-100-toneladas-de-residuos-textiles/" target="_blank" rel="noopener noreferrer">Balance del Centro Verde Telas · Municipalidad de Córdoba</a>
+                <a href="https://gobiernoabierto.cordoba.gob.ar/data/datos-abiertos/categoria/medio-ambiente/recuperacion-de-materiales-en-toneladas/155" target="_blank" rel="noopener noreferrer">Ficha municipal de recuperación de materiales</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://cordoba.gob.ar/centro-verde-telas-desde-su-apertura-se-recolectaron-mas-de-100-toneladas-de-residuos-textiles/" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3860259">Copiar ficha</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="country" data-country="Colombia" aria-labelledby="pais-2">
+      <h2 id="pais-2">Colombia</h2>
+      <div class="country-list">
+        <article class="case" id="caso-3688689" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Bogotá <span>· Drenaje urbano</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>Espacios para recoger lluvia en la avenida La Sirena</h3>
+          <p class="actiontext">Al ampliar la avenida, el Distrito plantó árboles y construyó espacios alrededor de sus troncos que reciben agua de lluvia y ayudan a drenar la calle.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Localidad de Suba, avenida La Sirena (calle 153), entre la avenida Boyacá y la carrera 54.</dd></div>
+                <div><dt>Problema</dt><dd>El agua de lluvia que corre sobre el pavimento puede acumularse en la vía.</dd></div>
+                <div><dt>Cuándo</dt><dd>El boletín del Instituto de Desarrollo Urbano sitúa la puesta en servicio el 8 de mayo de 2025.</dd></div>
+                <div><dt>Responsable</dt><dd>Alcaldía de Bogotá e Instituto de Desarrollo Urbano (IDU).</dd></div>
+                <div><dt>Reutilización</dt><dd>El portal de Bogotá contempla usos informativos o pedagógicos con enlace a la fuente. Sigue pendiente un conjunto abierto sobre el drenaje de esta avenida.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Bogotá">
+                <a href="https://bogota.gov.co/mi-ciudad/movilidad/movilidad-en-bogota-estrena-ampliacion-avenida-la-sirena-o-calle-153" target="_blank" rel="noopener noreferrer">Obras de drenaje en La Sirena · Alcaldía de Bogotá</a>
+                <a href="https://www.wideip.idu.gov.co/blog/boletines-de-prensa-idu-1?date_begin=2025-05-01+00%3A00%3A00&amp;date_end=2025-06-01+00%3A00%3A00" target="_blank" rel="noopener noreferrer">Boletines de mayo de 2025 · Instituto de Desarrollo Urbano</a>
+                <a href="https://bogota.gov.co/historico-alcaldia/politica-de-confidencialidad-y-terminos-de-uso" target="_blank" rel="noopener noreferrer">Términos del portal distrital</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://bogota.gov.co/mi-ciudad/movilidad/movilidad-en-bogota-estrena-ampliacion-avenida-la-sirena-o-calle-153" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3688689">Copiar ficha</button>
+          </div>
+        </article>
+        <article class="case" id="caso-3674962" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Medellín <span>· Calor urbano</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>Corredores verdes junto a calles y quebradas</h3>
+          <p class="actiontext">La Alcaldía plantó árboles, arbustos y jardines a lo largo de corredores urbanos y organizó su mantenimiento.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Corredores a lo largo de vías y quebradas en distintas comunas de Medellín.</dd></div>
+                <div><dt>Problema</dt><dd>El pavimento y la escasez de sombra intensifican la exposición al calor urbano.</dd></div>
+                <div><dt>Cuándo</dt><dd>Implantación inicial entre 2016 y 2019. La Alcaldía publicó un balance de mantenimiento el 27 de junio de 2024.</dd></div>
+                <div><dt>Responsable</dt><dd>Alcaldía de Medellín.</dd></div>
+                <div><dt>Reutilización</dt><dd>La cartografía consultada representa trazados previstos. Falta un inventario abierto de los corredores construidos y un estudio que mida el cambio de temperatura.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Medellín">
+                <a href="https://www.medellin.gov.co/es/?p=320325" target="_blank" rel="noopener noreferrer">Mantenimiento de corredores verdes · Alcaldía de Medellín</a>
+                <a href="https://www.medellin.gov.co/geomedellin/datosAbiertos/306" target="_blank" rel="noopener noreferrer">Cartografía de planificación · GeoMedellín</a>
+                <a href="https://www.medellin.gov.co/es/transparencia/politica-de-tratamientos-de-datos/" target="_blank" rel="noopener noreferrer">Términos del portal municipal</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://www.medellin.gov.co/es/?p=320325" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3674962">Copiar ficha</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="country" data-country="Cuba" aria-labelledby="pais-3">
+      <h2 id="pais-3">Cuba</h2>
+      <div class="country-list">
+        <article class="case" id="caso-3536729" data-status="parcial">
+          <div class="casehead">
+            <p class="caseplace">Santiago de Cuba <span>· Sequía y abastecimiento</span></p>
+            <span class="tag parcial">Datos abiertos parciales</span>
+          </div>
+          <h3>Abastecimiento de agua frente a la sequía</h3>
+          <p class="actiontext">El proyecto apoyó la gestión del agua en la provincia. El PNUD documentó mejoras en el bombeo de las plantas potabilizadoras de Quintero y Parada.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Provincia de Santiago de Cuba. La crónica del PNUD identifica las plantas de Quintero y Parada.</dd></div>
+                <div><dt>Problema</dt><dd>La sequía prolongada dificultaba el suministro de agua potable.</dd></div>
+                <div><dt>Cuándo</dt><dd>El registro del proyecto abarca del 30 de junio de 2018 al 31 de diciembre de 2022.</dd></div>
+                <div><dt>Responsable</dt><dd>Programa de las Naciones Unidas para el Desarrollo (PNUD) e Instituto Nacional de Recursos Hidráulicos de Cuba.</dd></div>
+                <div><dt>Reutilización</dt><dd>La ficha abierta 00103066 contiene fechas, financiación y una ubicación provincial bajo CC BY 3.0 IGO. La cantidad de bombas y la población alcanzada proceden de la cobertura del proyecto y su permiso de reutilización sigue pendiente.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Santiago de Cuba">
+                <a href="https://www.undp.org/es/cuba/noticias/cuando-el-agua-no-llega-la-tierra-cuatro-experiencias-de-la-lucha-de-cuba-ante-la-sequia" target="_blank" rel="noopener noreferrer">Crónica del abastecimiento de agua · PNUD Cuba</a>
+                <a href="https://api.open.undp.org/api/projects/00103066.json" target="_blank" rel="noopener noreferrer">Registro abierto del proyecto 00103066</a>
+                <a href="https://undp.github.io/open.undp.org/" target="_blank" rel="noopener noreferrer">Licencia de los datos de Open UNDP</a>
+                <a href="https://erc.undp.org/evaluation/evaluations/detail/12470" target="_blank" rel="noopener noreferrer">Evaluación final · PNUD</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://www.undp.org/es/cuba/noticias/cuando-el-agua-no-llega-la-tierra-cuatro-experiencias-de-la-lucha-de-cuba-ante-la-sequia" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3536729">Copiar ficha</button>
+          </div>
+        </article>
+        <article class="case" id="caso-3553478" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">La Habana <span>· Contaminación del agua</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>Control de vertidos en la bahía de La Habana</h3>
+          <p class="actiontext">El grupo encargado de sanear la bahía coordinó el control de vertidos y el seguimiento de la calidad del agua. Uno de sus responsables describió el trabajo en Granma.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Bahía de La Habana y cursos de agua que desembocan en ella.</dd></div>
+                <div><dt>Problema</dt><dd>Los vertidos industriales y de servicios deterioraban el agua de la bahía.</dd></div>
+                <div><dt>Cuándo</dt><dd>El reportaje del 6 de junio de 2014 recoge el balance de un programa iniciado en 1998.</dd></div>
+                <div><dt>Responsable</dt><dd>Grupo de Trabajo Estatal para el Saneamiento, Conservación y Desarrollo de la Bahía de La Habana.</dd></div>
+                <div><dt>Reutilización</dt><dd>El reportaje es una referencia histórica. Falta localizar datos reutilizables de esta intervención con una licencia abierta.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de La Habana">
+                <a href="https://www.granma.cu/ciencia/2014-06-06/saneamiento-sin-pausa" target="_blank" rel="noopener noreferrer">Entrevista al responsable técnico del programa · Granma</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://www.granma.cu/ciencia/2014-06-06/saneamiento-sin-pausa" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3553478">Copiar ficha</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="country" data-country="Ecuador" aria-labelledby="pais-4">
+      <h2 id="pais-4">Ecuador</h2>
+      <div class="country-list">
+        <article class="case" id="caso-3652462" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Quito <span>· Radiación ultravioleta</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>Avisos de radiación ultravioleta en parques</h3>
+          <p class="actiontext">El municipio instaló dispositivos llamados solmáforos. Sus sensores miden la radiación y una señal de colores indica cuándo conviene tomar precauciones.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Parques metropolitanos Itchimbía y Bicentenario.</dd></div>
+                <div><dt>Problema</dt><dd>Las personas que pasan tiempo al aire libre pueden exponerse a niveles altos de radiación ultravioleta.</dd></div>
+                <div><dt>Cuándo</dt><dd>El municipio documentó su funcionamiento en ambos parques el 26 de septiembre de 2022.</dd></div>
+                <div><dt>Responsable</dt><dd>Municipio de Quito y Empresa Pública Metropolitana de Movilidad y Obras Públicas.</dd></div>
+                <div><dt>Reutilización</dt><dd>Quito Informa declara derechos reservados. Queda por acreditar un permiso o encontrar un registro abierto sobre estos dispositivos.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Quito">
+                <a href="https://www.quitoinforma.gob.ec/2022/09/26/el-solmaforo-identifica-el-nivel-de-radiacion-solar-en-dos-parques-metropolitanos/" target="_blank" rel="noopener noreferrer">Avisos de radiación en los parques · Quito Informa</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://www.quitoinforma.gob.ec/2022/09/26/el-solmaforo-identifica-el-nivel-de-radiacion-solar-en-dos-parques-metropolitanos/" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3652462">Copiar ficha</button>
+          </div>
+        </article>
+        <article class="case" id="caso-3657509" data-status="parcial">
+          <div class="casehead">
+            <p class="caseplace">Guayaquil <span>· Aguas residuales</span></p>
+            <span class="tag parcial">Datos abiertos parciales</span>
+          </div>
+          <h3>Las Esclusas trata aguas residuales urbanas</h3>
+          <p class="actiontext">Guayaquil construyó la planta Las Esclusas para tratar aguas residuales antes de descargarlas en el río Guayas. La Alcaldía publicó un balance de su primer año de operación contractual.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Sector Las Esclusas, al sur de Guayaquil, junto al río Guayas.</dd></div>
+                <div><dt>Problema</dt><dd>Las descargas de aguas residuales deterioraban la calidad del agua.</dd></div>
+                <div><dt>Cuándo</dt><dd>Los indicadores abiertos consultados tienen corte al 30 de noviembre de 2023. La Alcaldía sitúa el inicio de la operación contractual en agosto de 2024.</dd></div>
+                <div><dt>Responsable</dt><dd>EMAPAG-EP, Alcaldía de Guayaquil e Interagua.</dd></div>
+                <div><dt>Reutilización</dt><dd>El Banco Mundial publica los indicadores históricos de P151439 bajo CC BY 4.0 y sus términos para conjuntos de datos. El balance municipal de agosto de 2025 documenta la operación posterior. Queda por acreditar el permiso para reutilizar las cifras de ese balance.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Guayaquil">
+                <a href="https://guayaquil.gob.ec/en-su-primer-anio-ptar-las-esclusas-trato-agua-equivalente-a-27000-piscinas-olimpicas/" target="_blank" rel="noopener noreferrer">Primer año de operación · Alcaldía de Guayaquil</a>
+                <a href="https://search.worldbank.org/api/v3/projects?format=json&amp;id=P151439&amp;fl=*" target="_blank" rel="noopener noreferrer">Indicadores históricos de P151439 · Banco Mundial</a>
+                <a href="https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations" target="_blank" rel="noopener noreferrer">Licencia de Projects &amp; Operations</a>
+                <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener noreferrer">Condiciones de los datos del Banco Mundial</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://guayaquil.gob.ec/en-su-primer-anio-ptar-las-esclusas-trato-agua-equivalente-a-27000-piscinas-olimpicas/" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3657509">Copiar ficha</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="country" data-country="República Dominicana" aria-labelledby="pais-5">
+      <h2 id="pais-5">República Dominicana</h2>
+      <div class="country-list">
+        <article class="case" id="caso-3492908" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Santo Domingo <span>· Saneamiento urbano</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>De cañada contaminada a parque en Cristo Rey</h3>
+          <p class="actiontext">Las autoridades sanearon y cubrieron un tramo de la cañada y habilitaron Cristo Park como espacio público para el barrio.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Cañada Tiradentes, barrio Cristo Rey, Distrito Nacional.</dd></div>
+                <div><dt>Problema</dt><dd>La cañada Tiradentes acumulaba residuos y aguas contaminadas junto a viviendas.</dd></div>
+                <div><dt>Cuándo</dt><dd>Inauguración el 8 de noviembre de 2023. Presidencia publicó un balance de aniversario en noviembre de 2024.</dd></div>
+                <div><dt>Responsable</dt><dd>Corporación del Acueducto y Alcantarillado de Santo Domingo (CAASD) y Gobierno dominicano.</dd></div>
+                <div><dt>Reutilización</dt><dd>Presidencia documenta la inauguración. Sigue pendiente una licencia aplicable a la nota o un registro abierto de la obra.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Santo Domingo">
+                <a href="https://presidencia.gob.do/noticias/presidente-abinader-inaugura-cristo-park-para-beneficio-de-mas-de-350000-personas-de-seis" target="_blank" rel="noopener noreferrer">Inauguración de Cristo Park · Presidencia</a>
+                <a href="https://www.presidencia.gob.do/noticias/en-primer-aniversario-del-cristo-park-destacan-la-influencia-de-la-obra-en-la-gente" target="_blank" rel="noopener noreferrer">Balance del primer aniversario · Presidencia</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://presidencia.gob.do/noticias/presidente-abinader-inaugura-cristo-park-para-beneficio-de-mas-de-350000-personas-de-seis" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3492908">Copiar ficha</button>
+          </div>
+        </article>
+        <article class="case" id="caso-3492914" data-status="referencia">
+          <div class="casehead">
+            <p class="caseplace">Santiago de los Caballeros <span>· Contaminación fluvial</span></p>
+            <span class="tag referencia">Referencia documental</span>
+          </div>
+          <h3>Colectores para sanear el arroyo Gurabo</h3>
+          <p class="actiontext">El programa instaló colectores que conducen las aguas residuales hacia la planta de Rafey. Las autoridades entregaron la obra por etapas.</p>
+          <details>
+            <summary>Ubicación, fechas y licencia</summary>
+            <div class="details-body">
+              <dl class="facts">
+                <div><dt>Ubicación</dt><dd>Ribera del arroyo Gurabo y sistema de tratamiento de Rafey.</dd></div>
+                <div><dt>Problema</dt><dd>Las aguas residuales del arroyo llegaban al río Yaque del Norte y afectaban a familias de la ribera.</dd></div>
+                <div><dt>Cuándo</dt><dd>Primera y segunda etapas entregadas en 2023. INAPA documentó la supervisión de la tercera en mayo de 2026. Falta confirmar su entrega.</dd></div>
+                <div><dt>Responsable</dt><dd>Instituto Nacional de Aguas Potables y Alcantarillados (INAPA) y Gobierno dominicano.</dd></div>
+                <div><dt>Reutilización</dt><dd>Las notas y el boletín acreditan el avance de las obras. Sigue pendiente un recurso abierto que permita reutilizar sus datos.</dd></div>
+              </dl>
+              <nav class="sourcelist" aria-label="Fuentes de Santiago de los Caballeros">
+                <a href="https://presidencia.gob.do/noticias/presidente-abinader-inaugura-segunda-etapa-saneamiento-de-arroyo-gurabo" target="_blank" rel="noopener noreferrer">Entrega de la segunda etapa · Presidencia</a>
+                <a href="https://inapa.gob.do/wp-content/uploads/2026/05/Boletin-Informativo-INAPA.pdf" target="_blank" rel="noopener noreferrer">Supervisión de la tercera etapa · Boletín de INAPA</a>
+              </nav>
+            </div>
+          </details>
+          <div class="cardfoot">
+            <a href="https://presidencia.gob.do/noticias/presidente-abinader-inaugura-segunda-etapa-saneamiento-de-arroyo-gurabo" target="_blank" rel="noopener noreferrer">Abrir fuente principal ↗</a>
+            <button class="copy" type="button" data-copy="3492914">Copiar ficha</button>
+          </div>
+        </article>
+      </div>
+    </section>
+      <p class="empty" id="sin-casos" hidden>Elige otro país o estado para ver más fichas.</p>
+    </div>
+
+    <section class="evidence wrap" id="evidencia" aria-labelledby="evidencia-titulo">
+      <p class="eyebrow">Datos y licencias</p>
+      <h2 id="evidencia-titulo">Qué pudimos extraer</h2>
+      <p class="lead">El 27 de noviembre de 2026 se obtuvieron cinco respuestas oficiales para tres casos. El JSON conserva la URL, la fecha de captura, la licencia, la atribución y la huella SHA-256 de cada recurso.</p>
+      <nav class="tools" aria-label="Archivos de trabajo">
+        <button type="button" class="button strong" id="descargar">Descargar datos abiertos · JSON</button>
+        <a class="button" href="https://github.com/javierocaru-cyber/2026-equipo-gaaaa/blob/main/info%20de%20noticias/extraer_fuentes.py">Ver código de extracción</a>
+        <a class="button" href="https://github.com/javierocaru-cyber/2026-equipo-gaaaa/blob/main/info%20de%20noticias/datos/lugares_paises_reto_coafina.csv">Ver CSV de localidades</a>
+      </nav>
+    <article class="resource" id="ba-noticia">
+      <div class="from"><b>Buenos Aires</b>Scraping de HTML</div>
+      <div>
+        <h3>La noticia de la conexión del arroyo Vega</h3>
+        <p>Publicada el 28 de septiembre de 2019. La ciudad reportó 8,4 km de túnel y 315 000 vecinos beneficiados.</p>
+        <p class="links"><a href="https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega" target="_blank" rel="noopener noreferrer">Recurso original</a> · <a href="https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega" target="_blank" rel="noopener noreferrer">Prueba de licencia</a> · <a href="https://creativecommons.org/licenses/by/2.5/ar/" target="_blank" rel="noopener noreferrer">CC BY 2.5 Argentina</a></p>
+        <p class="attribution">Gobierno de la Ciudad Autónoma de Buenos Aires. Conexión final de los túneles del Arroyo Vega.</p>
+        <details>
+          <summary>Ver campos extraídos y huella SHA-256</summary>
+          <pre>{
+  &quot;titulo&quot;: &quot;Se realizó la conexión final de los túneles del Arroyo Vega&quot;,
+  &quot;fecha_publicacion&quot;: &quot;2019-09-28&quot;,
+  &quot;longitud_km&quot;: 8.4,
+  &quot;vecinos_segun_gcba&quot;: 315000,
+  &quot;aviso_licencia&quot;: &quot;Creative Commons Reconocimiento 2.5 Argentina&quot;
+}</pre>
+          <p class="attribution">Consulta 2026-11-27T22:33:33.134555+00:00 · HTTP 200 · SHA-256 028c90c0c461f2d41467411c5786ac7918a30000937cdf29cdf2b4c11b6a7cea</p>
+        </details>
+      </div>
+    </article>
+    <article class="resource" id="ba-obras">
+      <div class="from"><b>Buenos Aires</b>Descarga y filtrado de CSV</div>
+      <div>
+        <h3>Archivo histórico municipal BA Obras</h3>
+        <p>6 registros del contrato LPI 644/2015. Las seis partes figuran finalizadas y con 100 % de avance en el archivo municipal.</p>
+        <p class="links"><a href="https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-legal-y-tecnica/ba-obras/dataset_ba_obras_historico.csv" target="_blank" rel="noopener noreferrer">Recurso original</a> · <a href="https://data.buenosaires.gob.ar/dataset/ba-obras" target="_blank" rel="noopener noreferrer">Prueba de licencia</a> · <a href="https://creativecommons.org/licenses/by/2.5/ar/" target="_blank" rel="noopener noreferrer">CC BY 2.5 Argentina</a></p>
+        <p class="attribution">Gobierno de la Ciudad Autónoma de Buenos Aires. BA Obras, archivo histórico.</p>
+        <details>
+          <summary>Ver campos extraídos y huella SHA-256</summary>
+          <pre>{
+  &quot;contrato&quot;: &quot;LPI 644/2015&quot;,
+  &quot;numero_registros&quot;: 6,
+  &quot;registros&quot;: [
+    {
+      &quot;nombre&quot;: &quot;Obra de Descarga&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Túnel TBM (5.883 m)&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Túnel Pipe Jacking (2.396 m)&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Túnel natm ramal Elcano (441m)&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Túnel natm Victorica (68 m)&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Cámaras derivadoras&quot;,
+      &quot;entorno&quot;: &quot;Cuenca Arroyo Vega&quot;,
+      &quot;barrio&quot;: &quot;Belgrano&quot;,
+      &quot;comuna&quot;: &quot;13&quot;,
+      &quot;etapa&quot;: &quot;Finalizada&quot;,
+      &quot;porcentaje_avance&quot;: &quot;100&quot;
+    }
+  ]
+}</pre>
+          <p class="attribution">Consulta 2026-11-27T22:33:30.080662+00:00 · HTTP 200 · SHA-256 6804e4ba181b3b7c8a64c92bd33af1c006f6b4ced80cc4d81b5dc55b635d87f3</p>
+        </details>
+      </div>
+    </article>
+    <article class="resource" id="ba-banco">
+      <div class="from"><b>Buenos Aires</b>API de proyectos · JSON</div>
+      <div>
+        <h3>Indicador del túnel del arroyo Vega</h3>
+        <p>P145686 registra 8,4 km de túnel construido con corte al 30 de junio de 2023.</p>
+        <p class="links"><a href="https://search.worldbank.org/api/v3/projects?format=json&amp;id=P145686&amp;fl=*" target="_blank" rel="noopener noreferrer">Recurso original</a> · <a href="https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations" target="_blank" rel="noopener noreferrer">Prueba de licencia</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener noreferrer">CC BY 4.0 + World Bank Dataset Terms</a></p>
+        <p class="attribution">The World Bank: World Bank Projects &amp; Operations: P145686</p>
+        <details>
+          <summary>Ver campos extraídos y huella SHA-256</summary>
+          <pre>{
+  &quot;id_proyecto&quot;: &quot;P145686&quot;,
+  &quot;nombre_proyecto&quot;: &quot;AR Flood Risk Management Support Project for the City of Buenos Aires&quot;,
+  &quot;indicadores&quot;: [
+    {
+      &quot;nombre&quot;: &quot;Length of Vega drainage tunnel constructed&quot;,
+      &quot;valor&quot;: &quot;8.40&quot;,
+      &quot;fecha&quot;: &quot;2023-06-30&quot;
+    }
+  ]
+}</pre>
+          <p class="attribution">Consulta 2026-11-27T22:33:11.246263+00:00 · HTTP 200 · SHA-256 5f78de5e937a332e854d0f2fd248e6e65eb43a25345205128aeaa61b33a3d8ca</p>
+        </details>
+      </div>
+    </article>
+    <article class="resource" id="gye-banco">
+      <div class="from"><b>Guayaquil</b>API de proyectos · JSON</div>
+      <div>
+        <h3>Registro histórico de la planta Las Esclusas</h3>
+        <p>P151439 registraba la construcción iniciada y la puesta en marcha como «No» al 30 de noviembre de 2023. El municipio documentó la operación contractual posterior.</p>
+        <p class="links"><a href="https://search.worldbank.org/api/v3/projects?format=json&amp;id=P151439&amp;fl=*" target="_blank" rel="noopener noreferrer">Recurso original</a> · <a href="https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations" target="_blank" rel="noopener noreferrer">Prueba de licencia</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" target="_blank" rel="noopener noreferrer">CC BY 4.0 + World Bank Dataset Terms</a></p>
+        <p class="attribution">The World Bank: World Bank Projects &amp; Operations: P151439</p>
+        <details>
+          <summary>Ver campos extraídos y huella SHA-256</summary>
+          <pre>{
+  &quot;id_proyecto&quot;: &quot;P151439&quot;,
+  &quot;nombre_proyecto&quot;: &quot;EC Guayaquil Wastewater Management Project&quot;,
+  &quot;indicadores&quot;: [
+    {
+      &quot;nombre&quot;: &quot;Start of Construction of Las Esclusas WWTP&quot;,
+      &quot;valor&quot;: &quot;Yes&quot;,
+      &quot;fecha&quot;: &quot;2023-11-30&quot;
+    },
+    {
+      &quot;nombre&quot;: &quot;Commissioning of Las Esclusas WWTP&quot;,
+      &quot;valor&quot;: &quot;No&quot;,
+      &quot;fecha&quot;: &quot;2023-11-30&quot;
+    }
+  ]
+}</pre>
+          <p class="attribution">Consulta 2026-11-27T22:33:11.298110+00:00 · HTTP 200 · SHA-256 7957cad74b077297410f3259e92939f4b630c16eecb2c8683293b7643b78043f</p>
+        </details>
+      </div>
+    </article>
+    <article class="resource" id="scu-pnud">
+      <div class="from"><b>Santiago de Cuba</b>API de Open UNDP · JSON</div>
+      <div>
+        <h3>Proyecto de adaptación a la sequía</h3>
+        <p>00103066 ubica el proyecto en la provincia de Santiago de Cuba y registra el periodo 2018–2022. El conjunto abierto contiene datos administrativos y de financiación.</p>
+        <p class="links"><a href="https://api.open.undp.org/api/projects/00103066.json" target="_blank" rel="noopener noreferrer">Recurso original</a> · <a href="https://undp.github.io/open.undp.org/" target="_blank" rel="noopener noreferrer">Prueba de licencia</a> · <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener noreferrer">CC BY 3.0 IGO</a></p>
+        <p class="attribution">Programa de las Naciones Unidas para el Desarrollo. Open UNDP, proyecto 00103066.</p>
+        <details>
+          <summary>Ver campos extraídos y huella SHA-256</summary>
+          <pre>{
+  &quot;id_proyecto&quot;: &quot;00103066&quot;,
+  &quot;titulo&quot;: &quot;Adaptándonos a la sequía en Santiago de Cuba&quot;,
+  &quot;inicio&quot;: &quot;2018-06-30&quot;,
+  &quot;fin&quot;: &quot;2022-12-31&quot;,
+  &quot;ubicacion&quot;: &quot;Provincia de Santiago de Cuba&quot;,
+  &quot;nivel_territorial&quot;: &quot;ADM1&quot;,
+  &quot;gasto_usd&quot;: 1000446
+}</pre>
+          <p class="attribution">Consulta 2026-11-27T22:33:11.826911+00:00 · HTTP 200 · SHA-256 18e0434e565f088e8c67dd5eaf78c2c82c2ecfff21c6d58f261d4e39715c8420</p>
+        </details>
+      </div>
+    </article>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Identificadores de localidades de <a href="https://www.geonames.org/export/" target="_blank" rel="noopener noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <p>Inventario de investigación. La elección del piloto se hará con el modelo que acuerde el equipo.</p>
+    <p><a href="https://github.com/javierocaru-cyber/2026-equipo-gaaaa/tree/main/info%20de%20noticias">Carpeta de fuentes y documentación en GitHub</a></p>
+  </footer>
+
+  <script type="application/json" id="fichas-json">
+[
+  {
+    "id": "3435910",
+    "ciudad": "Buenos Aires",
+    "pais": "Argentina",
+    "lugar": "Cuenca del arroyo Vega, entre el cruce de Nueva York y Helguera y el Río de la Plata.",
+    "tema": "Inundaciones",
+    "titulo": "Un segundo túnel para el arroyo Vega",
+    "problema": "Las lluvias intensas desbordaban la capacidad de drenaje de la cuenca.",
+    "accion": "La ciudad construyó un segundo conducto para llevar el agua de lluvia al Río de la Plata. El Banco Mundial registra 8,4 km de túnel construido.",
+    "cuando": "La ciudad anunció la conexión final de los túneles el 28 de septiembre de 2019. La fecha exacta de entrada en servicio sigue pendiente.",
+    "actor": "Gobierno de la Ciudad de Buenos Aires, con financiación del Banco Mundial.",
+    "estado": "abierta",
+    "alcance": "La noticia de la conexión y el archivo municipal de obras declaran CC BY 2.5 Argentina. El indicador de longitud del Banco Mundial se publica bajo CC BY 4.0 con sus términos para conjuntos de datos.",
+    "fuentes": [
+      {
+        "etiqueta": "Noticia de la conexión · Gobierno de la Ciudad",
+        "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega"
+      },
+      {
+        "etiqueta": "BA Obras · ficha y licencia del archivo municipal",
+        "url": "https://data.buenosaires.gob.ar/dataset/ba-obras"
+      },
+      {
+        "etiqueta": "Indicador del túnel · Banco Mundial",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P145686&fl=*"
+      },
+      {
+        "etiqueta": "Condiciones de los datos del Banco Mundial",
+        "url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets"
+      }
+    ]
+  },
+  {
+    "id": "3860259",
+    "ciudad": "Córdoba",
+    "pais": "Argentina",
+    "lugar": "Barrio 1.º de Mayo, sede del Centro Verde Telas en el balance de 2023.",
+    "tema": "Residuos textiles",
+    "titulo": "El Centro Verde Telas recupera descartes textiles",
+    "problema": "Talleres, fábricas y hogares generaban retazos y telas que podían aprovecharse.",
+    "accion": "El municipio abrió un centro para recibir y clasificar descartes textiles y entregarlos a emprendimientos locales que los usan como materia prima.",
+    "cuando": "Apertura en octubre de 2022. La Municipalidad publicó su balance el 8 de diciembre de 2023.",
+    "actor": "Municipalidad de Córdoba y ente Córdoba Obras y Servicios.",
+    "estado": "referencia",
+    "alcance": "El balance sirve como referencia. Falta identificar un archivo con licencia abierta que distinga los textiles recuperados por este centro.",
+    "fuentes": [
+      {
+        "etiqueta": "Balance del Centro Verde Telas · Municipalidad de Córdoba",
+        "url": "https://cordoba.gob.ar/centro-verde-telas-desde-su-apertura-se-recolectaron-mas-de-100-toneladas-de-residuos-textiles/"
+      },
+      {
+        "etiqueta": "Ficha municipal de recuperación de materiales",
+        "url": "https://gobiernoabierto.cordoba.gob.ar/data/datos-abiertos/categoria/medio-ambiente/recuperacion-de-materiales-en-toneladas/155"
+      }
+    ]
+  },
+  {
+    "id": "3688689",
+    "ciudad": "Bogotá",
+    "pais": "Colombia",
+    "lugar": "Localidad de Suba, avenida La Sirena (calle 153), entre la avenida Boyacá y la carrera 54.",
+    "tema": "Drenaje urbano",
+    "titulo": "Espacios para recoger lluvia en la avenida La Sirena",
+    "problema": "El agua de lluvia que corre sobre el pavimento puede acumularse en la vía.",
+    "accion": "Al ampliar la avenida, el Distrito plantó árboles y construyó espacios alrededor de sus troncos que reciben agua de lluvia y ayudan a drenar la calle.",
+    "cuando": "El boletín del Instituto de Desarrollo Urbano sitúa la puesta en servicio el 8 de mayo de 2025.",
+    "actor": "Alcaldía de Bogotá e Instituto de Desarrollo Urbano (IDU).",
+    "estado": "referencia",
+    "alcance": "El portal de Bogotá contempla usos informativos o pedagógicos con enlace a la fuente. Sigue pendiente un conjunto abierto sobre el drenaje de esta avenida.",
+    "fuentes": [
+      {
+        "etiqueta": "Obras de drenaje en La Sirena · Alcaldía de Bogotá",
+        "url": "https://bogota.gov.co/mi-ciudad/movilidad/movilidad-en-bogota-estrena-ampliacion-avenida-la-sirena-o-calle-153"
+      },
+      {
+        "etiqueta": "Boletines de mayo de 2025 · Instituto de Desarrollo Urbano",
+        "url": "https://www.wideip.idu.gov.co/blog/boletines-de-prensa-idu-1?date_begin=2025-05-01+00%3A00%3A00&date_end=2025-06-01+00%3A00%3A00"
+      },
+      {
+        "etiqueta": "Términos del portal distrital",
+        "url": "https://bogota.gov.co/historico-alcaldia/politica-de-confidencialidad-y-terminos-de-uso"
+      }
+    ]
+  },
+  {
+    "id": "3674962",
+    "ciudad": "Medellín",
+    "pais": "Colombia",
+    "lugar": "Corredores a lo largo de vías y quebradas en distintas comunas de Medellín.",
+    "tema": "Calor urbano",
+    "titulo": "Corredores verdes junto a calles y quebradas",
+    "problema": "El pavimento y la escasez de sombra intensifican la exposición al calor urbano.",
+    "accion": "La Alcaldía plantó árboles, arbustos y jardines a lo largo de corredores urbanos y organizó su mantenimiento.",
+    "cuando": "Implantación inicial entre 2016 y 2019. La Alcaldía publicó un balance de mantenimiento el 27 de junio de 2024.",
+    "actor": "Alcaldía de Medellín.",
+    "estado": "referencia",
+    "alcance": "La cartografía consultada representa trazados previstos. Falta un inventario abierto de los corredores construidos y un estudio que mida el cambio de temperatura.",
+    "fuentes": [
+      {
+        "etiqueta": "Mantenimiento de corredores verdes · Alcaldía de Medellín",
+        "url": "https://www.medellin.gov.co/es/?p=320325"
+      },
+      {
+        "etiqueta": "Cartografía de planificación · GeoMedellín",
+        "url": "https://www.medellin.gov.co/geomedellin/datosAbiertos/306"
+      },
+      {
+        "etiqueta": "Términos del portal municipal",
+        "url": "https://www.medellin.gov.co/es/transparencia/politica-de-tratamientos-de-datos/"
+      }
+    ]
+  },
+  {
+    "id": "3536729",
+    "ciudad": "Santiago de Cuba",
+    "pais": "Cuba",
+    "lugar": "Provincia de Santiago de Cuba. La crónica del PNUD identifica las plantas de Quintero y Parada.",
+    "tema": "Sequía y abastecimiento",
+    "titulo": "Abastecimiento de agua frente a la sequía",
+    "problema": "La sequía prolongada dificultaba el suministro de agua potable.",
+    "accion": "El proyecto apoyó la gestión del agua en la provincia. El PNUD documentó mejoras en el bombeo de las plantas potabilizadoras de Quintero y Parada.",
+    "cuando": "El registro del proyecto abarca del 30 de junio de 2018 al 31 de diciembre de 2022.",
+    "actor": "Programa de las Naciones Unidas para el Desarrollo (PNUD) e Instituto Nacional de Recursos Hidráulicos de Cuba.",
+    "estado": "parcial",
+    "alcance": "La ficha abierta 00103066 contiene fechas, financiación y una ubicación provincial bajo CC BY 3.0 IGO. La cantidad de bombas y la población alcanzada proceden de la cobertura del proyecto y su permiso de reutilización sigue pendiente.",
+    "fuentes": [
+      {
+        "etiqueta": "Crónica del abastecimiento de agua · PNUD Cuba",
+        "url": "https://www.undp.org/es/cuba/noticias/cuando-el-agua-no-llega-la-tierra-cuatro-experiencias-de-la-lucha-de-cuba-ante-la-sequia"
+      },
+      {
+        "etiqueta": "Registro abierto del proyecto 00103066",
+        "url": "https://api.open.undp.org/api/projects/00103066.json"
+      },
+      {
+        "etiqueta": "Licencia de los datos de Open UNDP",
+        "url": "https://undp.github.io/open.undp.org/"
+      },
+      {
+        "etiqueta": "Evaluación final · PNUD",
+        "url": "https://erc.undp.org/evaluation/evaluations/detail/12470"
+      }
+    ]
+  },
+  {
+    "id": "3553478",
+    "ciudad": "La Habana",
+    "pais": "Cuba",
+    "lugar": "Bahía de La Habana y cursos de agua que desembocan en ella.",
+    "tema": "Contaminación del agua",
+    "titulo": "Control de vertidos en la bahía de La Habana",
+    "problema": "Los vertidos industriales y de servicios deterioraban el agua de la bahía.",
+    "accion": "El grupo encargado de sanear la bahía coordinó el control de vertidos y el seguimiento de la calidad del agua. Uno de sus responsables describió el trabajo en Granma.",
+    "cuando": "El reportaje del 6 de junio de 2014 recoge el balance de un programa iniciado en 1998.",
+    "actor": "Grupo de Trabajo Estatal para el Saneamiento, Conservación y Desarrollo de la Bahía de La Habana.",
+    "estado": "referencia",
+    "alcance": "El reportaje es una referencia histórica. Falta localizar datos reutilizables de esta intervención con una licencia abierta.",
+    "fuentes": [
+      {
+        "etiqueta": "Entrevista al responsable técnico del programa · Granma",
+        "url": "https://www.granma.cu/ciencia/2014-06-06/saneamiento-sin-pausa"
+      }
+    ]
+  },
+  {
+    "id": "3652462",
+    "ciudad": "Quito",
+    "pais": "Ecuador",
+    "lugar": "Parques metropolitanos Itchimbía y Bicentenario.",
+    "tema": "Radiación ultravioleta",
+    "titulo": "Avisos de radiación ultravioleta en parques",
+    "problema": "Las personas que pasan tiempo al aire libre pueden exponerse a niveles altos de radiación ultravioleta.",
+    "accion": "El municipio instaló dispositivos llamados solmáforos. Sus sensores miden la radiación y una señal de colores indica cuándo conviene tomar precauciones.",
+    "cuando": "El municipio documentó su funcionamiento en ambos parques el 26 de septiembre de 2022.",
+    "actor": "Municipio de Quito y Empresa Pública Metropolitana de Movilidad y Obras Públicas.",
+    "estado": "referencia",
+    "alcance": "Quito Informa declara derechos reservados. Queda por acreditar un permiso o encontrar un registro abierto sobre estos dispositivos.",
+    "fuentes": [
+      {
+        "etiqueta": "Avisos de radiación en los parques · Quito Informa",
+        "url": "https://www.quitoinforma.gob.ec/2022/09/26/el-solmaforo-identifica-el-nivel-de-radiacion-solar-en-dos-parques-metropolitanos/"
+      }
+    ]
+  },
+  {
+    "id": "3657509",
+    "ciudad": "Guayaquil",
+    "pais": "Ecuador",
+    "lugar": "Sector Las Esclusas, al sur de Guayaquil, junto al río Guayas.",
+    "tema": "Aguas residuales",
+    "titulo": "Las Esclusas trata aguas residuales urbanas",
+    "problema": "Las descargas de aguas residuales deterioraban la calidad del agua.",
+    "accion": "Guayaquil construyó la planta Las Esclusas para tratar aguas residuales antes de descargarlas en el río Guayas. La Alcaldía publicó un balance de su primer año de operación contractual.",
+    "cuando": "Los indicadores abiertos consultados tienen corte al 30 de noviembre de 2023. La Alcaldía sitúa el inicio de la operación contractual en agosto de 2024.",
+    "actor": "EMAPAG-EP, Alcaldía de Guayaquil e Interagua.",
+    "estado": "parcial",
+    "alcance": "El Banco Mundial publica los indicadores históricos de P151439 bajo CC BY 4.0 y sus términos para conjuntos de datos. El balance municipal de agosto de 2025 documenta la operación posterior. Queda por acreditar el permiso para reutilizar las cifras de ese balance.",
+    "fuentes": [
+      {
+        "etiqueta": "Primer año de operación · Alcaldía de Guayaquil",
+        "url": "https://guayaquil.gob.ec/en-su-primer-anio-ptar-las-esclusas-trato-agua-equivalente-a-27000-piscinas-olimpicas/"
+      },
+      {
+        "etiqueta": "Indicadores históricos de P151439 · Banco Mundial",
+        "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P151439&fl=*"
+      },
+      {
+        "etiqueta": "Licencia de Projects & Operations",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations"
+      },
+      {
+        "etiqueta": "Condiciones de los datos del Banco Mundial",
+        "url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets"
+      }
+    ]
+  },
+  {
+    "id": "3492908",
+    "ciudad": "Santo Domingo",
+    "pais": "República Dominicana",
+    "lugar": "Cañada Tiradentes, barrio Cristo Rey, Distrito Nacional.",
+    "tema": "Saneamiento urbano",
+    "titulo": "De cañada contaminada a parque en Cristo Rey",
+    "problema": "La cañada Tiradentes acumulaba residuos y aguas contaminadas junto a viviendas.",
+    "accion": "Las autoridades sanearon y cubrieron un tramo de la cañada y habilitaron Cristo Park como espacio público para el barrio.",
+    "cuando": "Inauguración el 8 de noviembre de 2023. Presidencia publicó un balance de aniversario en noviembre de 2024.",
+    "actor": "Corporación del Acueducto y Alcantarillado de Santo Domingo (CAASD) y Gobierno dominicano.",
+    "estado": "referencia",
+    "alcance": "Presidencia documenta la inauguración. Sigue pendiente una licencia aplicable a la nota o un registro abierto de la obra.",
+    "fuentes": [
+      {
+        "etiqueta": "Inauguración de Cristo Park · Presidencia",
+        "url": "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-cristo-park-para-beneficio-de-mas-de-350000-personas-de-seis"
+      },
+      {
+        "etiqueta": "Balance del primer aniversario · Presidencia",
+        "url": "https://www.presidencia.gob.do/noticias/en-primer-aniversario-del-cristo-park-destacan-la-influencia-de-la-obra-en-la-gente"
+      }
+    ]
+  },
+  {
+    "id": "3492914",
+    "ciudad": "Santiago de los Caballeros",
+    "pais": "República Dominicana",
+    "lugar": "Ribera del arroyo Gurabo y sistema de tratamiento de Rafey.",
+    "tema": "Contaminación fluvial",
+    "titulo": "Colectores para sanear el arroyo Gurabo",
+    "problema": "Las aguas residuales del arroyo llegaban al río Yaque del Norte y afectaban a familias de la ribera.",
+    "accion": "El programa instaló colectores que conducen las aguas residuales hacia la planta de Rafey. Las autoridades entregaron la obra por etapas.",
+    "cuando": "Primera y segunda etapas entregadas en 2023. INAPA documentó la supervisión de la tercera en mayo de 2026. Falta confirmar su entrega.",
+    "actor": "Instituto Nacional de Aguas Potables y Alcantarillados (INAPA) y Gobierno dominicano.",
+    "estado": "referencia",
+    "alcance": "Las notas y el boletín acreditan el avance de las obras. Sigue pendiente un recurso abierto que permita reutilizar sus datos.",
+    "fuentes": [
+      {
+        "etiqueta": "Entrega de la segunda etapa · Presidencia",
+        "url": "https://presidencia.gob.do/noticias/presidente-abinader-inaugura-segunda-etapa-saneamiento-de-arroyo-gurabo"
+      },
+      {
+        "etiqueta": "Supervisión de la tercera etapa · Boletín de INAPA",
+        "url": "https://inapa.gob.do/wp-content/uploads/2026/05/Boletin-Informativo-INAPA.pdf"
+      }
+    ]
+  }
+]
+  </script>
+  <script type="application/json" id="evidencia-json">
+{
+  "version": 1,
+  "transformacion": "Selección de campos y normalización de fechas y valores de la noticia.",
+  "recursos": [
+    {
+      "id": "ba-noticia",
+      "ciudad": "Buenos Aires",
+      "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "metodo": "Scraping de HTML",
+      "licencia": "CC BY 2.5 Argentina",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "prueba_licencia": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "atribucion": "Gobierno de la Ciudad Autónoma de Buenos Aires. Conexión final de los túneles del Arroyo Vega.",
+      "archivo": "v_gcba_conexion.html",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:33.134555+00:00",
+      "http": 200,
+      "url_final": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "sha256": "028c90c0c461f2d41467411c5786ac7918a30000937cdf29cdf2b4c11b6a7cea",
+      "bytes": 51228,
+      "datos": {
+        "titulo": "Se realizó la conexión final de los túneles del Arroyo Vega",
+        "fecha_publicacion": "2019-09-28",
+        "longitud_km": 8.4,
+        "vecinos_segun_gcba": 315000,
+        "aviso_licencia": "Creative Commons Reconocimiento 2.5 Argentina"
+      }
+    },
+    {
+      "id": "ba-obras",
+      "ciudad": "Buenos Aires",
+      "url": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-legal-y-tecnica/ba-obras/dataset_ba_obras_historico.csv",
+      "metodo": "Descarga y filtrado de CSV",
+      "licencia": "CC BY 2.5 Argentina",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "prueba_licencia": "https://data.buenosaires.gob.ar/dataset/ba-obras",
+      "atribucion": "Gobierno de la Ciudad Autónoma de Buenos Aires. BA Obras, archivo histórico.",
+      "archivo": "ba_obras_hist.csv",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:30.080662+00:00",
+      "http": 200,
+      "url_final": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-legal-y-tecnica/ba-obras/dataset_ba_obras_historico.csv",
+      "sha256": "6804e4ba181b3b7c8a64c92bd33af1c006f6b4ced80cc4d81b5dc55b635d87f3",
+      "bytes": 1123767,
+      "datos": {
+        "contrato": "LPI 644/2015",
+        "numero_registros": 6,
+        "registros": [
+          {
+            "nombre": "Obra de Descarga",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel TBM (5.883 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel Pipe Jacking (2.396 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel natm ramal Elcano (441m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel natm Victorica (68 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Cámaras derivadoras",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-banco",
+      "ciudad": "Buenos Aires",
+      "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P145686&fl=*",
+      "metodo": "API de proyectos · JSON",
+      "licencia": "CC BY 4.0 + World Bank Dataset Terms",
+      "url_licencia": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "prueba_licencia": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+      "atribucion": "The World Bank: World Bank Projects & Operations: P145686",
+      "archivo": "wb_p145686_v3_proj.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.246263+00:00",
+      "http": 200,
+      "url_final": "https://search.worldbank.org/api/v3/projects?format=json&id=P145686&fl=*",
+      "sha256": "5f78de5e937a332e854d0f2fd248e6e65eb43a25345205128aeaa61b33a3d8ca",
+      "bytes": 25784,
+      "datos": {
+        "id_proyecto": "P145686",
+        "nombre_proyecto": "AR Flood Risk Management Support Project for the City of Buenos Aires",
+        "indicadores": [
+          {
+            "nombre": "Length of Vega drainage tunnel constructed",
+            "valor": "8.40",
+            "fecha": "2023-06-30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gye-banco",
+      "ciudad": "Guayaquil",
+      "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P151439&fl=*",
+      "metodo": "API de proyectos · JSON",
+      "licencia": "CC BY 4.0 + World Bank Dataset Terms",
+      "url_licencia": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "prueba_licencia": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+      "atribucion": "The World Bank: World Bank Projects & Operations: P151439",
+      "archivo": "wb_p151439_v3_proj.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.298110+00:00",
+      "http": 200,
+      "url_final": "https://search.worldbank.org/api/v3/projects?format=json&id=P151439&fl=*",
+      "sha256": "7957cad74b077297410f3259e92939f4b630c16eecb2c8683293b7643b78043f",
+      "bytes": 52745,
+      "datos": {
+        "id_proyecto": "P151439",
+        "nombre_proyecto": "EC Guayaquil Wastewater Management Project",
+        "indicadores": [
+          {
+            "nombre": "Start of Construction of Las Esclusas WWTP",
+            "valor": "Yes",
+            "fecha": "2023-11-30"
+          },
+          {
+            "nombre": "Commissioning of Las Esclusas WWTP",
+            "valor": "No",
+            "fecha": "2023-11-30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scu-pnud",
+      "ciudad": "Santiago de Cuba",
+      "url": "https://api.open.undp.org/api/projects/00103066.json",
+      "metodo": "API de Open UNDP · JSON",
+      "licencia": "CC BY 3.0 IGO",
+      "url_licencia": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "prueba_licencia": "https://undp.github.io/open.undp.org/",
+      "atribucion": "Programa de las Naciones Unidas para el Desarrollo. Open UNDP, proyecto 00103066.",
+      "archivo": "openundp_00103066.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.826911+00:00",
+      "http": 200,
+      "url_final": "https://api.open.undp.org/api/projects/00103066.json",
+      "sha256": "18e0434e565f088e8c67dd5eaf78c2c82c2ecfff21c6d58f261d4e39715c8420",
+      "bytes": 5681,
+      "datos": {
+        "id_proyecto": "00103066",
+        "titulo": "Adaptándonos a la sequía en Santiago de Cuba",
+        "inicio": "2018-06-30",
+        "fin": "2022-12-31",
+        "ubicacion": "Provincia de Santiago de Cuba",
+        "nivel_territorial": "ADM1",
+        "gasto_usd": 1000446
+      }
+    }
+  ]
+}
+  </script>
+  <script>
+    const fichas = JSON.parse(document.getElementById("fichas-json").textContent);
+    const porId = new Map(fichas.map(ficha => [ficha.id, ficha]));
+    const filtroPais = document.getElementById("pais");
+    const filtroEstado = document.getElementById("estado");
+    const grupos = document.querySelectorAll(".country");
+    const resultados = document.getElementById("resultados");
+    const sinCasos = document.getElementById("sin-casos");
+
+    function aplicarFiltros() {
+      let visibles = 0;
+      for (const grupo of grupos) {
+        const paisCoincide = !filtroPais.value || filtroPais.value === grupo.dataset.country;
+        let hayCoincidencias = false;
+        for (const ficha of grupo.querySelectorAll(".case")) {
+          const estadoCoincide = !filtroEstado.value || filtroEstado.value === ficha.dataset.status;
+          const visible = paisCoincide && estadoCoincide;
+          ficha.hidden = !visible;
+          if (visible) {
+            visibles += 1;
+            hayCoincidencias = true;
+          }
+        }
+        grupo.hidden = !hayCoincidencias;
+      }
+      resultados.textContent = visibles === 1 ? "1 caso" : visibles + " casos";
+      sinCasos.hidden = visibles > 0;
+    }
+
+    async function copiarFicha(boton) {
+      const ficha = porId.get(boton.dataset.copy);
+      const texto = [
+        ficha.titulo + " · " + ficha.ciudad + ", " + ficha.pais,
+        "Dónde · " + ficha.lugar,
+        "Problema · " + ficha.problema,
+        "Acción · " + ficha.accion,
+        "Cuándo · " + ficha.cuando,
+        "Responsable · " + ficha.actor,
+        "Reutilización · " + ficha.alcance,
+        "Fuentes",
+        ...ficha.fuentes.map(fuente => "- " + fuente.etiqueta + " — " + fuente.url)
+      ].join("\n");
+      const tarjeta = boton.closest(".case");
+      tarjeta.querySelector(".manual")?.remove();
+      let aviso = tarjeta.querySelector(".copy-feedback");
+      if (!aviso) {
+        aviso = document.createElement("p");
+        aviso.className = "copy-feedback";
+        aviso.setAttribute("role", "status");
+        tarjeta.append(aviso);
+      }
+      try {
+        await navigator.clipboard.writeText(texto);
+        aviso.textContent = "Ficha copiada.";
+      } catch {
+        const campo = document.createElement("textarea");
+        campo.className = "manual";
+        campo.value = texto;
+        campo.readOnly = true;
+        campo.setAttribute("aria-label", "Ficha lista para copiar");
+        tarjeta.append(campo);
+        aviso.textContent = "Usa Ctrl+C o el menú Copiar.";
+        campo.focus();
+        campo.select();
+      }
+    }
+
+    filtroPais.addEventListener("change", aplicarFiltros);
+    filtroEstado.addEventListener("change", aplicarFiltros);
+    document.querySelectorAll("[data-copy]").forEach(boton => {
+      boton.addEventListener("click", () => copiarFicha(boton));
+    });
+    document.getElementById("descargar").addEventListener("click", () => {
+      const datos = document.getElementById("evidencia-json").textContent.trim() + "\n";
+      const url = URL.createObjectURL(new Blob([datos], { type: "application/json" }));
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = "evidencia_abierta.json";
+      document.body.append(enlace);
+      enlace.click();
+      enlace.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>

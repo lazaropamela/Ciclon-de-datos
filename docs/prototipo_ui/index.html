@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmbientIA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@300;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Arquitectura CSS modular -->
+    <link rel="stylesheet" href="./src/styles/01-palette-tokens.css" />
+    <link rel="stylesheet" href="./src/styles/02-base-layout.css" />
+    <link rel="stylesheet" href="./src/styles/03-components.css" />
+    <link rel="stylesheet" href="./src/styles/04-screen-hero.css" />
+    <link rel="stylesheet" href="./src/styles/05-screen-explorer.css" />
+    <link rel="stylesheet" href="./src/styles/06-screen-matches.css" />
+  </head>
+
+  <body>
+    <!-- Viewport fijo 100vh tipo App / Dashboard (desliza automáticamente entre vistas) -->
+    <div class="app-viewport">
+      <div class="app-track" id="app-track">
+        <!-- ==================== VISTA 1: INICIO (EXACTO AL BOCETO) ==================== -->
+        <section id="view-intro" class="app-view view-intro" aria-labelledby="intro-question">
+          <!-- Cabecera exacta del boceto: AmbientIA arriba-izq | ODS □□□ arriba-der -->
+          <header class="intro-header">
+            <div class="brand-inline" aria-label="AmbientIA">
+              <svg class="brand-cloud-icon" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>AmbientIA</span>
+              <svg class="brand-cloud-icon brand-cloud-icon--sm" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <div class="ods-badge-group" aria-label="ODS">
+              <span class="ods-label">ODS</span>
+              <div class="ods-squares">
+                <span class="ods-square" title="ODS 11">11</span>
+                <span class="ods-square ods-square--climate" title="ODS 13">13</span>
+                <span class="ods-square ods-square--cobalt" title="ODS 15">15</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Centro exacto del boceto: Pregunta + Botón VAMOS -->
+          <div class="intro-center">
+            <h1 id="intro-question" class="intro-question">
+              ¿Qué podemos aprender de una comunidad similar?
+            </h1>
+
+            <button type="button" class="btn-vamos" id="btn-vamos">
+              VAMOS
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== VISTA 2 y 3: DASHBOARD MAPA 3D + DIAGNÓSTICO ==================== -->
+        <section id="view-explorer" class="app-view view-explorer" aria-label="Dashboard mapa satelital 3D">
+          <!-- Cabecera exacta del boceto: AmbientIA arriba-derecha -->
+          <header class="explorer-topbar">
+            <button type="button" class="back-pill-subtle" id="btn-back-intro" title="Volver al inicio">
+              ↑ Inicio
+            </button>
+
+            <div class="brand-inline brand-inline--glass" aria-label="AmbientIA">
+              <svg class="brand-cloud-icon" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>AmbientIA</span>
+              <svg class="brand-cloud-icon brand-cloud-icon--sm" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+          </header>
+
+          <!-- Fondo mar satélite continuo (solo América Latina y el Caribe) -->
+          <div class="explorer-sea-bg" aria-hidden="true"></div>
+
+          <div class="explorer-canvas">
+            <!-- Izquierda: Mapa satelital relieve 3D + selector inferior [.... v] + controles +/- -->
+            <div class="map-zone">
+              <div id="map-relief-container" class="map-relief-host"></div>
+
+              <!-- Selector inferior izquierdo exacto al boceto -->
+              <div class="map-selector-dock">
+                <div class="community-select-wrap">
+                  <span class="select-search-badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <label for="community-dropdown" class="sr-only">Seleccionar comunidad</label>
+                  <select id="community-dropdown" class="community-select"></select>
+                  <span class="select-chevron" aria-hidden="true">▾</span>
+                </div>
+              </div>
+
+              <!-- Controles compactos 3D / + / - estilo TheTrail junto al continente -->
+              <div class="map-controls-dock" role="toolbar" aria-label="Controles del mapa">
+                <button type="button" class="map-ctrl-btn is-active" id="map-ctrl-3d" title="Relieve 3D">3D</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-zoom-in" title="Acercar">+</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-zoom-out" title="Alejar">−</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-reset" title="Centrar">⌖</button>
+              </div>
+            </div>
+
+            <!-- Derecha: Vista 2 (Selecciona tu comunidad y .... + barco) -> Vista 3 (Tarjeta problemas + ATLAS + ANALIZANDO COINCIDENCIA) -->
+            <aside class="explorer-side" id="problem-panel-container"></aside>
+          </div>
+        </section>
+
+        <!-- ==================== VISTA 4: COINCIDENCIAS CON OTRAS COMUNIDADES ==================== -->
+        <section id="view-matches" class="app-view view-matches" aria-label="Coincidencias con otras comunidades">
+          <div class="matches-dashboard-shell" id="matches-gallery-container"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Modal de detalle (comparación de comunidad o ampliación de lámina ATLAS) -->
+    <div id="app-modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet">
+        <button type="button" class="modal-close-btn" id="app-modal-close" aria-label="Cerrar">✕</button>
+        <div id="app-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Módulos JS -->
+    <script src="./src/data/atlasCatalog.js"></script>
+    <script src="./src/data/communities.js"></script>
+    <script src="./src/engine/similarityEngine.js"></script>
+    <script src="./src/components/mapRelief3D.js"></script>
+    <script src="./src/components/problemPanel.js"></script>
+    <script src="./src/components/matchesGallery.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>

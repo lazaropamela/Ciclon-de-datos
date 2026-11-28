@@ -1,0 +1,4 @@
+﻿k,n_submuestra,kmeans_sil_test_eucl,kmedoids_sil_test_gower,kmeans_ARI_espacial,kmedoids_ARI_espacial,ARI_kmeans_vs_kmedoids,kmeans_NMI_clima,kmedoids_NMI_clima,kmedoids_min_cluster_pct
+3,3500,0.1938,0.1875,0.8235,0.6134,0.4733,0.3452,0.3372,17.73
+4,3500,0.1807,0.1727,0.7323,0.4094,0.3611,0.3732,0.3272,13.78
+5,3500,0.1681,0.1581,0.4889,0.3926,0.4172,0.3338,0.3214,10.18

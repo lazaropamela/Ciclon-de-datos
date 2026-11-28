@@ -1,0 +1,23 @@
+{
+  "n_comunidades_originales": 32872,
+  "n_comunidades_validas": 32854,
+  "n_subcuencas_unicas": 16904,
+  "n_descartadas_sin_poligono": 16,
+  "n_descartadas_nulos": 2,
+  "k_final": 5,
+  "pca_n_components": 7,
+  "pca_varianza_acumulada": 0.9124,
+  "margen_minimo": 0.0,
+  "n_margenes_negativos": 0,
+  "tau_frontera_calibrado": 0.193,
+  "tau_tipica_calibrado": 0.485,
+  "nmi_bioma": 0.2127,
+  "nmi_zona_climatica": 0.3548,
+  "nombres_clusters": {
+    "0": "Llanuras tropicales cálidas húmedas",
+    "1": "Subtropical / templado húmedo (lluvia uniforme)",
+    "2": "Árido / semiárido estacional",
+    "3": "Sierras y laderas cálido-templadas subhúmedas",
+    "4": "Alta montaña fría"
+  }
+}

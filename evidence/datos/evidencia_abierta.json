@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "transformacion": "Selección de campos y normalización de fechas y valores de la noticia.",
+  "recursos": [
+    {
+      "id": "ba-noticia",
+      "ciudad": "Buenos Aires",
+      "url": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "metodo": "Scraping de HTML",
+      "licencia": "CC BY 2.5 Argentina",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "prueba_licencia": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "atribucion": "Gobierno de la Ciudad Autónoma de Buenos Aires. Conexión final de los túneles del Arroyo Vega.",
+      "archivo": "v_gcba_conexion.html",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:33.134555+00:00",
+      "http": 200,
+      "url_final": "https://buenosaires.gob.ar/gcaba_historico/noticias/se-realizo-la-conexion-final-de-los-tuneles-del-arroyo-vega",
+      "sha256": "028c90c0c461f2d41467411c5786ac7918a30000937cdf29cdf2b4c11b6a7cea",
+      "bytes": 51228,
+      "datos": {
+        "titulo": "Se realizó la conexión final de los túneles del Arroyo Vega",
+        "fecha_publicacion": "2019-09-28",
+        "longitud_km": 8.4,
+        "vecinos_segun_gcba": 315000,
+        "aviso_licencia": "Creative Commons Reconocimiento 2.5 Argentina"
+      }
+    },
+    {
+      "id": "ba-obras",
+      "ciudad": "Buenos Aires",
+      "url": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-legal-y-tecnica/ba-obras/dataset_ba_obras_historico.csv",
+      "metodo": "Descarga y filtrado de CSV",
+      "licencia": "CC BY 2.5 Argentina",
+      "url_licencia": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "prueba_licencia": "https://data.buenosaires.gob.ar/dataset/ba-obras",
+      "atribucion": "Gobierno de la Ciudad Autónoma de Buenos Aires. BA Obras, archivo histórico.",
+      "archivo": "ba_obras_hist.csv",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:30.080662+00:00",
+      "http": 200,
+      "url_final": "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/secretaria-legal-y-tecnica/ba-obras/dataset_ba_obras_historico.csv",
+      "sha256": "6804e4ba181b3b7c8a64c92bd33af1c006f6b4ced80cc4d81b5dc55b635d87f3",
+      "bytes": 1123767,
+      "datos": {
+        "contrato": "LPI 644/2015",
+        "numero_registros": 6,
+        "registros": [
+          {
+            "nombre": "Obra de Descarga",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel TBM (5.883 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel Pipe Jacking (2.396 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel natm ramal Elcano (441m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Túnel natm Victorica (68 m)",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          },
+          {
+            "nombre": "Cámaras derivadoras",
+            "entorno": "Cuenca Arroyo Vega",
+            "barrio": "Belgrano",
+            "comuna": "13",
+            "etapa": "Finalizada",
+            "porcentaje_avance": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ba-banco",
+      "ciudad": "Buenos Aires",
+      "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P145686&fl=*",
+      "metodo": "API de proyectos · JSON",
+      "licencia": "CC BY 4.0 + World Bank Dataset Terms",
+      "url_licencia": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "prueba_licencia": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+      "atribucion": "The World Bank: World Bank Projects & Operations: P145686",
+      "archivo": "wb_p145686_v3_proj.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.246263+00:00",
+      "http": 200,
+      "url_final": "https://search.worldbank.org/api/v3/projects?format=json&id=P145686&fl=*",
+      "sha256": "5f78de5e937a332e854d0f2fd248e6e65eb43a25345205128aeaa61b33a3d8ca",
+      "bytes": 25784,
+      "datos": {
+        "id_proyecto": "P145686",
+        "nombre_proyecto": "AR Flood Risk Management Support Project for the City of Buenos Aires",
+        "indicadores": [
+          {
+            "nombre": "Length of Vega drainage tunnel constructed",
+            "valor": "8.40",
+            "fecha": "2023-06-30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gye-banco",
+      "ciudad": "Guayaquil",
+      "url": "https://search.worldbank.org/api/v3/projects?format=json&id=P151439&fl=*",
+      "metodo": "API de proyectos · JSON",
+      "licencia": "CC BY 4.0 + World Bank Dataset Terms",
+      "url_licencia": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+      "prueba_licencia": "https://datacatalog.worldbank.org/search/dataset/0037800/world-bank-projects-operations",
+      "atribucion": "The World Bank: World Bank Projects & Operations: P151439",
+      "archivo": "wb_p151439_v3_proj.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.298110+00:00",
+      "http": 200,
+      "url_final": "https://search.worldbank.org/api/v3/projects?format=json&id=P151439&fl=*",
+      "sha256": "7957cad74b077297410f3259e92939f4b630c16eecb2c8683293b7643b78043f",
+      "bytes": 52745,
+      "datos": {
+        "id_proyecto": "P151439",
+        "nombre_proyecto": "EC Guayaquil Wastewater Management Project",
+        "indicadores": [
+          {
+            "nombre": "Start of Construction of Las Esclusas WWTP",
+            "valor": "Yes",
+            "fecha": "2023-11-30"
+          },
+          {
+            "nombre": "Commissioning of Las Esclusas WWTP",
+            "valor": "No",
+            "fecha": "2023-11-30"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scu-pnud",
+      "ciudad": "Santiago de Cuba",
+      "url": "https://api.open.undp.org/api/projects/00103066.json",
+      "metodo": "API de Open UNDP · JSON",
+      "licencia": "CC BY 3.0 IGO",
+      "url_licencia": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "prueba_licencia": "https://undp.github.io/open.undp.org/",
+      "atribucion": "Programa de las Naciones Unidas para el Desarrollo. Open UNDP, proyecto 00103066.",
+      "archivo": "openundp_00103066.json",
+      "origen": "Descarga oficial con manifiesto HTTP y huella verificada",
+      "fecha_captura_utc": "2026-11-27T22:33:11.826911+00:00",
+      "http": 200,
+      "url_final": "https://api.open.undp.org/api/projects/00103066.json",
+      "sha256": "18e0434e565f088e8c67dd5eaf78c2c82c2ecfff21c6d58f261d4e39715c8420",
+      "bytes": 5681,
+      "datos": {
+        "id_proyecto": "00103066",
+        "titulo": "Adaptándonos a la sequía en Santiago de Cuba",
+        "inicio": "2018-06-30",
+        "fin": "2022-12-31",
+        "ubicacion": "Provincia de Santiago de Cuba",
+        "nivel_territorial": "ADM1",
+        "gasto_usd": 1000446.0
+      }
+    }
+  ]
+}

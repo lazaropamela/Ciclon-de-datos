@@ -1,0 +1,422 @@
+/**
+ * ==========================================================================
+ * AMBIENTIA · SRC/DATA/COMMUNITIES.JS
+ * Dataset de muestra estructurado para América Latina y el Caribe (LAC).
+ *
+ * CÓMO CONECTAR LOS DATOS REALES DE BASINATLAS + GEONAMES + GHSL:
+ * Reemplaza o carga este arreglo manteniendo las mismas propiedades (`indicators`,
+ * `missingNotes`, `lat`, `lng`, `countryCode`). Toda la interfaz se actualiza sola.
+ * ==========================================================================
+ */
+
+window.AMBIENTIA_DATA = (function () {
+  const COMMUNITIES = [
+    {
+      id: 'ar-villa-yacanto',
+      geonameId: '3832729',
+      name: 'Villa Yacanto de Calamuchita',
+      region: 'Córdoba',
+      country: 'Argentina',
+      countryCode: 'AR',
+      lat: -32.1069,
+      lng: -64.7544,
+      basinName: 'Cuenca Alta Río Santa Rosa',
+      biome: 'Bosque Serrano & Pastizal de Altura',
+      population: 3850,
+      photo: './assets/communities/villa-yacanto.jpg',
+      problems: [
+        { label: 'Incendios de interfaz urbano-forestal', severity: 'high' },
+        { label: 'Presión turística sobre cuenca serrana', severity: 'medium' },
+        { label: 'Expansión urbana en laderas', severity: 'medium' },
+      ],
+      summary:
+        'Localidad serrana al pie del Cerro Champaquí con bosque de montaña, cabeceras hídricas sensibles y crecimiento residencial acelerado.',
+      indicators: {
+        temperature: 14.6,
+        precipitation: 920,
+        discharge: 18.4,
+        elevation: 1185,
+        forestCover: 56,
+        urbanExtent: 4.8,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'mx-valle-de-bravo',
+      geonameId: '3514951',
+      name: 'Valle de Bravo',
+      region: 'Estado de México',
+      country: 'México',
+      countryCode: 'MX',
+      lat: 19.1947,
+      lng: -100.1314,
+      basinName: 'Subcuenca Amanalco–Valle de Bravo',
+      biome: 'Bosque Templado de Pino-Encino',
+      population: 61590,
+      photo: './assets/communities/valle-de-bravo.jpg',
+      problems: [
+        { label: 'Estrés de abastecimiento hídrico', severity: 'high' },
+        { label: 'Interfaz urbano-forestal vulnerable', severity: 'high' },
+        { label: 'Presión inmobiliaria en bosque', severity: 'medium' },
+      ],
+      summary:
+        'Comunidad de montaña templada cuya subcuenca aporta agua al sistema Cutzamala y gestiona tensión entre bosque nativo y expansión residencial.',
+      indicators: {
+        temperature: 15.8,
+        precipitation: 1080,
+        discharge: 22.1,
+        elevation: 1830,
+        forestCover: 64,
+        urbanExtent: 7.4,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'cl-pucon',
+      geonameId: '3875024',
+      name: 'Pucón',
+      region: 'La Araucanía',
+      country: 'Chile',
+      countryCode: 'CL',
+      lat: -39.2822,
+      lng: -71.9543,
+      basinName: 'Cuenca Río Toltén / Villarrica',
+      biome: 'Bosque Templado Lluvioso Valdiviano',
+      population: 28520,
+      photo: './assets/communities/pucon.jpg',
+      problems: [
+        { label: 'Parcelaciones sobre bosque nativo', severity: 'high' },
+        { label: 'Conservación de calidad lacustre', severity: 'medium' },
+        { label: 'Crecimiento turístico estacional', severity: 'medium' },
+      ],
+      summary:
+        'Comunidad precordillerana andina con monitoreo comunitario del lago y fuerte presión de loteos en zonas de interfaz bosque-ciudad.',
+      indicators: {
+        temperature: 11.4,
+        precipitation: 1920,
+        discharge: 64.5,
+        elevation: 980,
+        forestCover: 71,
+        urbanExtent: 6.2,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'co-villa-de-leyva',
+      geonameId: '3665900',
+      name: 'Villa de Leyva',
+      region: 'Boyacá',
+      country: 'Colombia',
+      countryCode: 'CO',
+      lat: 5.6361,
+      lng: -73.5242,
+      basinName: 'Subcuenca Río Cane–Iguaque',
+      biome: 'Bosque Altoandino & Valle Seco',
+      population: 16980,
+      photo: null,
+      problems: [
+        { label: 'Estrés hídrico estacional agudo', severity: 'high' },
+        { label: 'Erosión y restauración de suelos', severity: 'medium' },
+        { label: 'Crecimiento turístico patrimonial', severity: 'medium' },
+      ],
+      summary:
+        'Municipio de alta montaña entre páramo húmedo y valle seco, donde la disponibilidad de agua marca el límite de expansión urbana.',
+      indicators: {
+        temperature: 15.2,
+        precipitation: 860,
+        discharge: 12.8,
+        elevation: 2149,
+        forestCover: 41,
+        urbanExtent: 5.9,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'br-campos-do-jordao',
+      geonameId: '3467698',
+      name: 'Campos do Jordão',
+      region: 'São Paulo',
+      country: 'Brasil',
+      countryCode: 'BR',
+      lat: -22.7394,
+      lng: -45.5914,
+      basinName: 'Cuenca Río Sapucaí-Guaçu',
+      biome: 'Mata Atlántica de Altura',
+      population: 52710,
+      photo: null,
+      problems: [
+        { label: 'Deslizamientos en laderas ocupadas', severity: 'high' },
+        { label: 'Fragmentación de bosque serrano', severity: 'medium' },
+        { label: 'Ordenamiento turístico de montaña', severity: 'medium' },
+      ],
+      summary:
+        'Municipio serrano en la Serra da Mantiqueira con clima templado de altura, bosques de araucaria y desafíos de ocupación en pendiente.',
+      indicators: {
+        temperature: 14.3,
+        precipitation: 1560,
+        discharge: 29.6,
+        elevation: 1628,
+        forestCover: 62,
+        urbanExtent: 9.8,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'bo-samaipata',
+      geonameId: '3905804',
+      name: 'Samaipata',
+      region: 'Santa Cruz',
+      country: 'Bolivia',
+      countryCode: 'BO',
+      lat: -18.1802,
+      lng: -63.8756,
+      basinName: 'Cabecera Río Piraí',
+      biome: 'Bosque Tucumano-Boliviano & Yungas',
+      population: 10470,
+      photo: null,
+      problems: [
+        { label: 'Incendios forestales en cabeceras', severity: 'high' },
+        { label: 'Protección de nacientes de agua', severity: 'medium' },
+        { label: 'Presión agrícola sobre laderas', severity: 'medium' },
+      ],
+      summary:
+        'Comunidad de valles mesotérmicos vecina al Parque Nacional Amboró con activa gobernanza local para proteger sus nacientes de cuenca.',
+      indicators: {
+        temperature: 17.5,
+        precipitation: 980,
+        discharge: null,
+        elevation: 1650,
+        forestCover: 59,
+        urbanExtent: 3.1,
+      },
+      missingNotes: {
+        discharge:
+          'Microcuenca de cabecera sin estación calibrada en la muestra WaterGAP (ID-H01 sin dato).',
+      },
+    },
+    {
+      id: 'pe-urubamba',
+      geonameId: '3926606',
+      name: 'Urubamba',
+      region: 'Cusco',
+      country: 'Perú',
+      countryCode: 'PE',
+      lat: -13.3042,
+      lng: -72.1156,
+      basinName: 'Cuenca Media Vilcanota–Urubamba',
+      biome: 'Valle Interandino & Queñuales',
+      population: 21300,
+      photo: null,
+      problems: [
+        { label: 'Retroceso glaciar en cabeceras', severity: 'high' },
+        { label: 'Cambio de suelo agrícola a turístico', severity: 'high' },
+        { label: 'Gestión estacional de riego', severity: 'medium' },
+      ],
+      summary:
+        'Valle Sagrado andino dependiente de cabeceras glaciares y con rápida transformación territorial impulsada por el turismo.',
+      indicators: {
+        temperature: 13.4,
+        precipitation: 690,
+        discharge: 88.2,
+        elevation: 2871,
+        forestCover: 24,
+        urbanExtent: null,
+      },
+      missingNotes: {
+        urbanExtent:
+          'Huella urbana dispersa GHSL (ID-A03) pendiente de validación en núcleos periurbanos.',
+      },
+    },
+    {
+      id: 'cr-monteverde',
+      geonameId: '3622726',
+      name: 'Monteverde',
+      region: 'Puntarenas',
+      country: 'Costa Rica',
+      countryCode: 'CR',
+      lat: 10.3016,
+      lng: -84.8097,
+      basinName: 'Cuenca Río Guacimal / Tilarán',
+      biome: 'Bosque Nuboso Tropical Montano',
+      population: 4850,
+      photo: null,
+      problems: [
+        { label: 'Alteración térmica en bosque nuboso', severity: 'high' },
+        { label: 'Conectividad de corredores biológicos', severity: 'medium' },
+        { label: 'Gestión de ecoturismo comunitario', severity: 'low' },
+      ],
+      summary:
+        'Referente de conservación comunitaria en bosque de altura, sensible al aumento de temperatura y cambios en la nubosidad estacional.',
+      indicators: {
+        temperature: 18.4,
+        precipitation: 2480,
+        discharge: 34.2,
+        elevation: 1380,
+        forestCover: 84,
+        urbanExtent: 2.6,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'do-jarabacoa',
+      geonameId: '3503681',
+      name: 'Jarabacoa',
+      region: 'La Vega',
+      country: 'República Dominicana',
+      countryCode: 'DO',
+      lat: 19.1168,
+      lng: -70.6359,
+      basinName: 'Cuenca Alta Yaque del Norte',
+      biome: 'Bosque Montano de Pino Criollo',
+      population: 56800,
+      photo: null,
+      problems: [
+        { label: 'Protección de cabecera hídrica insular', severity: 'high' },
+        { label: 'Expansión de segundas residencias', severity: 'medium' },
+        { label: 'Interfaz bosque de pino y ciudad', severity: 'medium' },
+      ],
+      summary:
+        'Enclave serrano del Caribe donde nacen ríos clave de la isla, enfrentando presión residencial sobre bosques montanos.',
+      indicators: {
+        temperature: 21.1,
+        precipitation: 1640,
+        discharge: 41.0,
+        elevation: 940,
+        forestCover: 58,
+        urbanExtent: 6.7,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'ec-banos',
+      geonameId: '3660103',
+      name: 'Baños de Agua Santa',
+      region: 'Tungurahua',
+      country: 'Ecuador',
+      countryCode: 'EC',
+      lat: -1.3964,
+      lng: -78.4247,
+      basinName: 'Cuenca Alta Río Pastaza',
+      biome: 'Bosque Montano Andino-Amazónico',
+      population: 20018,
+      photo: null,
+      problems: [
+        { label: 'Riesgo hidrometeorológico y deslaves', severity: 'high' },
+        { label: 'Alta pendiente en cañón fluvial', severity: 'high' },
+        { label: 'Conectividad ecológica andino-amazónica', severity: 'medium' },
+      ],
+      summary:
+        'Comunidad andina encajonada en un cañón de gran caudal y pendiente pronunciada con gestión activa de riesgos naturales.',
+      indicators: {
+        temperature: 16.9,
+        precipitation: 1780,
+        discharge: 112.4,
+        elevation: 1820,
+        forestCover: 68,
+        urbanExtent: 5.1,
+      },
+      missingNotes: {},
+    },
+    {
+      id: 'gt-panajachel',
+      geonameId: '3591632',
+      name: 'Panajachel',
+      region: 'Sololá',
+      country: 'Guatemala',
+      countryCode: 'GT',
+      lat: 14.7418,
+      lng: -91.1568,
+      basinName: 'Cuenca Endorreica Lago Atitlán',
+      biome: 'Bosque Mixto Volcánico',
+      population: 16120,
+      photo: null,
+      problems: [
+        { label: 'Saneamiento y eutrofización del lago', severity: 'high' },
+        { label: 'Escorrentías urbanas hacia ribera', severity: 'high' },
+        { label: 'Presión constructiva costera', severity: 'medium' },
+      ],
+      summary:
+        'Municipio ribereño en una cuenca volcánica cerrada donde comunidades locales coordinan la protección del Lago de Atitlán.',
+      indicators: {
+        temperature: 18.1,
+        precipitation: 1320,
+        discharge: 15.6,
+        elevation: 1597,
+        forestCover: null,
+        urbanExtent: 11.4,
+      },
+      missingNotes: {
+        forestCover:
+          'Clase forestal GLC2000 (ID-L07) omitida por mosaico agroforestal en pendiente.',
+      },
+    },
+    {
+      id: 'uy-piriapolis',
+      geonameId: '3441103',
+      name: 'Piriápolis',
+      region: 'Maldonado',
+      country: 'Uruguay',
+      countryCode: 'UY',
+      lat: -34.8629,
+      lng: -55.2747,
+      basinName: 'Cuenca Arroyo Pan de Azúcar',
+      biome: 'Sierras Costeras & Monte Nativo',
+      population: 14320,
+      photo: null,
+      problems: [
+        { label: 'Interfaz cerro nativo y urbanización', severity: 'medium' },
+        { label: 'Estacionalidad turística costera', severity: 'medium' },
+        { label: 'Conservación de monte serrano', severity: 'medium' },
+      ],
+      summary:
+        'Localidad entre cerros costeros y el estuario platense que equilibra expansión turística con preservación de sierras nativas.',
+      indicators: {
+        temperature: 16.5,
+        precipitation: 1110,
+        discharge: 9.2,
+        elevation: 165,
+        forestCover: 28,
+        urbanExtent: 14.2,
+      },
+      missingNotes: {},
+    },
+  ];
+
+  const LENSES = [
+    {
+      id: 'balanced',
+      label: 'Balanceado',
+      weights: { temperature: 80, precipitation: 80, discharge: 70, elevation: 65, forestCover: 85, urbanExtent: 65 },
+    },
+    {
+      id: 'climate',
+      label: 'Clima',
+      weights: { temperature: 100, precipitation: 95, discharge: 45, elevation: 60, forestCover: 50, urbanExtent: 30 },
+    },
+    {
+      id: 'water',
+      label: 'Agua y Cuenca',
+      weights: { temperature: 50, precipitation: 95, discharge: 100, elevation: 50, forestCover: 60, urbanExtent: 35 },
+    },
+    {
+      id: 'forest',
+      label: 'Bosque y Relieve',
+      weights: { temperature: 65, precipitation: 65, discharge: 40, elevation: 100, forestCover: 100, urbanExtent: 45 },
+    },
+    {
+      id: 'urban',
+      label: 'Presión Urbana',
+      weights: { temperature: 45, precipitation: 45, discharge: 50, elevation: 40, forestCover: 80, urbanExtent: 100 },
+    },
+  ];
+
+  function getById(id) {
+    return COMMUNITIES.find((c) => c.id === id) || null;
+  }
+
+  return {
+    COMMUNITIES,
+    LENSES,
+    getById,
+  };
+})();

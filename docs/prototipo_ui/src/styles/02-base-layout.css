@@ -1,0 +1,100 @@
+/* ==========================================================================
+   AMBIENTIA · 02-BASE-LAYOUT.CSS
+   Layout fijo de App / Dashboard (100vw x 100vh sin scroll de página web).
+   Las vistas deslizan automáticamente mediante .app-track.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-obsidian);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    circle at 50% 35%,
+    var(--bg-canvas-light) 0%,
+    var(--bg-canvas) 60%,
+    var(--bg-canvas-deep) 100%
+  );
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Contenedor principal tipo app */
+.app-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Riel vertical que desliza automáticamente entre Vista 1 -> Vista 2/3 -> Vista 4 */
+.app-track {
+  width: 100%;
+  height: 300vh;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.85s var(--ease-smooth);
+  will-change: transform;
+}
+
+.app-track[data-step="0"] {
+  transform: translate3d(0, 0, 0);
+}
+
+.app-track[data-step="1"] {
+  transform: translate3d(0, -100vh, 0);
+}
+
+.app-track[data-step="2"] {
+  transform: translate3d(0, -200vh, 0);
+}
+
+/* Cada vista ocupa exactamente 100vw x 100vh */
+.app-view {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}

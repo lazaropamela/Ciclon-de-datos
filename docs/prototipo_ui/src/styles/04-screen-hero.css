@@ -1,0 +1,68 @@
+/* ==========================================================================
+   AMBIENTIA · 04-SCREEN-HERO.CSS
+   VISTA 1 (EXACTO AL BOCETO):
+   Solo AmbientIA arriba-izq, ODS + 3 cuadros arriba-der,
+   la pregunta central y el botón VAMOS. Sin textos extra.
+   ========================================================================== */
+
+.view-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.intro-header {
+  position: absolute;
+  top: clamp(22px, 3.2vw, 38px);
+  left: clamp(24px, 4vw, 52px);
+  right: clamp(24px, 4vw, 52px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.intro-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 36px;
+  max-width: 780px;
+  z-index: 2;
+}
+
+.intro-question {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.8vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--ink-obsidian);
+}
+
+.btn-vamos {
+  border: 0;
+  background: var(--ink-obsidian);
+  color: var(--ink-on-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 17px 54px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  transition: transform 0.28s var(--ease-smooth), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-vamos:hover {
+  transform: translateY(-3px);
+  background: var(--accent-cobalt);
+  box-shadow: var(--shadow-cobalt);
+}
+
+.btn-vamos:active {
+  transform: translateY(0);
+}

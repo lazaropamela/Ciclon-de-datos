@@ -1,0 +1,49 @@
+# --- Sistema operativo y editores ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# --- Python y entornos virtuales ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+*.egg-info/
+
+# --- Jupyter / Colab ---
+.ipynb_checkpoints/
+
+# --- Node.js y pruebas locales de la interfaz ---
+node_modules/
+npm-debug.log*
+*.log
+web/verificacion/
+web/capturas/
+web/capturas_verificacion/
+web/maquetas/
+
+# --- Secretos y configuración local ---
+.env
+.env.*
+
+# --- Datos descomprimidos pesados y salidas regenerables del modelo ---
+# El dataset maestro (57.5 MB descomprimido) se distribuye comprimido en data/basinatlas/*.zip:
+ambientia_lac_comunidades_basinatlas_v10.csv
+
+# Salidas pesadas regenerables al ejecutar model/01_tipologia_subcuencas.py y 02_motor_gemelas_gower.py:
+model/resultados/comunidades_tipologia_v2.csv
+model/resultados/subcuencas_tipologia_v2.csv
+model/resultados/ambientia_v2_frontend.json
+model/resultados/*.joblib
+*.xlsx
+
+# --- Excepciones explícitas (SI se versionan) ---
+!data/basinatlas/leyendas/HydroATLAS_v10_Legends.xlsx
+!web/data/ambientia-v2.json

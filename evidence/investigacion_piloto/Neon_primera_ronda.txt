@@ -1,0 +1,157 @@
+Primera ronda de Neon · Archivo histórico
+La comparación corregida y las verificaciones posteriores constan en Comparacion_de_lugares.md y Auditoria_Opus.md. Se conservan las cinco fichas de la entrega inicial.
+
+Se investigaron y verificaron **cinco casos piloto de acciones climáticas o ambientales ya realizadas** —uno por cada país presente en [lugares_coafina.html](../lugares_coafina.html)— usando **las cinco ciudades principales solicitadas** (no hizo falta recurrir a las ciudades de respaldo: Córdoba, Medellín, La Habana, Guayaquil ni Santiago de los Caballeros).
+
+**Procedencia y alcance de esta verificación (según [AGENTS.md](../../AGENTS.md)):**
+- **Datos de la organización / repositorio local:** Los nombres normalizados, códigos ISO, coordenadas e **IDs GeoNames** provienen del archivo local [lugares_coafina.html](../lugares_coafina.html) (referencia del kit de localidades de cinco países, documentado en [README.md](../../README.md) y [Notas_AmbientIA_27nov.md](../../DIA%2027/retos/reto%2005/Notas_AmbientIA_27nov.md)).
+- **Verificado en fuentes públicas (búsqueda web):** URLs directas, fechas, barrios/sectores, ejecutores, resultados reportados y textos de avisos legales/términos indexados.
+- **Pendiente para la fase posterior (revisión de Opus / pruebas técnicas):** No se ejecutó scraping ni descarga directa desde terminal (el entorno local corre sin red y la ronda es de verificación). En todos los casos queda pendiente inspeccionar el contenido literal en vivo de cada `robots.txt` y validar excepciones a nivel de página (fotografías de terceros, feeds RSS/API de noticias).
+
+---
+
+## Tabla resumen para revisión de Opus
+
+| País | Ciudad (ID GeoNames) | Barrio / Sector | Problema | Acción realizada | Ejecutor | Fecha acción | Resultado reportado | Fuente primaria (enlace directo) | Aviso de licencia / permiso | Estado del permiso (para scraping / reutilización) | Vía de obtención de datos |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Argentina (`AR`) | Buenos Aires (`3435910`) | Agronomía, Belgrano, Villa Ortúzar, Parque Chas, Colegiales (y traza de 13 barrios de la cuenca) | Inundaciones urbanas | Construcción y finalización del túnel del Segundo Emisario del Arroyo Vega (8,4 km) | GCBA (Min. de Desarrollo Urbano y Transporte) | Finalización anunciada 03/07/2019; puesta en operación nov. 2019 | Duplicación de capacidad de escurrimiento; 315.000 vecinos beneficiados directamente | [buenosaires.gob.ar](https://buenosaires.gob.ar/noticias/macri-y-rodriguez-larreta-anunciaron-la-finalizacion-de-las-obras-del-tunel-del-arroyo-vega) | [CC BY 2.5 AR · Términos GCBA](https://buenosaires.gob.ar/jefatura/innovacion/terminos-y-condiciones) | **Reutilización CC BY 2.5 AR verificada / Scraping de noticias PENDIENTE** | Portal CKAN y API en `data.buenosaires.gob.ar` (datasets); sin API documentada para `/noticias`; falta revisar `robots.txt` |
+| Colombia (`CO`) | Bogotá (`3688689`) | Localidad de Suba (Calle 153 entre Av. Boyacá y Cra. 54 / Av. Las Villas; entorno Canal Córdoba, Britalia, El Prado) | Escorrentía pluvial e inundaciones urbanas | Entrega de ampliación Av. La Sirena con 52 SUDS (alcorques inundables) y arbolado nativo | Alcaldía Mayor de Bogotá / IDU | 08/05/2025 | 52 SUDS instalados, 212 árboles nativos, 31.000 m² de espacio público (~15.000 m² verdes), >1.254.450 beneficiados | [bogota.gov.co](https://bogota.gov.co/movilidad/alcalde-galan-entrego-ampliacion-de-avenida-la-sirena-calle-153-en-suba) | [Términos de uso Bogota.gov.co](https://bogota.gov.co/sobre-este-sitio/politica-de-confidencialidad-y-terminos-de-uso) | **PENDIENTE** (reproducción limitada a fines informativos/pedagógicos; scraping masivo no autorizado) | Sin API oficial de noticias; alternativa CKAN/API (`CC BY 4.0`/`CC BY-SA 4.0`) en `datosabiertos.bogota.gov.co`; falta revisar `robots.txt` |
+| Cuba (`CU`) | Santiago de Cuba (`3536729`) | Ciudad de Santiago de Cuba (plantas Quintero y Parada) y poblado periurbano El Caney (+ Guamá) | Sequía y déficit hídrico | Proyecto «Adaptándonos a la sequía»: 8 electrobombas en plantas potabilizadoras, vigilancia hidrológica y capacitación | INRH y PNUD Cuba (financiamiento Federación de Rusia) | 2018–2022 (evaluación jun. 2022; relato PNUD 22/03/2023) | 501.640 beneficiados (>400.000 vía planta Quintero); 6 electrobombas en Quintero y 2 en Parada; ~800 capacitados | [undp.org](https://www.undp.org/es/cuba/stories/cuando-el-agua-no-llega-la-tierra-cuatro-experiencias-de-la-lucha-de-cuba-ante-la-sequia) *(corrob.: [trabajadores.cu](https://www.trabajadores.cu/20220624/evaluan-resultados-del-proyecto-adaptandonos-a-la-sequia/))* | [UNDP Copyright & Terms of Use](https://www.undp.org/copyright-terms-use) | **PENDIENTE (restringido para scraping sistemático / IA comercial sin permiso escrito)** | Preferible API JSON/XML (estándar IATI) y descargas en `open.undp.org`; scraping web de `undp.org` y `trabajadores.cu` sin autorización verificada |
+| Ecuador (`EC`) | Quito (`3652462`) | Parroquias Itchimbía (Parque Itchimbía) y La Concepción/Kennedy/Cotocollao (Parque Bicentenario); antecedente en Quitumbe (Parque Las Cuadras) | Radiación ultravioleta (UV) extrema | Instalación y operación de solmáforos con sensores ópticos UV y alerta visual de 6 colores (escala OMS) | Municipio del DMQ (EPMMOP y Secretaría de Ambiente) | Instalados desde 2015; verificados operativos el 20/10/2017 y 26/09/2022 | 3 solmáforos instalados (2 reportados activos en sep. 2022) con medición en tiempo real; sin cifra pública de visitas/reducción de daño | [quitoinforma.gob.ec](https://www.quitoinforma.gob.ec/2022/09/26/el-solmaforo-identifica-el-nivel-de-radiacion-solar-en-dos-parques-metropolitanos/) *(ant.: [oct. 2017](https://www.quitoinforma.gob.ec/2017/10/20/radiacion-solar-en-los-parques-metropolitanos-se-mide-con-los-solmaforos/))* | Sin página de licencia abierta; pie: `Copyright © Todos los derechos reservados. www.quito.gob.ec` | **PENDIENTE (bloqueante: Todos los derechos reservados)** | Sin API/permiso publicado para noticias; portal CKAN municipal en `gobiernoabierto.quito.gob.ec`; falta revisar `robots.txt` o pedir permiso |
+| República Dominicana (`DO`) | Santo Domingo (`3492908`) | Cristo Rey (y entorno: Ensanche La Fe, La Agustina, Barrio Obrero, Arroyo Hondo, La Puya; Distrito Nacional) | Contaminación hídrica/ambiental y riesgo de inundaciones en cañada urbana | Saneamiento, encajonamiento y construcción de Cristo Park sobre la cañada de la Av. Tiradentes | Presidencia de la República Dominicana y CAASD | Inaugurado el 08/11/2023 | 1,5 km de cañada saneada y convertida en parque; >350.000 personas beneficiadas en 6 sectores; inversión aprox. DOP 560 millones | [presidencia.gob.do](https://presidencia.gob.do/noticias/presidente-abinader-inaugura-cristo-park-para-beneficio-de-mas-de-350000-personas-de-seis) | Sin URL propia de términos en `presidencia.gob.do`; pie estándar: `Todos los derechos reservados` *(ref. ramo: [minpre.gob.do](https://minpre.gob.do/transparencia/index.php/sobre-nosotros/terminos-de-uso))* | **PENDIENTE (sin licencia abierta expresa ni política de scraping)** | Sin API oficial en `presidencia.gob.do`; portal estatal abierto en `datos.gob.do`; falta revisar `robots.txt` y términos propios del dominio |
+
+---
+
+## Fichas detalladas por caso piloto
+
+### 1. Argentina — Buenos Aires (Inundaciones urbanas)
+- **País:** Argentina (`AR`)
+- **Ciudad:** Buenos Aires
+- **ID GeoNames:** `3435910` (lat `-34.61315`, lon `-58.37723`, región `07`; fuente: [CSV de localidades, fila 3](../datos/lugares_paises_reto_coafina.csv#L3))
+- **Barrio:** Agronomía (inicio en Nueva York y Helguera), Villa Ortúzar, Parque Chas, Colegiales y Belgrano (Costanera Norte / Río de la Plata); el comunicado oficial extiende el beneficio de cuenca a 13 barrios, incluyendo también Núñez, Coghlan, Villa Urquiza, Villa Pueyrredón, Chacarita, La Paternal, Villa del Parque y Villa Devoto.
+- **Problema:** Inundaciones urbanas recurrentes en la cuenca del Arroyo Vega durante lluvias intensas.
+- **Acción:** Construcción y finalización del túnel del **Segundo Emisario del Arroyo Vega** dentro del Plan Hidráulico porteño (8,4 km totales: 5,9 km excavados con tuneladora TBM de 5,3 m de diámetro y 2,5 km ejecutados mediante *pipe jacking*).
+- **Quién la ejecutó:** Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA), a través del Ministerio de Desarrollo Urbano y Transporte (con anuncio conjunto con Presidencia de la Nación).
+- **Fecha de la acción:** Finalización de obra anunciada el **3 de julio de 2019**; puesta en funcionamiento concretada hacia **noviembre de 2019**.
+- **Resultado reportado:** Duplicación de la capacidad de drenaje y escurrimiento pluvial hacia el Río de la Plata y beneficio directo para **315.000 vecinos** (más población flotante estimada en torno al millón de personas).
+- **Enlace directo:** https://buenosaires.gob.ar/noticias/macri-y-rodriguez-larreta-anunciaron-la-finalizacion-de-las-obras-del-tunel-del-arroyo-vega
+- **Dónde se comprueba que ocurrió:**
+  - En la noticia oficial del GCBA del 3 de julio de 2019 (enlace directo arriba), que registra el anuncio de finalización del túnel, la extensión de 8,4 km, los 315.000 vecinos beneficiados y el objetivo de duplicar la capacidad de drenaje.
+  - Corroborado en la ficha de obra oficial del mismo portal: https://buenosaires.gob.ar/la-ciudad/noticias/las-obras-del-segundo-emisario-del-arroyo-vega (detalla Tramo 1 de 5,9 km, Tramo 2 de 2,5 km y puesta en funcionamiento en noviembre de 2019) y en la nota de mantenimiento posterior https://buenosaires.gob.ar/noticias/la-ciudad-finalizo-la-limpieza-del-segundo-emisario-del-arroyo-vega.
+- **Verificación de licencia, atribución y acceso a datos (`buenosaires.gob.ar`):**
+  - **Enlace al aviso de licencia:** https://buenosaires.gob.ar/jefatura/innovacion/terminos-y-condiciones (remite a https://creativecommons.org/licenses/by/2.5/ar/legalcode).
+  - **Material que cubre:** Contenidos del portal oficial del GCBA (noticias, textos, gacetillas, material gráfico/prensa y datasets), salvo mención expresa en contrario. Las marcas y logotipos institucionales permanecen protegidos.
+  - **Atribución exigida:** Reconocimiento explícito al Gobierno de la Ciudad Autónoma de Buenos Aires (GCBA), enlace a la licencia **Creative Commons Atribución 2.5 Argentina (CC BY 2.5 AR)** e indicación de cambios si existen obras derivadas.
+  - **Cómo permite obtener datos:** Para datos estructurados ofrece descarga directa y **API CKAN** en https://data.buenosaires.gob.ar/. Para la sección `/noticias` no se documenta una API pública oficial; los términos prohíben acciones que vulneren seguridad o accesos restringidos.
+  - **Estado del permiso:** **Reutilización de texto permitida (CC BY 2.5 AR) / Acceso automatizado (scraping) PENDIENTE.** Falta leer directamente https://buenosaires.gob.ar/robots.txt, comprobar si las notas tienen avisos de excepción para fotos de terceros y confirmar si existe feed RSS o endpoint oficial para noticias.
+
+---
+
+### 2. Colombia — Bogotá (Inundaciones y escorrentía pluvial)
+- **País:** Colombia (`CO`)
+- **Ciudad:** Bogotá
+- **ID GeoNames:** `3688689` (lat `4.60971`, lon `-74.08175`, región `34`; fuente: [CSV de localidades, fila 2](../datos/lugares_paises_reto_coafina.csv#L2))
+- **Barrio:** Localidad de **Suba** (corredor de la Avenida La Sirena / Calle 153 entre la Av. Boyacá y la carrera 54 / Av. Las Villas; zonas de influencia citadas en fuentes distritales: Canal Córdoba, Britalia y El Prado).
+- **Problema:** Escorrentía pluvial, encharcamientos/inundaciones urbanas y déficit de infraestructura verde permeable en corredor urbano.
+- **Acción:** Entrega y puesta en operación de la ampliación de la Avenida La Sirena (Calle 153) incorporando **52 Sistemas Urbanos de Drenaje Sostenible (SUDS)** tipo alcorques inundables, nuevas zonas verdes y arborización con especies nativas (arrayán, guayacán de Manizales, roble, entre otras).
+- **Quién la ejecutó:** Alcaldía Mayor de Bogotá y el **Instituto de Desarrollo Urbano (IDU)**.
+- **Fecha de la acción:** Entregada e inaugurada el **8 de mayo de 2025**.
+- **Resultado reportado:** **52 SUDS** en operación, **212 árboles nativos** plantados, **31.000 m²** de espacio público (incluyendo ~15.000 m² de zonas verdes y jardinería) y más de **1.254.450 habitantes beneficiados** en el área de influencia. *(Nota: la nota reporta infraestructura entregada y beneficiarios del corredor; no publica aún mediciones hidrológicas post-obra de reducción de caudales.)*
+- **Enlace directo:** https://bogota.gov.co/movilidad/alcalde-galan-entrego-ampliacion-de-avenida-la-sirena-calle-153-en-suba
+- **Dónde se comprueba que ocurrió:**
+  - En el comunicado oficial de entrega de la Alcaldía Mayor de Bogotá del 8 de mayo de 2025 (enlace directo arriba), corroborado en el índice temático institucional https://bogota.gov.co/noticias/temas/avenida-la-sirena y en cobertura de prensa local del mismo día que reproduce las cifras oficiales del IDU (52 SUDS, 212 árboles, 31.000 m²).
+- **Verificación de licencia, atribución y acceso a datos (`bogota.gov.co`):**
+  - **Enlace al aviso de licencia:** https://bogota.gov.co/sobre-este-sitio/politica-de-confidencialidad-y-terminos-de-uso
+  - **Material que cubre:** Textos, gráficos, logos, animaciones, audios y videos publicados en `bogota.gov.co` de propiedad de la Alcaldía Mayor de Bogotá o entidades distritales.
+  - **Atribución exigida:** Reproducción total o parcial, traducción o almacenamiento autorizados **únicamente con fines informativos o pedagógicos**, con obligación de dar crédito mediante **hipervínculo directo a `Bogota.gov.co`**.
+  - **Cómo permite obtener datos:** No se documenta una API pública para noticias en `bogota.gov.co`. Para datasets abiertos, el Distrito opera https://datosabiertos.bogota.gov.co/ sobre **CKAN** con API y licencias abiertas (`CC BY 4.0` / `CC BY-SA 4.0`). En Colombia, la doctrina de la SIC (Ley 1581 de 2012) advierte que el acceso público a un sitio web no autoriza extracción masiva automatizada sin control.
+  - **Estado del permiso:** **PENDIENTE.** Falta: (a) confirmar que el uso en CoAfina encaja estrictamente en fines informativos/pedagógicos (y que no exige uso comercial), (b) inspeccionar https://bogota.gov.co/robots.txt, (c) garantizar exclusión de datos personales y (d) comprobar si los inventarios de SUDS del IDU/SDA están disponibles directamente por API en `datosabiertos.bogota.gov.co`.
+
+---
+
+### 3. Cuba — Santiago de Cuba (Sequía y déficit hídrico)
+- **País:** Cuba (`CU`)
+- **Ciudad:** Santiago de Cuba
+- **ID GeoNames:** `3536729` (lat `20.02287`, lon `-75.82171`, región `15`; fuente: [CSV de localidades, fila 23](../datos/lugares_paises_reto_coafina.csv#L23))
+- **Barrio:** Ciudad de Santiago de Cuba (plantas potabilizadoras **Quintero** y **Parada**, más estación de bombeo de **Dos Ríos**) y el poblado periurbano / Consejo Popular **El Caney** (el proyecto cubrió además el municipio de Guamá).
+- **Problema:** Sequía prolongada y déficit hídrico con severa afectación al suministro de agua potable.
+- **Acción:** Ejecución del proyecto **«Adaptándonos a la sequía. Gestión sostenible del agua ante la sequía en Santiago de Cuba para una mayor resiliencia y adaptación al cambio climático»**: instalación de electrobombas en plantas potabilizadoras, fortalecimiento del bombeo en Dos Ríos, ampliación del monitoreo hidrológico y actualización de metodologías de vigilancia/alerta temprana de sequía, más talleres comunitarios y producción local de filtros de arcilla.
+- **Quién la ejecutó:** **Instituto Nacional de Recursos Hidráulicos (INRH)** y **Programa de las Naciones Unidas para el Desarrollo (PNUD Cuba)**, junto al gobierno local, con financiamiento de la **Federación de Rusia** (TFD-PNUD Rusia; presupuesto aproximado de USD 1 millón).
+- **Fecha de la acción:** Ejecutado entre **2018 y 2022** (resultados tras 4 años evaluados públicamente en **junio de 2022** en ExpoCaribe; relato institucional publicado por PNUD el **22 de marzo de 2023**).
+- **Resultado reportado:**
+  - **501.640 personas beneficiadas** en total (cifra redondeada por PNUD como «más de 500.000», de ellas >400.000 —80 % a 87 % de la ciudad— abastecidas por las plantas **Quintero** y **Parada**).
+  - **8 electrobombas instaladas** (6 en Quintero y 2 en Parada) y fortalecimiento de laboratorios de control de calidad del agua.
+  - Aproximadamente **800 personas capacitadas** en gestión de riesgos, producción de filtros de arcilla y comunicación con enfoque de género; 80 % de ejecución reportado al cierre de 2021.
+- **Enlace directo (fuente primaria institucional):** https://www.undp.org/es/cuba/stories/cuando-el-agua-no-llega-la-tierra-cuatro-experiencias-de-la-lucha-de-cuba-ante-la-sequia
+- **Dónde se comprueba que ocurrió:**
+  - En la publicación oficial de PNUD Cuba del 22 de marzo de 2023 (enlace directo arriba), que documenta los resultados ejecutados en Santiago de Cuba, El Caney, plantas Quintero y Parada, Dos Ríos y >500.000 beneficiados.
+  - Corroborado con cifras exactas de la evaluación de junio de 2022 (501.640 beneficiados, 6 electrobombas en Quintero, 2 en Parada, 800 capacitados) en la nota periodística original de *Trabajadores* (24 de junio de 2022): https://www.trabajadores.cu/20220624/evaluan-resultados-del-proyecto-adaptandonos-a-la-sequia/
+- **Verificación de licencia, atribución y acceso a datos:**
+  - **Fuente primaria (`undp.org`):**
+    - **Enlace al aviso de licencia:** https://www.undp.org/copyright-terms-use
+    - **Material que cubre:** Páginas web, historias, textos y materiales de `undp.org` (los informes o datasets concretos pueden declarar licencias CC IGO específicas; el nombre y emblema del PNUD son propiedad exclusiva y no pueden usarse sin permiso escrito).
+    - **Atribución exigida:** Citar al PNUD (UNDP) como fuente sin sugerir respaldo o patrocinio; cuando aplique CC IGO, incluir crédito, enlace a la licencia e indicación de modificaciones.
+    - **Cómo permite obtener datos:** Los términos advierten que se requiere **permiso previo por escrito** para reproducción/redistribución sistemática o recolección de datos orientada a entrenar/desarrollar sistemas comerciales de IA/ML, y permiten bloquear accesos automatizados que afecten la operación. **Alternativa abierta oficial:** datos estructurados de proyectos en JSON/XML vía estándar IATI y descargas en https://open.undp.org/.
+    - **Estado del permiso (`undp.org`):** **PENDIENTE (restringido para scraping de historias HTML).** Falta verificar si la historia concreta incluye una etiqueta CC IGO específica en su página, leer https://www.undp.org/robots.txt, comprobar si el proyecto figura vía API abierta en `open.undp.org`/IATI (vía recomendada en vez de scraping) o solicitar permiso escrito al PNUD.
+  - **Fuente corroborante (`trabajadores.cu`):**
+    - **Enlace al aviso de licencia:** No se encontró una página dedicada de licencia abierta ni Creative Commons en `trabajadores.cu` (órgano oficial de la CTC; dispone de canales RSS).
+    - **Estado del permiso (`trabajadores.cu`):** **PENDIENTE.** Falta revisar el pie legal completo y `robots.txt` de `trabajadores.cu` y obtener autorización si se pretende extracción automatizada más allá de cita con atribución.
+
+---
+
+### 4. Ecuador — Quito (Protección ante radiación UV extrema)
+- **País:** Ecuador (`EC`)
+- **Ciudad:** Quito
+- **ID GeoNames:** `3652462` (lat `-0.22985`, lon `-78.52495`, región `18`; fuente: [CSV de localidades, fila 4](../datos/lugares_paises_reto_coafina.csv#L4))
+- **Barrio:** Parroquia **Itchimbía** (Parque Metropolitano Itchimbía, colindante con La Tola y El Dorado) y parroquias **La Concepción / Kennedy / Cotocollao** (Parque Metropolitano Bicentenario); en el despliegue inicial también se incluyó el Parque Metropolitano **Las Cuadras** (sur de Quito, sector Quitumbe).
+- **Problema:** Exposición a **índices de radiación ultravioleta (UV) muy altos y extremos** por la altitud (>2.800 m s. n. m.) y la latitud ecuatorial de Quito, con riesgo de quemaduras y daño cutáneo en espacios abiertos.
+- **Acción:** Instalación y operación de **solmáforos** (estructuras de 2,5 m de alto × 50 cm de ancho equipadas con sensores ópticos y filtros UV calibrados bajo estándares de la OMS) que miden la radiación solar en tiempo real y alertan a visitantes mediante un código luminoso de 6 colores (verde claro/oscuro, amarillo, naranja, rojo y morado) sobre medidas de protección (gorra, gafas, protector solar o búsqueda de sombra).
+- **Quién la ejecutó:** Municipio del Distrito Metropolitano de Quito, mediante la **Secretaría de Ambiente** (monitoreo ambiental / REMMAQ) y la **Empresa Pública Metropolitana de Movilidad y Obras Públicas (EPMMOP)** (gestión y mantenimiento de parques metropolitanos).
+- **Fecha de la acción:** Despliegue inicial desde **2015** (con reportes oficiales de funcionamiento activo el **20 de octubre de 2017** y el **26 de septiembre de 2022**).
+- **Resultado reportado:** **3 solmáforos instalados** en parques metropolitanos (Las Cuadras, Itchimbía y Bicentenario); en septiembre de 2022 la EPMMOP reportó operativos los solmáforos en **2 parques metropolitanos** (Itchimbía y Bicentenario) entregando alerta UV en tiempo real durante la estación seca. *(Límite verificado: las notas municipales no reportan métricas cuantitativas de visitantes alertados ni impacto epidemiológico, y fuentes académicas/de prensa han señalado intermitencias de mantenimiento.)*
+- **Enlace directo:** https://www.quitoinforma.gob.ec/2022/09/26/el-solmaforo-identifica-el-nivel-de-radiacion-solar-en-dos-parques-metropolitanos/
+- **Dónde se comprueba que ocurrió:**
+  - En la nota oficial de la agencia municipal *Quito Informa* del 26 de septiembre de 2022 (enlace directo arriba), que describe los dispositivos en operación en Itchimbía y Bicentenario, sus especificaciones (2,5 m × 50 cm, sensores ópticos y filtros UV) y escala cromática.
+  - Corroborado históricamente por el reporte anterior del mismo portal (20 de octubre de 2017): https://www.quitoinforma.gob.ec/2017/10/20/radiacion-solar-en-los-parques-metropolitanos-se-mide-con-los-solmaforos/.
+  - *(Nota para Opus: si el equipo prefiere en Quito una intervención física con fecha de ejecución 2026 en vez del caso UV, se verificó también en el mismo portal la nota del 11 de enero de 2026 sobre Soluciones Basadas en la Naturaleza en cuatro segmentos de tres quebradas —Chuzalongo y San Pedro en los barrios Pueblo Unido, Nuevos Horizontes del Sur y Ciudadela El Ejército, Quitumbe—: https://www.quitoinforma.gob.ec/2026/01/11/quito-avanza-en-su-estrategia-para-conservar-quebradas-de-la-microcuenca-del-machangara/.)*
+- **Verificación de licencia, atribución y acceso a datos (`quitoinforma.gob.ec`):**
+  - **Enlace al aviso de licencia:** No se localizó una página dedicada de términos de uso o licencia abierta en `quitoinforma.gob.ec`. El pie de página del portal declara **`Copyright © Todos los derechos reservados. www.quito.gob.ec`** (contacto: `info@quitoinforma.gob.ec`). El Municipio publica políticas de privacidad en https://politicas-privacidad.quito.gob.ec/, pero estas cubren datos personales, no derechos de reutilización de noticias.
+  - **Material que cubre:** La reserva de derechos del pie de página cubre los contenidos editoriales y multimedia de *Quito Informa* / Municipio del DMQ.
+  - **Atribución exigida:** No existe licencia abierta que defina reglas de atribución para reutilización masiva; rige reserva de derechos (cualquier reproducción fuera de cita legal requiere autorización previa y crédito al Municipio del DMQ / *Quito Informa* / EPMMOP).
+  - **Cómo permite obtener datos:** No hay API ni permiso de acceso automatizado documentado para noticias de `quitoinforma.gob.ec`. El Municipio mantiene un portal de datos abiertos sobre CKAN en https://gobiernoabierto.quito.gob.ec/ (no confirmado para notas de prensa).
+  - **Estado del permiso:** **PENDIENTE (bloqueante para scraping/reproducción).** Falta: (a) verificar directamente https://quitoinforma.gob.ec/robots.txt y si existen feeds/endpoints públicos con condiciones claras, (b) confirmar si una ordenanza municipal otorga licencia abierta no reflejada en el pie de página o (c) solicitar autorización a `info@quitoinforma.gob.ec` / EPMMOP, o sustituir la ingesta por datasets abiertos de radiación UV (REMMAQ) en `gobiernoabierto.quito.gob.ec`.
+
+---
+
+### 5. República Dominicana — Santo Domingo (Contaminación ambiental e inundaciones en cañada urbana)
+- **País:** República Dominicana (`DO`)
+- **Ciudad:** Santo Domingo
+- **ID GeoNames:** `3492908` (lat `18.47186`, lon `-69.89232`, región `34` — Distrito Nacional; fuente: [CSV de localidades, fila 7](../datos/lugares_paises_reto_coafina.csv#L7))
+- **Barrio:** **Cristo Rey** (Distrito Nacional), con área de influencia directa reportada en los sectores **Ensanche La Fe, La Agustina, Barrio Obrero, Arroyo Hondo y La Puya de Arroyo Hondo**.
+- **Problema:** Contaminación hídrica y sanitaria, acumulación de basura, aguas residuales y vulnerabilidad ante desbordamientos/inundaciones en la cañada urbana de la avenida Tiradentes.
+- **Acción:** Saneamiento integral, encajonamiento y reconversión de **1,5 km** de la antigua cañada de la avenida Tiradentes en el parque ambiental y recreativo **Cristo Park** (con áreas verdes, vivero, ciclovía, anfiteatro e infraestructura comunitaria).
+- **Quién la ejecutó:** **Corporación del Acueducto y Alcantarillado de Santo Domingo (CAASD)** y **Presidencia de la República Dominicana**.
+- **Fecha de la acción:** Inaugurado el **8 de noviembre de 2023**.
+- **Resultado reportado:** **1,5 kilómetros** de cañada saneada y transformada en parque ambiental, más de **350.000 personas beneficiadas** en seis sectores del Distrito Nacional e inversión reportada de aproximadamente **DOP 560 millones** (RD\$ 560 millones).
+- **Enlace directo:** https://presidencia.gob.do/noticias/presidente-abinader-inaugura-cristo-park-para-beneficio-de-mas-de-350000-personas-de-seis
+- **Dónde se comprueba que ocurrió:**
+  - En el comunicado oficial de inauguración de la Presidencia de la República Dominicana del 8 de noviembre de 2023 (enlace directo arriba), que documenta la entrega encabezada por el presidente Luis Abinader y el director de la CAASD, la extensión de 1,5 km y los seis sectores beneficiados.
+  - Corroborado por registros de la CAASD (`caasd.gob.do`), la Comisión Presidencial de Apoyo al Desarrollo Barrial (`desarrollobarrial.gob.do`) y cobertura periodística local del 8 de noviembre de 2023.
+  - *(Nota para Opus: se verificó una segunda acción realizada en el mismo Distrito Nacional —la operación del barco solar **Interceptor 004** en el río Ozama, con >270 toneladas de residuos sólidos recolectados reportadas el 26 de febrero de 2025 en https://www.undp.org/es/dominican-republic/news/entidades-realizan-recorrido-en-rio-ozama-y-visitan-interceptor-004—; se priorizó **Cristo Park** como caso piloto para evaluar un quinto dominio distinto y contar con barrios delimitados dentro del Distrito Nacional.)*
+- **Verificación de licencia, atribución y acceso a datos (`presidencia.gob.do`):**
+  - **Enlace al aviso de licencia:** No se localizó una URL dedicada de «Términos de uso» indexada dentro de `presidencia.gob.do`. El pie de página estándar de sus portales muestra **`© [Año] Presidencia de la República Dominicana · Todos los derechos reservados`**. Como referencia normativa del mismo ramo (no necesariamente vinculante para el dominio `presidencia.gob.do`), el Ministerio de la Presidencia publica términos bajo estándar NORTIC en https://minpre.gob.do/transparencia/index.php/sobre-nosotros/terminos-de-uso.
+  - **Material que cubre:** Textos, fotografías, diseño y contenidos publicados en `presidencia.gob.do` bajo aviso de reserva de derechos.
+  - **Atribución exigida:** Sin licencia Creative Commons explícita en `presidencia.gob.do`; en la práctica institucional del Poder Ejecutivo dominicano se exige citar expresamente a la `Presidencia de la República Dominicana` sin alterar el sentido original, sujeto a derechos reservados.
+  - **Cómo permite obtener datos:** No se encontró API oficial ni autorización publicada de scraping en `presidencia.gob.do` (los términos del ramo prohíben acciones que sobrecarguen la infraestructura). Para datos abiertos estructurados existe el portal estatal https://datos.gob.do (sin confirmar si contiene datos de obras de CAASD).
+  - **Estado del permiso:** **PENDIENTE.** Falta: (a) comprobar en vivo el pie legal y https://presidencia.gob.do/robots.txt, (b) confirmar si existe una política de licenciamiento propia de `presidencia.gob.do` o de `caasd.gob.do` y (c) validar autorización expresa antes de cualquier scraping automatizado.
+
+---
+
+## Notas clave para la revisión de Opus (antes de probar scraping)
+
+1. **Brecha legal para scraping automatizado en los cinco dominios:**
+   - **Solo `buenosaires.gob.ar`** publica una licencia abierta explícita (**CC BY 2.5 AR**) que cubre sus contenidos web/noticias, aunque sigue pendiente comprobar `robots.txt` y si existe un feed RSS/endpoint antes de raspar HTML.
+   - **`bogota.gov.co`** limita la reproducción a fines informativos o pedagógicos con hipervínculo obligatorio y no autoriza scraping masivo.
+   - **`undp.org`** exige **permiso previo por escrito** para recolección sistemática o uso comercial de IA/ML; conviene evaluar si la ingesta debe migrar a la **API JSON/XML IATI de `open.undp.org`** en lugar de raspar páginas de historias.
+   - **`quitoinforma.gob.ec`** y **`presidencia.gob.do`** exhiben avisos de **`Todos los derechos reservados`** sin licencia abierta expresa: representan riesgo legal si se raspan sin permiso o sin migrar a fuentes/datasets abiertos equivalentes.
+2. **Verificación técnica pendiente en fase 2 (con acceso de red):** Leer y archivar la versión literal de los cinco `robots.txt` (`buenosaires.gob.ar/robots.txt`, `bogota.gov.co/robots.txt`, `www.undp.org/robots.txt`, `quitoinforma.gob.ec/robots.txt`, `presidencia.gob.do/robots.txt`), comprobar encabezados HTTP/feeds RSS y confirmar qué portales tienen contrapartida estructurada por API CKAN/IATI (`data.buenosaires.gob.ar`, `datosabiertos.bogota.gov.co`, `open.undp.org`, `gobiernoabierto.quito.gob.ec`, `datos.gob.do`).

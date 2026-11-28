@@ -1,0 +1,7 @@
+﻿esquema,k,pca_componentes_med,sil_train_media,sil_test_media,sil_test_sd,DB_test_media,CH_test_media,ARI_espacial_media,ARI_espacial_sd,estabilidad_subcuenca_media,min_cluster_pct_media,NMI_bioma_test,NMI_clima_test,ARI_vs_ponderado
+ponderado_bloques,3,7.0,0.2166,0.2072,0.0389,1.6327,1081.5,0.81,0.0589,0.9492,26.89,0.1913,0.3585,1.0
+ponderado_bloques,4,7.0,0.2098,0.1675,0.0358,1.701,880.0,0.5761,0.1641,0.799,15.69,0.2191,0.3733,1.0
+ponderado_bloques,5,7.0,0.2049,0.1703,0.0344,1.6491,838.2,0.695,0.1428,0.8599,13.04,0.2369,0.3873,1.0
+sin_ponderacion,3,7.0,0.1866,0.1823,0.024,1.7097,917.4,0.8139,0.0908,0.9365,27.25,0.2014,0.2582,0.5685
+sin_ponderacion,4,7.0,0.1787,0.1274,0.0353,1.9298,732.9,0.4697,0.1589,0.7378,18.86,0.2167,0.267,0.6373
+sin_ponderacion,5,7.0,0.1855,0.1436,0.0361,1.7317,723.8,0.6175,0.1535,0.8258,13.3,0.2365,0.3206,0.4884

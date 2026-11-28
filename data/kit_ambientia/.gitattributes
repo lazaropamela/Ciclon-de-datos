@@ -1,0 +1,4 @@
+# Conservar los bytes que comprueba el manifiesto SHA-256 del kit.
+datos/** -text
+documentacion/** -text
+licencias/** -text

@@ -1,0 +1,6 @@
+﻿nombre_cluster,Cálido y mésico,Cálido y seco,Cálido y árido,Extremadamente cálido y húmedo,Extremadamente cálido y xérico,Extremadamente cálido y árido,Extremadamente frío y mésico,Frío y húmedo,Frío y mésico,Templado cálido y mésico,Templado cálido y xérico,Templado fresco y húmedo,Templado fresco y seco,Templado fresco y xérico
+Alta montaña fría,0.062,0.091,0.0,0.005,0.0,0.0,0.045,0.002,0.144,0.491,0.025,0.034,0.097,0.006
+Llanuras tropicales cálidas húmedas,0.027,0.0,0.0,0.745,0.228,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Sierras y laderas cálido-templadas subhúmedas,0.354,0.297,0.0,0.26,0.034,0.0,0.0,0.0,0.0,0.032,0.023,0.0,0.0,0.0
+Subtropical / templado húmedo (lluvia uniforme),0.181,0.509,0.0,0.064,0.0,0.0,0.0,0.0,0.004,0.183,0.043,0.015,0.001,0.0
+Árido / semiárido estacional,0.2,0.192,0.054,0.082,0.007,0.057,0.0,0.0,0.001,0.082,0.299,0.001,0.013,0.013

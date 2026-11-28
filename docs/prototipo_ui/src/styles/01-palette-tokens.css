@@ -1,0 +1,75 @@
+/* ==========================================================================
+   AMBIENTIA · 01-PALETTE-TOKENS.CSS
+   ÚNICA fuente de verdad de colores, tipografía, radios y efectos glass.
+   Paleta extraída EXCLUSIVAMENTE de la imagen de inspiración (TheTrail).
+   ========================================================================== */
+
+:root {
+  /* 1. Superficies y Fondos (Niebla luminosa de estudio / mar satélite) */
+  --bg-canvas: #e7e9e8;
+  --bg-canvas-light: #f1f3f2;
+  --bg-canvas-deep: #dcdfde;
+  --bg-sea-halo: rgba(203, 211, 209, 0.52);
+
+  /* 2. Tintas y Textos (Obsidiana y Carbón) */
+  --ink-obsidian: #141615;
+  --ink-charcoal: #2a2e2c;
+  --ink-secondary: #535956;
+  --ink-muted: #787f7c;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.76);
+
+  /* 3. Cristales y Píldoras Translúcidas (Glassmorphism TheTrail) */
+  --glass-pill: rgba(166, 172, 169, 0.38);
+  --glass-pill-hover: rgba(145, 152, 148, 0.5);
+  --glass-surface: rgba(235, 237, 236, 0.74);
+  --glass-surface-strong: rgba(244, 245, 244, 0.88);
+  --glass-card-top: rgba(227, 230, 228, 0.86);
+  --glass-card-bottom: rgba(215, 219, 217, 0.68);
+  --glass-border: rgba(255, 255, 255, 0.68);
+  --glass-border-subtle: rgba(20, 22, 21, 0.08);
+  --surface-white: #ffffff;
+
+  /* 4. Acento Principal (Azul Cobalto Eléctrico — Tarjeta Mount Si Trail) */
+  --accent-cobalt: #1640f2;
+  --accent-cobalt-hover: #0f35d8;
+  --accent-cobalt-soft: rgba(22, 64, 242, 0.12);
+  --accent-cobalt-glow: rgba(22, 64, 242, 0.32);
+
+  /* 5. Micro-acentos Semánticos (Exclusivos de la imagen TheTrail) */
+  --accent-lime: #d5f346;
+  --accent-lime-soft: rgba(213, 243, 70, 0.24);
+  --accent-amber: #e2c54a;
+  --accent-coral: #df5649;
+  --accent-coral-soft: rgba(223, 86, 73, 0.16);
+
+  /* 6. Paleta Satelital Relieve 3D (Masa continental LAC) */
+  --terrain-deep: #244320;
+  --terrain-forest: #3f6830;
+  --terrain-olive: #6f8e46;
+  --terrain-ridge: #8a7550;
+  --terrain-peak: #c7c9c2;
+
+  /* 7. Barra Espectral de Tarjetas (Inferior izquierda de TheTrail) */
+  --spectrum-gradient: linear-gradient(90deg, #98b454 0%, #d5f346 38%, #e2b853 68%, #df6b5f 100%);
+
+  /* 8. Sombras y Profundidad */
+  --shadow-soft: 0 8px 24px rgba(20, 22, 21, 0.07);
+  --shadow-card: 0 20px 48px rgba(20, 22, 21, 0.11);
+  --shadow-float: 0 28px 60px rgba(20, 22, 21, 0.16);
+  --shadow-cobalt: 0 18px 36px rgba(22, 64, 242, 0.28);
+
+  /* 9. Radios */
+  --radius-pill: 999px;
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  /* 10. Tipografía */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 11. Transiciones */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

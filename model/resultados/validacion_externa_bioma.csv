@@ -1,0 +1,6 @@
+﻿nombre_cluster,Bosques de coníferas tropicales y subtropicales,Bosques húmedos latifoliados tropicales y subtropicales,Bosques secos latifoliados tropicales y subtropicales,Bosques templados latifoliados y mixtos,Bosques y matorrales mediterráneos,Desiertos y matorrales xéricos,Manglares,Pastizales y matorrales de montaña (páramo/puna),Pastizales y sabanas inundables,"Pastizales, sabanas y matorrales templados","Pastizales, sabanas y matorrales tropicales y subtropicales"
+Alta montaña fría,0.189,0.489,0.018,0.02,0.002,0.112,0.0,0.158,0.0,0.006,0.005
+Llanuras tropicales cálidas húmedas,0.005,0.497,0.328,0.0,0.0,0.029,0.044,0.0,0.003,0.0,0.094
+Sierras y laderas cálido-templadas subhúmedas,0.188,0.367,0.284,0.0,0.0,0.041,0.002,0.0,0.0,0.0,0.118
+Subtropical / templado húmedo (lluvia uniforme),0.004,0.618,0.007,0.029,0.016,0.001,0.007,0.0,0.02,0.099,0.2
+Árido / semiárido estacional,0.047,0.063,0.22,0.006,0.039,0.387,0.005,0.024,0.0,0.111,0.098

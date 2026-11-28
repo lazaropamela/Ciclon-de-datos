@@ -1,0 +1,7 @@
+﻿prueba,metodo,score_control_o_error_temp_c,score_contraste_o_error_lluvia_mm,brecha_o_error_elev_m,interpretacion
+Costero oficial: Bocas del Toro -> Tamandaré vs Bonito (balanceado),AmbientIA Gower (balanceado),80.21,67.98,12.23,Tamandaré supera a Bonito por +12.2 pts de similitud
+Costero oficial: Bocas del Toro -> Tamandaré vs Bonito (costero_manglar),AmbientIA Gower (costero_manglar),85.32,48.62,36.7,Tamandaré supera a Bonito por +36.7 pts de similitud
+Villa Yacanto (AR) · Error mediano Top-10 internacional,AmbientIA Gower (balanceado),3.45,133.0,595.0,ΔT=3.5°C | ΔP=133mm | ΔElev=595m | ΔAridez=0.18
+Villa Yacanto (AR) · Error mediano Top-10 internacional,Baseline latitud absoluta |lat|,4.1,462.5,1326.0,ΔT=4.1°C | ΔP=462mm | ΔElev=1326m | ΔAridez=0.32
+Evaluación global LAC (200 localidades) · Error mediano Top-5,AmbientIA Gower (balanceado),1.0,134.5,141.5,ΔT=1.0°C | ΔP=134mm | ΔElev=142m | ΔAridez=0.10
+Evaluación global LAC (200 localidades) · Error mediano Top-5,Baseline latitud absoluta |lat|,3.95,698.5,726.0,ΔT=4.0°C | ΔP=698mm | ΔElev=726m | ΔAridez=0.44

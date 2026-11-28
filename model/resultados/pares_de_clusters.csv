@@ -1,0 +1,11 @@
+﻿cluster_a,cluster_b,distancia_espacio_modelo,principales_diferencias_yj_sd
+0: Llanuras tropicales cálidas húmedas,3: Sierras y laderas cálido-templadas subhúmedas,0.807,Pendiente media (-1.4 sd); Elevación media (-1.4 sd); Temperatura media anual (+1.1 sd)
+1: Subtropical / templado húmedo (lluvia uniforme),3: Sierras y laderas cálido-templadas subhúmedas,0.85,Estacionalidad de lluvia (CV) (-1.8 sd); Evapotranspiración potencial (PET) (-1.2 sd); Amplitud térmica anual (+1.0 sd)
+3: Sierras y laderas cálido-templadas subhúmedas,4: Alta montaña fría,0.902,Evapotranspiración potencial (PET) (+1.5 sd); Temperatura media anual (+1.5 sd); Arcilla en suelo (+1.3 sd)
+2: Árido / semiárido estacional,3: Sierras y laderas cálido-templadas subhúmedas,0.933,Escorrentía superficial anual (-1.4 sd); Precipitación anual (-1.4 sd); Erosión del suelo (-1.3 sd)
+1: Subtropical / templado húmedo (lluvia uniforme),2: Árido / semiárido estacional,0.956,Estacionalidad de lluvia (CV) (-1.7 sd); Escorrentía superficial anual (+1.7 sd); Precipitación anual (+1.6 sd)
+0: Llanuras tropicales cálidas húmedas,1: Subtropical / templado húmedo (lluvia uniforme),1.003,Amplitud térmica anual (-1.6 sd); Temperatura media anual (+1.6 sd); Evapotranspiración potencial (PET) (+1.4 sd)
+0: Llanuras tropicales cálidas húmedas,2: Árido / semiárido estacional,1.2,Precipitación anual (+1.9 sd); Amplitud térmica anual (-1.7 sd); Escorrentía superficial anual (+1.7 sd)
+1: Subtropical / templado húmedo (lluvia uniforme),4: Alta montaña fría,1.207,Elevación media (-1.9 sd); Arcilla en suelo (+1.8 sd); Amplitud térmica anual (+1.7 sd)
+2: Árido / semiárido estacional,4: Alta montaña fría,1.329,Carbono orgánico del suelo (-1.9 sd); Amplitud térmica anual (+1.8 sd); Escorrentía superficial anual (-1.8 sd)
+0: Llanuras tropicales cálidas húmedas,4: Alta montaña fría,1.511,Temperatura media anual (+2.6 sd); Elevación media (-2.4 sd); Pendiente media (-1.9 sd)
