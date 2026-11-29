@@ -70,6 +70,4 @@ Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, l
 
 ## ⚖️ Licencias
 
-Código propio bajo **[Licencia MIT](LICENSE)**. Los conjuntos de datos e informes conservan sus condiciones de uso, documentadas en [`ATRIBUCIONES_Y_LICENCIAS.md`](ATRIBUCIONES_Y_LICENCIAS.md).
-
-Las siete ilustraciones temáticas generadas con IA para las fichas y los aportes se ofrecen bajo CC0 1.0 Universal. [Archivos y condiciones](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md#ilustraciones-temáticas-generadas-con-ia)
+El registro maestro reúne las licencias del código, Molinerito, las ilustraciones, los datos y los informes. El código del equipo está bajo **MIT** y las siete ilustraciones temáticas generadas con IA se ofrecen bajo **CC0 1.0 Universal**. [Registro maestro de licencias](ATRIBUCIONES_Y_LICENCIAS.md) · [Aviso MIT](LICENSE)
