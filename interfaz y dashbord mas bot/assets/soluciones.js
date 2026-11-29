@@ -41,6 +41,18 @@
       || (b.score ?? -1) - (a.score ?? -1) || a.record.id.localeCompare(b.record.id));
   }
 
+  function guideCase({ record, place, reference, score }, sources) {
+    const source = sources[record.source];
+    const lines = [`${record.title}. El informe documenta el caso en ${sourceLocation(record)}.`,
+      `El problema fue ${record.problem}.`, `La medida consistió en ${record.action}.`,
+      `El informe reporta ${record.outcome}.`];
+    const similarity = Number.isFinite(score)
+      ? `La similitud ambiental de ${place.name} con ${reference.name} es de ${percent.format(score)} por ciento. Puedes revisar las condiciones locales antes de adaptar la medida.` : '';
+    if (similarity) lines.push(similarity);
+    lines.push(`La referencia es ${source.publisher}, ${source.year}, ${record.page}.`);
+    return { lines, url: source.url, record, similarity };
+  }
+
   function proposalButton(place, hasCase) {
     const label = hasCase ? 'Proponer otra solución' : 'Contactar al equipo';
     return `<button class="button ${hasCase ? 'secondary' : 'primary'}" type="button" data-solution-contact="${escape(place.id)}"
@@ -106,7 +118,7 @@
     const proposalOutput = document.getElementById('solution-proposal-output');
     const draft = proposalOutput.querySelector('textarea');
     let places = [], placeIndex, lens;
-    let data, loading = false, loadError = false;
+    let data, dataRequest, loading = false, loadError = false;
     let selectedCase = '', visibleEntries = [];
 
     if ('IntersectionObserver' in window) {
@@ -169,18 +181,27 @@
         </section>`;
     }
 
+    function readCatalogue() {
+      dataRequest ??= fetch('assets/soluciones-ambientales.json').then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const downloaded = await response.json();
+        if (downloaded.catalogueRevision !== readModel().definition.revision
+            || !Array.isArray(downloaded.cases) || !downloaded.sources) throw new Error('Catálogo de soluciones incompatible');
+        return downloaded;
+      }).catch((error) => {
+        dataRequest = undefined;
+        throw error;
+      });
+      return dataRequest;
+    }
+
     async function load() {
       if (loading) return;
       loading = true;
       loadError = false;
       render();
       try {
-        const response = await fetch('assets/soluciones-ambientales.json');
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const downloaded = await response.json();
-        if (downloaded.catalogueRevision !== readModel().definition.revision
-            || !Array.isArray(downloaded.cases) || !downloaded.sources) throw new Error('Catálogo de soluciones incompatible');
-        data = downloaded;
+        data = await readCatalogue();
       } catch (error) {
         console.error('AmbientIA, soluciones:', error);
         loadError = true;
@@ -216,15 +237,7 @@
       } else if (button.hasAttribute('data-solution-ask')) {
         const entry = visibleEntries.find(item => item.record.id === button.dataset.solutionAsk);
         if (!entry) return;
-        const { record, place, score, reference } = entry;
-        const source = data.sources[record.source];
-        const lines = [`${record.title}. El informe documenta el caso en ${sourceLocation(record)}.`,
-          `Problema: ${record.problem}.`, `Medida: ${record.action}.`, `Resultado o mecanismo reportado: ${record.outcome}.`];
-        const similarity = Number.isFinite(score)
-          ? `La similitud ambiental de ${place.name} con ${reference.name} es de ${percent.format(score)} por ciento. Puedes revisar las condiciones locales antes de adaptar la medida.` : '';
-        if (similarity) lines.push(similarity);
-        lines.push(`La referencia es ${source.publisher}, ${source.year}, ${record.page}.`);
-        guide.openSolution(button, { lines, url: source.url, record, similarity });
+        guide.openSolution(button, guideCase(entry, data.sources));
       }
     });
 
@@ -261,6 +274,23 @@
     });
 
     return {
+      async readForGuide(place, lens) {
+        const model = readModel();
+        if (!model || !place) return null;
+        const { cases, sources } = await readCatalogue();
+        const registered = registeredCases(cases, [place], model, lens);
+        const excluded = new Set(registered.map(({ record }) => record.id));
+        const [suggestion] = relevantCases(cases, place, model, lens, excluded);
+        return {
+          place: placeName(place),
+          group: place.group,
+          cases: registered.map(entry => guideCase(entry, sources)),
+          suggestion: suggestion && {
+            ...guideCase(suggestion, sources),
+            type: suggestion.type,
+          },
+        };
+      },
       show(nextPlaces, nextLens) {
         if (lens === nextLens && places.length === nextPlaces.length && places.every((place, i) => place.id === nextPlaces[i].id)) return;
         places = nextPlaces;

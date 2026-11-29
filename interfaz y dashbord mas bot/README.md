@@ -26,9 +26,13 @@ Desde esta carpeta, `node preparar-pages.cjs` genera `pages-assets/`. La carpeta
 | Directorio de salida | `pages-assets` |
 | Enlace de Workers AI | `AI`, declarado en `wrangler.jsonc` |
 
-Cloudflare Pages necesita acceso al repositorio y Workers AI habilitado en la cuenta para usar Gemma. El nombre configurado en `wrangler.jsonc` es `ambientia-coafina`. Si se vincula otro proyecto de Pages, usa su nombre. El explorador y la guía local pueden funcionar cuando el modelo no está disponible. [Configuración de compilación de Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Enlaces de Workers AI](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai)
+El proyecto [ambientia-coafina](https://ambientia-coafina.pages.dev/) usa carga directa. Desde esta carpeta, ejecuta `node preparar-pages.cjs` y luego `npx wrangler pages deploy pages-assets --project-name ambientia-coafina --branch main` con una cuenta autorizada. El comando toma el enlace de Workers AI de `wrangler.jsonc`. Si se crea otro proyecto con integración Git, usa los valores de la tabla. [Carga directa con Wrangler](https://developers.cloudflare.com/pages/get-started/direct-upload/) · [Enlaces de Workers AI](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai)
 
 La cuenta de Cloudflare está sujeta a sus condiciones de servicio y a la cuota de Workers AI. El navegador usa `/api/guia` para interpretar ciertas preguntas. Los indicadores, los puntajes y la búsqueda de coincidencias se calculan con el catálogo del proyecto. [Cuotas de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+Molinerito consulta el mismo catálogo que el explorador. Las preguntas sobre clima se responden con los indicadores históricos de la subcuenca. Los casos propios incluyen el lugar, la medida, el resultado reportado y el enlace al informe. Si la localidad carece de un caso propio, Molinerito puede citar una experiencia del clúster y su similitud calculada. Cuando se necesita interpretar una pregunta en Cloudflare, Gemma selecciona el tipo de consulta y la aplicación verifica los datos que presenta.
+
+Prueba con «¿Qué solución se aplicó en Lima, Perú?», «¿Cuál es la precipitación anual de Lima, Perú?» o «¿Qué solución se hizo en San Vicente de Cañete?».
 
 ## Datos y mantenimiento
 
