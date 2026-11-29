@@ -1,23 +1,23 @@
 # AmbientIA · Comunidades en Diálogo (Reto 05 · CoAfina 2026)
 
-Plataforma de ciencia abierta para descubrir y explicar **afinidades ambientales entre comunidades de distintos países de América Latina y el Caribe (LAC)**, combinando un modelo estadístico reproducible de dos capas sobre **32,854 comunidades y 16,904 subcuencas** (`BasinATLAS v1.0`) con una interfaz web interactiva sin dependencias externas y un inventario auditable de soluciones ambientales.
+Plataforma de ciencia abierta para descubrir y explicar **afinidades ambientales entre comunidades de distintos países de América Latina y el Caribe (LAC)**, combinando un modelo estadístico reproducible de dos capas sobre **32,854 comunidades y 16,904 subcuencas** (`BasinATLAS v1.0`) con una interfaz web interactiva y un inventario auditable de soluciones ambientales.
 
 ---
 
 ## Inicio rápido
 
-### 1. Abrir la aplicación web (`web/`)
-Requiere únicamente **Node.js** (no necesita `npm install`, claves API ni conexión para cargar los datos).
+### 1. Abrir el explorador interactivo
 
-- **Windows:** doble clic en `web/iniciar.cmd`
-- **Cualquier sistema operativo:**
-  ```bash
-  cd web
-  node server.js
-  ```
-  Luego abre `http://127.0.0.1:4182/` en el navegador.
+La versión de entrega está en **[interfaz y dashbord mas bot](interfaz%20y%20dashbord%20mas%20bot/README.md)**. Incluye la búsqueda por localidad, el relieve del mapa, las coincidencias del clúster y las fichas de soluciones.
 
-> **Recorrido sugerido:** abre **Explorar**, selecciona **Huancayo** o **Villa Yacanto de Calamuchita**, pulsa **Ver comunidades parecidas**, cambia entre los 5 enfoques (*Balanceado*, *Climático*, *Hidrológico*, *Presión humana* y *Costero y manglar*) y revisa el desglose variable por variable en **Ver detalles y fuentes**.
+Con Node.js, abre `iniciar.cmd` en esa carpeta o ejecuta:
+
+```bash
+cd "interfaz y dashbord mas bot"
+node server.js
+```
+
+Abre [AmbientIA en local](http://127.0.0.1:4183/). Para el despliegue, consulta la [configuración de Cloudflare Pages](interfaz%20y%20dashbord%20mas%20bot/README.md#preparar-cloudflare-pages) y el [inventario de licencias](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md).
 
 ### 2. Reproducir el modelo estadístico (`model/`)
 Requiere **Python 3.10+**. Lee directamente el dataset comprimido en `data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip` (no hace falta descomprimirlo manualmente):
@@ -33,7 +33,7 @@ python 01_tipologia_subcuencas.py --k-final 5
 python 02_motor_gemelas_gower.py
 ```
 
-Los scripts regeneran en `model/resultados/` las tablas completas (`comunidades_tipologia_v2.csv`, `subcuencas_tipologia_v2.csv`, `modelo_final_pipeline.joblib` y `ambientia_v2_frontend.json`, excluidos de Git en `.gitignore` por peso). Los 8 gráficos de validación y tablas resumen ya están incluidos en `model/resultados/`, y la copia activa para el navegador ya está lista en `web/data/ambientia-v2.json`.
+Los scripts regeneran en `model/resultados/` las tablas completas (`comunidades_tipologia_v2.csv`, `subcuencas_tipologia_v2.csv`, `modelo_final_pipeline.joblib` y `ambientia_v2_frontend.json`, excluidos de Git en `.gitignore` por peso). Los 8 gráficos de validación y tablas resumen ya están incluidos en `model/resultados/`, y la exportación del prototipo anterior permanece en `web/data/ambientia-v2.json`.
 
 ### 3. Verificar integridad del kit de datos y re-extraer evidencia abierta
 ```bash
@@ -121,7 +121,8 @@ El código propio de este repositorio se distribuye bajo **[MIT License](LICENSE
 ## Documentación por módulo
 
 - **Licencias, atribución y trazabilidad de columnas (`GeoNames` + `BasinATLAS v1.0`):** [ATRIBUCIONES_Y_LICENCIAS.md](ATRIBUCIONES_Y_LICENCIAS.md) · [licencias/README.md](licencias/README.md)
-- **Aplicación web oficial:** [web/README.md](web/README.md)
+- **Explorador de entrega:** [README de la interfaz](interfaz%20y%20dashbord%20mas%20bot/README.md) · [Licencias de la entrega](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md)
+- **Interfaz anterior:** [web/README.md](web/README.md)
 - **Modelo estadístico y ficha metodológica:** [model/README.md](model/README.md) · [model/FICHA_METODOLOGICA.md](model/FICHA_METODOLOGICA.md)
 - **Extracción y diccionario BasinATLAS:** [data/basinatlas/README.md](data/basinatlas/README.md)
 - **Evidencia ambiental y scraping:** [evidence/README.md](evidence/README.md)
