@@ -1,0 +1,19 @@
+Creative Commons Atribución-NoComercial-CompartirIgual 3.0 Organizaciones Intergubernamentales (CC BY-NC-SA 3.0 IGO)
+URL oficial: https://creativecommons.org/licenses/by-nc-sa/3.0/igo/deed.es
+Texto legal: https://creativecommons.org/licenses/by-nc-sa/3.0/igo/legalcode
+=================================================================================================================
+
+Documento de referencia y trazabilidad para publicaciones de la FAO bajo CC BY-NC-SA 3.0 IGO incluidas en `noticia_final/`.
+
+1. Qué permite (Libertades):
+- Compartir: copiar y redistribuir el material en cualquier medio o formato.
+- Adaptar: remezclar, transformar y construir a partir del material (por ejemplo, resumir alertas tempranas y medidas de sequía agrícola para orientación comunitaria no comercial / académica / hackathon abierta).
+
+2. Condiciones y restricciones obligatorias (verificadas en página 4 de FAO_Guia_Alerta_Accion_Temprana_Sequia_Agricola.pdf):
+- Atribución (BY): citar autoría, título, año, DOI/ISBN y la FAO como fuente oficial, enlazar a la licencia e indicar si se hicieron cambios.
+- NoComercial (NC): NO puede utilizar este material para fines comerciales (ventajas comerciales o compensación monetaria). Ideal para hackatones abiertos, investigación, ONGs, gobiernos locales y proyectos educativos sin ánimo de lucro.
+- CompartirIgual (SA): si remezcla, transforma o crea material derivado a partir de esta obra (por ejemplo, traducciones o extractos adaptados directos del texto), debe distribuir su contribución bajo la misma licencia CC BY-NC-SA 3.0 IGO o compatible. Nota: citar hechos, datos numéricos o referencias bibliográficas sin copiar texto sustancial ni obras derivadas no obliga a relicenciar código independiente.
+- Prohibición de uso del logotipo de la FAO e inmunidades IGO: el uso del emblema de la FAO no está cubierto por esta licencia; las traducciones no realizadas por la FAO deben incluir el descargo oficial ("La FAO no se hace responsable del contenido o la exactitud de esta traducción...").
+
+3. Archivo de `noticia_final/pdfs/` cubierto por esta licencia:
+- FAO_Guia_Alerta_Accion_Temprana_Sequia_Agricola.pdf (Handle 20.500.14283/cb0624es, DOI 10.4060/cb0624es, ISBN 978-92-5-133160-6).

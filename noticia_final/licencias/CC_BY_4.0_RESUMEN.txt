@@ -1,0 +1,23 @@
+Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+URL oficial: https://creativecommons.org/licenses/by/4.0/
+Texto legal: https://creativecommons.org/licenses/by/4.0/legalcode.es
+==================================================================
+
+Documento de referencia y trazabilidad para la carpeta `noticia_final/` del repositorio AmbientIA.
+
+1. Qué permite (Libertades):
+- Compartir: copiar y redistribuir el material en cualquier medio o formato para cualquier propósito, incluso comercial.
+- Adaptar: remezclar, transformar y construir a partir del material (por ejemplo, extraer fichas de soluciones comunitarias, resumir o indexar en una aplicación) para cualquier propósito, incluso comercial.
+- La licenciante no puede revocar estas libertades en tanto se sigan los términos de la licencia.
+
+2. Condiciones obligatorias:
+- Atribución: debe dar crédito de manera adecuada (autoría/institución, título, año, identificador o URL de origen), brindar un enlace a la licencia e indicar si se han realizado cambios. Puede hacerlo en cualquier forma razonable, pero no de forma tal que sugiera que usted o su uso tienen el apoyo de la licenciante.
+- No hay restricciones adicionales: no puede aplicar términos legales ni medidas tecnológicas que restrinjan legalmente a otros a hacer cualquier uso permitido por la licencia.
+
+3. Cláusulas típicas en publicaciones FAO bajo CC BY 4.0 (verificada en PDF p. 3 de FAO_Guatemala_Haiti_Impacto_Sequia_2024.pdf):
+- Se requiere atribución de la fuente oficial (FAO, año, título, ciudad/repositorio).
+- El uso del emblema/logotipo oficial de la FAO no está autorizado bajo CC BY 4.0 sin permiso específico.
+- El contenido de terceros incluido dentro de la publicación (si se indica expresamente) puede requerir permiso adicional del titular respectivo.
+
+4. Archivos de `noticia_final/pdfs/` cubiertos por esta licencia:
+- FAO_Guatemala_Haiti_Impacto_Sequia_2024.pdf (Handle 20.500.14283/cd5026es)

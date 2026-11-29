@@ -1,0 +1,29 @@
+Creative Commons Atribución 3.0 Organizaciones Intergubernamentales (CC BY 3.0 IGO)
+URL oficial: https://creativecommons.org/licenses/by/3.0/igo/
+Texto legal: https://creativecommons.org/licenses/by/3.0/igo/legalcode
+=====================================================================================
+
+Documento de referencia y trazabilidad para publicaciones del Grupo Banco Mundial incluidas en `noticia_final/`.
+
+1. Qué permite (Libertades):
+- Compartir: copiar y redistribuir el material en cualquier medio o formato.
+- Adaptar: remezclar, transformar y construir a partir del material para cualquier propósito, incluso comercial.
+- Pensada específicamente para organizaciones intergubernamentales (IGO) como el Banco Mundial / IBRD.
+
+2. Condiciones obligatorias:
+- Atribución: debe otorgar crédito adecuado según la cita recomendada por la publicación, proporcionar un enlace a la licencia CC BY 3.0 IGO e indicar si se realizaron cambios (sin implicar respaldo institucional del Banco Mundial a su producto derivado).
+- Exención de responsabilidad e inmunidades IGO: la licencia preserva los privilegios e inmunidades de la organización intergubernamental licenciante y excluye garantías sobre exactitud de datos de terceros.
+- Restricciones sobre material de terceros, fotografías de portada y logotipos: según consta en la página legal de las publicaciones del Banco Mundial (verificado en p. 6 de BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf), la licencia CC BY 3.0 IGO no se aplica a contenido de terceros ni a fotografías de portada identificadas con derechos de autor externos, ni autoriza el uso del nombre o logotipo del Banco Mundial sin permiso previo (contacto: pubrights@worldbank.org).
+
+3. Archivos de `noticia_final/pdfs/` cubiertos por esta licencia:
+- BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf (Confirmada tanto en página legal p. 6 del PDF como en metadatos del Open Knowledge Repository: CC BY 3.0 IGO).
+- BM_Adaptacion_Urbana_Casos_Estudio_Nicaragua.pdf (Metadato dc.rights oficial en OKR: CC BY 3.0 IGO).
+- BM_Hoja_de_Ruta_Accion_Climatica_LAC_2021_2025.pdf (Metadato dc.rights oficial en OKR: CC BY 3.0 IGO).
+- BM_Manglares_Proteccion_Costera_Huracanes_Caribe.pdf (Metadato dc.rights oficial en OKR: CC BY 3.0 IGO).
+- BM_Manglares_Proteccion_Marejadas_Clima_Cambiante.pdf (Metadato dc.rights oficial en OKR: CC BY 3.0 IGO).
+- BM_Soluciones_Basadas_Naturaleza_Resiliencia_Caribe.pdf (Metadato dc.rights oficial en OKR: CC BY 3.0 IGO).
+
+4. Nota de verificación sobre BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf:
+- En la página de metadatos de World Bank Open Knowledge Repository (`10986/36507`) figura `CC BY 3.0 IGO` (`http://creativecommons.org/licenses/by/3.0/igo`).
+- Sin embargo, en la página 2 interna del propio PDF se imprime una cláusula más restrictiva: "this work may be reproduced, in whole or in part, for noncommercial purposes as long as full attribution to this work is given".
+- Por criterio conservador en AmbientIA, este archivo se trata como USO NO COMERCIAL salvo autorización expresa de `pubrights@worldbank.org`.
