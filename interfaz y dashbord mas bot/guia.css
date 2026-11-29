@@ -288,6 +288,12 @@
 
 .cauce-message:last-child { margin-block-end: 0; }
 .cauce-message p + p { margin-block-start: .5rem; }
+.cauce-message ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+.cauce-message p + ul { margin-block-start: .35rem; }
+.cauce-message li + li { margin-block-start: .2rem; }
 .cauce-message-user {
   margin-inline-start: auto;
   border-color: #cddfe6;

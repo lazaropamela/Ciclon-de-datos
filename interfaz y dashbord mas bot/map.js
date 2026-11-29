@@ -120,14 +120,14 @@
     message.setAttribute("role", "status");
     const legend = node("div", "ambientia-map__legend");
     legend.hidden = true;
-    const matchKey = legendItem("target", "Coincidencia");
-    const clusterKey = legendItem("cluster", "Mismo clúster");
+    const matchKey = legendItem("target", "Comunidad comparada");
+    const clusterKey = legendItem("cluster", "Comunidades parecidas");
     const topKey = legendItem("top", "Top 10");
     legend.append(legendItem("origin", "Origen"), matchKey, clusterKey, topKey);
     const choices = node("div", "ambientia-map__choices");
     choices.hidden = true;
     choices.setAttribute("role", "group");
-    choices.setAttribute("aria-label", "Localidades cercanas en el mapa");
+    choices.setAttribute("aria-label", "Comunidades cercanas en el mapa");
 
     const controls = node("div", "ambientia-map__controls");
     const zoomIn = control("+", "Acercar mapa", () => zoom(.7));
@@ -161,7 +161,7 @@
       relief.setAttribute("href", RELIEF_URL.href);
     }).catch(() => {
       if (dead) return;
-      message.textContent = "Mapa base no disponible. Puedes seguir buscando por localidad.";
+      message.textContent = "Mapa base no disponible. Puedes seguir buscando comunidades por nombre.";
       message.hidden = false;
     });
 
@@ -306,7 +306,7 @@
         if (kind === "current" || clusterMap) {
           button.setAttribute("aria-pressed", String(kind !== "candidate"));
         } else button.removeAttribute("aria-pressed");
-        button.setAttribute("aria-label", stackSize > 1 ? `${stackSize} localidades del Top 10 en este punto`
+        button.setAttribute("aria-label", stackSize > 1 ? `${stackSize} comunidades del Top 10 en este punto`
           : (compareAction ? "Comparar con " : kind === "candidate" ? "Seleccionar " : "") +
             point.name + (point.country ? ", " + point.country : "") + (isFeatured ? ", Top 10" : ""));
         count.hidden = stackSize < 2;
@@ -408,7 +408,7 @@
         });
         return button;
       });
-      choices.replaceChildren(node("strong", "", "Elige una localidad"), ...selections);
+      choices.replaceChildren(node("strong", "", "Elige una comunidad"), ...selections);
       choices.hidden = false;
       selections[0].focus({ preventScroll: true });
     }

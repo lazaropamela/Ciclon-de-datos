@@ -214,7 +214,10 @@
       };
     }
 
-    return { definition, communities, countries, localities: sorted, find, mentioned, suggest, profile, comparison, rankCluster, compareCountries };
+    return {
+      definition, communities, countries, localities: sorted, localitiesByCluster,
+      find, mentioned, suggest, profile, comparison, rankCluster, compareCountries,
+    };
   }
 
   globalThis.AmbientiaModel = Object.freeze({ create, normalize, placeKey });

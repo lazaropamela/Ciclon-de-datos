@@ -7,7 +7,7 @@
 | Componente | Licencia o términos | Aplicación en AmbientIA |
 | --- | --- | --- |
 | Código web propio, Pages Function y generadores | **MIT**, abierta | Se aplica al software del equipo. Conserva el aviso del [LICENSE del repositorio](../LICENSE). |
-| Código del modelo estadístico y sus scripts | **MIT**, abierta | Tipología de subcuencas y cálculo de similitud. [Licencia del modelo](../model/LICENSE) · [Ficha metodológica](../model/FICHA_METODOLOGICA.md). |
+| Código del modelo estadístico y sus scripts | **MIT**, abierta | Tipología de subcuencas y cálculo de similitud. [Licencia MIT del repositorio](../LICENSE) · [Ficha metodológica](../model/FICHA_METODOLOGICA.md). |
 | Google DeepMind, **Gemma 4 26B A4B IT** | **Apache License 2.0**, abierta | Pesos abiertos. Cloudflare ejecuta `@cf/google/gemma-4-26b-a4b-it` para interpretar preguntas de Molinerito. Esta carpeta incluye el código de llamada al servicio. [Ficha de Google](https://gemma.ai/models/gemma-4/model-card/) · [Apache 2.0](https://gemma.ai/resources/apache-2/) · [Modelo en Workers AI](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/). |
 | **Cloudflare Pages y Workers AI** | **Términos de suscripción y condiciones del servicio**, acceso administrado | Pages sirve la web y aloja `/api/guia`. La inferencia usa el enlace `AI` de la cuenta. [Condiciones de Cloudflare](https://www.cloudflare.com/terms/) · [Cuotas de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Tratamiento de datos](https://developers.cloudflare.com/workers-ai/platform/data-usage/). |
 | **OpenAI Codex** | **Términos de OpenAI** para el servicio. **Apache License 2.0** para el cliente de código abierto Codex CLI | Asistencia al desarrollo acreditada en el pie de página. [Términos de OpenAI](https://openai.com/policies/terms-of-use/) · [Licencia de Codex CLI](https://github.com/openai/codex/blob/main/LICENSE). |
@@ -28,6 +28,34 @@ El modelo estadístico alimenta los indicadores y los puntajes. Gemma interpreta
 | `assets/hero.png`, `assets/molinerito.png` y `assets/molinerito-reposo.png` | **Sin licencia abierta específica documentada** | El README anterior registra el paisaje como una ilustración generada para AmbientIA. La procedencia y el permiso de redistribución de cada ilustración deben constar en el registro del equipo si se les quiere asignar una licencia abierta o autorizar su reutilización fuera del proyecto. |
 
 **Transformaciones del catálogo.** La web agrupa los indicadores por subcuenca, conserva las etiquetas del CSV del equipo, declara unidades y calcula los rangos P1–P99 para estandarizar las comparaciones. Usa las tres variables edáficas de SoilGrids1km en el enfoque Balanceado. [CSV final fijado por commit](https://github.com/lazaropamela/Ciclon-de-datos/blob/88964db1ee6a5fc1b221a15622e040612c578655/model/resultados/resultado_final_variables_modelo.csv) · [Generador](generar-datos.py).
+
+## Ilustraciones temáticas generadas con IA
+
+El Equipo Ciclón de Datos ofrece bajo **CC0 1.0 Universal** las siete imágenes generadas para AmbientIA con la herramienta de imágenes de OpenAI. La dedicación se aplica en la medida en que el equipo tenga derechos sobre esos archivos. Se permite copiarlos, modificarlos y redistribuirlos, incluso con fines comerciales. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) · [Términos de OpenAI sobre los resultados generados](https://openai.com/policies/terms-of-use/#content)
+
+| Archivos en `assets/soluciones/` | Uso |
+| --- | --- |
+| `agua.jpg`, `barrios.jpg`, `bosque.jpg`, `huertos.jpg`, `manglar.jpg`, `verde.jpg` | Ilustraciones temáticas de las fichas de soluciones. |
+| `aportes.jpg` | Ilustración de la invitación a compartir una solución. |
+
+Las imágenes representan escenas ficticias. Las fichas identifican las ilustraciones temáticas y enlazan a los informes que documentan los casos.
+
+<details>
+<summary>Prompts de las ilustraciones de AmbientIA</summary>
+
+Cada imagen usa el siguiente encargo visual junto con su escena.
+
+> Use case: illustration-story. A wide 3:2 landscape card illustration for AmbientIA, an environmental community platform. Contemporary editorial field-journal illustration in gouache and pencil on lightly textured paper, realistic proportions and believable ecology, restrained natural botanical greens, warm sand and petrol blue. Warm natural daylight, elegant and clear at a 260px thumbnail. Compose important subjects near frame center for responsive cropping. Produce fictional, general thematic scenery. No words, text, legends, logos, frame, watermark, collage, or UI.
+
+- `barrios.jpg` — A neighborhood street in Latin America, with a shallow planted drainage channel beside modest low-rise homes. Residents work together to keep the channel clear after light rain. The street and its drainage are the focal point.
+- `verde.jpg` — A Latin American city park showing a rain garden and restored urban green corridor, with a gently curving path, lush native planting, small pools of rainwater and a neighborhood softly visible in the distance.
+- `huertos.jpg` — An urban community vegetable garden in a dry coastal Latin American city, with raised beds, orderly drip-irrigation lines and leafy crops in the foreground. A few volunteers tend the beds, with modest buildings and hazy arid hills behind.
+- `agua.jpg` — Water saving and resilient crops on a small farm in a dry Latin American valley. A modest covered rainwater cistern fed by a roof gutter sits beside drought-tolerant crops and cultivated soil, with gentle hills behind.
+- `bosque.jpg` — Community forest stewardship in the upper Amazon. From behind, a small group of local forest monitors looking at a handheld mapping device on a trail framed by deep tropical forest. Calm and dignified, far from the camera.
+- `manglar.jpg` — Healthy tropical mangroves on a Latin American coast, with clearly visible roots, calm teal channels and a small row of nursery seedlings on the shore. Coastal vegetation and water are dominant.
+- `aportes.jpg` — Three neighbors meeting around a small wooden table in a neighborhood garden, looking together at a simple hand-drawn plan for improving the local environment. Small seedlings, everyday clothing, welcoming expressions, sense of invitation. Wide frame with the group centered. No writing on the paper.
+
+</details>
 
 ## Informes citados en las fichas de soluciones
 

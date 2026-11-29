@@ -1,18 +1,31 @@
 # AmbientIA · Ciclón de Datos
 
-AmbientIA compara el entorno de **32.854 localidades de América Latina y el Caribe** a partir de **16.904 subcuencas**. El explorador muestra cinco clústeres, el Top 10 de coincidencias, la comparación de indicadores y 21 fichas de soluciones ambientales. El mapa permite acercar con la rueda, con dos dedos o con los botones.
+AmbientIA compara el entorno de **32.854 localidades de América Latina y el Caribe** a partir de **16.904 subcuencas**. El explorador muestra cinco grupos ambientales, las diez comunidades más parecidas, la comparación de indicadores y 21 fichas de soluciones ambientales.
 
 **Autor:** Equipo Ciclón de Datos. **Potenciado por Codex**, usado como asistencia durante el desarrollo.
 
-## Abrir la carpeta en local
+## Ejecutar en local
 
-Con Node.js disponible, abre `iniciar.cmd` en Windows o ejecuta `node server.js` desde esta carpeta. La dirección predeterminada es [http://127.0.0.1:4183/](http://127.0.0.1:4183/). Si el puerto está ocupado, configura `PORT` para elegir otro. El servidor acepta conexiones de la misma computadora.
+1. Clona el repositorio del equipo o descarga y extrae su ZIP. Instala una versión LTS de Node.js y comprueba la instalación con `node --version`. Esta versión se probó con Node.js **24.20.0**. [Descargar Node.js](https://nodejs.org/en/download)
+2. Abre una terminal en la raíz del repositorio y ejecuta estos comandos.
 
-1. En la portada, pulsa **Buscar mi comunidad** y elige **Lima**. Debajo del mapa aparece el caso de Chacrita Productiva y las sugerencias de su clúster.
-2. Pulsa **Ver comunidades parecidas**. El mapa alterna entre **Todas** y **Top 10**. Abre una coincidencia para comparar las subcuencas y consultar sus soluciones.
-3. Prueba **Fuentes y método** o abre **Preguntar** en un caso. Molinerito incluye respuestas locales y usa la voz disponible en el navegador o el dispositivo.
+   ```sh
+   cd "interfaz y dashbord mas bot"
+   node server.js
+   ```
 
-**Contactar al equipo** prepara un borrador copiable. La demo aún carece de un canal de recepción de propuestas.
+3. Abre [AmbientIA en local](http://127.0.0.1:4183/) y mantén abierta la terminal. Pulsa `Ctrl+C` cuando quieras detener el servidor. En Windows también puedes abrir `iniciar.cmd` dentro de esta carpeta para iniciar el servidor y el navegador.
+
+Los datos, el mapa y las ilustraciones ya vienen en el repositorio. Para abrir el explorador basta con Node.js y un navegador. Si el puerto está ocupado, ejecuta `$env:PORT = "4195"` y después `node server.js` en PowerShell, o `PORT=4195 node server.js` en macOS o Linux. Abre la URL que indique la terminal.
+
+**Prueba rápida.** Pulsa **Buscar mi comunidad** y elige **Villa Yacanto**. Baja a **Soluciones ambientales** para ver la lista de aportes, cambia el caso recomendado y pulsa **Preguntar** junto a Molinerito. Para probar una ficha de la propia localidad, busca **Lima, Perú** y abre **Chacrita Productiva**. En **Ver comunidades parecidas** puedes consultar las coincidencias y comparar los indicadores.
+
+En **Aportes de la comunidad**, el botón **Contactar al equipo** abre el formulario de la localidad seleccionada. **Abrir correo para revisión** prepara un mensaje dirigido al equipo, que se envía desde la aplicación de correo. **Copiar propuesta** permite preparar el envío manualmente.
+
+## Molinerito en local y en Cloudflare
+
+- **Con `node server.js`**, Molinerito abre y responde con reglas y datos incluidos en el catálogo. Puedes consultar casos documentados, indicadores históricos y comunidades parecidas. Prueba «¿Qué solución se aplicó en Lima, Perú?» o «¿Cuál es la precipitación anual de Lima, Perú?». La lectura en voz alta y el dictado dependen del navegador y del dispositivo.
+- **En Cloudflare Pages**, la función `/api/guia` usa Gemma 4 mediante el enlace `AI` de Workers AI. Esa integración añade interpretación de preguntas abiertas y respuestas generales. Requiere una cuenta de Cloudflare con Workers AI habilitado. [Probar la versión publicada](https://ambientia-coafina.pages.dev/) · [Enlace Workers AI para Pages](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai)
 
 ## Preparar Cloudflare Pages
 
@@ -30,10 +43,6 @@ El proyecto [ambientia-coafina](https://ambientia-coafina.pages.dev/) usa carga 
 
 La cuenta de Cloudflare está sujeta a sus condiciones de servicio y a la cuota de Workers AI. El navegador usa `/api/guia` para interpretar ciertas preguntas. Los indicadores, los puntajes y la búsqueda de coincidencias se calculan con el catálogo del proyecto. [Cuotas de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
-Molinerito consulta el mismo catálogo que el explorador. En Cloudflare, Gemma 4 interpreta las preguntas del chat y redacta las respuestas sobre temas generales. Para AmbientIA, la aplicación verifica la localidad y consulta los indicadores históricos, los puntajes y los casos. Las fichas incluyen el lugar, la medida, el resultado reportado y el enlace al informe. Cuando falta un caso propio, la guía puede citar una experiencia del clúster y su similitud calculada.
-
-Prueba con «¿Qué solución se aplicó en Lima, Perú?», «¿Cuál es la precipitación anual de Lima, Perú?» o «¿Qué solución se hizo en San Vicente de Cañete?».
-
 ## Datos y mantenimiento
 
 La web lee `data/catalogo-ciclon.json` y `data/metodo-ciclon.json`, derivados del CSV final de Ciclón de Datos. Usa similitud de Gower con tres enfoques, **Balanceado**, **Clima** y **Agua**. La ficha de cada solución identifica el ámbito del caso, el informe y la página de referencia.
@@ -43,10 +52,14 @@ La web lee `data/catalogo-ciclon.json` y `data/metodo-ciclon.json`, derivados de
 | `app.js`, `modelo-ciclon.js`, `comparacion-worker.js` | Navegación, perfiles y cálculo de similitud. |
 | `map.js`, `map.css`, `assets/maps/` | Mapa interactivo, fronteras y relieve sombreado. |
 | `guia.js`, `functions/api/guia.js` | Guía local e interpretación opcional con Gemma 4. |
-| `assets/soluciones-ambientales.json`, `assets/soluciones.js` | Casos documentados, sugerencias por clúster y borrador. |
+| `assets/soluciones-ambientales.json`, `assets/soluciones.js` | Casos documentados, sugerencias de comunidades parecidas y propuestas por correo. |
+| `assets/aportes-comunitarios.json` | Aportes vecinales revisados por el equipo. |
+| `assets/soluciones/` | Ilustraciones temáticas para los casos y la invitación vecinal. |
 | `generar-datos.py`, `generar-soluciones.py` | Generadores opcionales de los JSON de la web. |
 
-Para regenerar los JSON con Python, ejecuta `python generar-datos.py` con el CSV final de `../model/resultados/` disponible. Luego ejecuta `python generar-soluciones.py` con los dos CSV de `../noticia_final/` disponibles. Ambos scripts aceptan también la ruta del insumo como argumento. Las versiones y condiciones se detallan en [LICENCIAS.md](LICENCIAS.md).
+La regeneración es opcional. Desde esta carpeta, usa `python generar-datos.py "ruta/al/resultado_final_variables_modelo.csv"` y luego `python generar-soluciones.py "ruta/a/noticia_final"`. La segunda ruta debe contener `catalogo_fuentes_y_casos.csv` y `casos_comunitarios_extraidos.csv`. Los insumos se referencian por revisión en el inventario. Para ejecutar el explorador se usan los JSON incluidos. [Versiones, insumos y condiciones](LICENCIAS.md)
+
+El equipo puede publicar un aporte revisado en `assets/aportes-comunitarios.json` con el identificador de la localidad en `localityId`, un `title`, una `description` y, si se acordó publicarlo, un `credit`. El archivo empieza vacío.
 
 ## Licencias
 
@@ -61,5 +74,6 @@ Para regenerar los JSON con Python, ejecuta `python generar-datos.py` con el CSV
 | OpenAI Codex | [Términos de OpenAI](https://openai.com/policies/terms-of-use/) | Servicio de asistencia al desarrollo. El [cliente Codex CLI](https://github.com/openai/codex/blob/main/LICENSE) tiene licencia Apache 2.0. |
 | Informes de las soluciones | CC BY 3.0 IGO, CC BY 4.0 y CC BY-NC-SA 3.0 IGO, según la fuente | Las dos licencias BY son abiertas. La licencia BY-NC-SA y un aviso del Banco Mundial restringen el uso comercial. |
 | Ilustraciones del paisaje y Molinerito | Sin licencia abierta específica documentada | Recursos incluidos en la interfaz para revisión del equipo. |
+| Siete ilustraciones temáticas de soluciones y aportes (`assets/soluciones/*.jpg`) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) | Generadas con IA para AmbientIA y disponibles para reutilización libre. |
 
 El inventario completo por archivo, los avisos de los informes y las licencias de las herramientas están en [LICENCIAS.md](LICENCIAS.md). La trazabilidad de las columnas de datos figura en [ATRIBUCIONES_Y_LICENCIAS.md](../ATRIBUCIONES_Y_LICENCIAS.md).

@@ -9,7 +9,10 @@ const assets = new Set([
   'index.html', 'styles.css', 'map.css', 'guia.css', 'bienvenida.css', 'map.js', 'app.js', 'guia.js',
   'modelo-ciclon.js', 'buscador.js', 'comparacion-worker.js',
   'assets/hero.png', 'assets/molinerito.png', 'assets/molinerito-reposo.png',
-  'assets/soluciones.js', 'assets/soluciones.css', 'assets/soluciones-ambientales.json',
+  'assets/soluciones.js', 'assets/soluciones.css', 'assets/soluciones-ambientales.json', 'assets/aportes-comunitarios.json',
+  'assets/soluciones/agua.jpg', 'assets/soluciones/aportes.jpg', 'assets/soluciones/barrios.jpg',
+  'assets/soluciones/bosque.jpg', 'assets/soluciones/huertos.jpg', 'assets/soluciones/manglar.jpg',
+  'assets/soluciones/verde.jpg',
   'assets/maps/natural-earth-lac.json', 'assets/maps/relieve-lac.webp',
   'data/catalogo-ciclon.json', 'data/metodo-ciclon.json',
 ]);
