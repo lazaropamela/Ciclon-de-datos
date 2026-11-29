@@ -5,10 +5,10 @@ const path = require('node:path');
 
 const output = path.join(__dirname, 'pages-assets');
 const assets = new Set([
-  '_routes.json',
+  '_headers', '_routes.json',
   'index.html', 'styles.css', 'map.css', 'guia.css', 'bienvenida.css', 'map.js', 'app.js', 'guia.js',
   'modelo-ciclon.js', 'buscador.js', 'comparacion-worker.js',
-  'assets/hero.png', 'assets/molinerito.png', 'assets/molinerito-reposo.png',
+  'assets/hero.png', 'assets/hero-57e385053c4a.webp', 'assets/molinerito.png', 'assets/molinerito-reposo.png',
   'assets/soluciones.js', 'assets/soluciones.css', 'assets/soluciones-ambientales.json', 'assets/aportes-comunitarios.json',
   'assets/soluciones/agua.jpg', 'assets/soluciones/aportes.jpg', 'assets/soluciones/barrios.jpg',
   'assets/soluciones/bosque.jpg', 'assets/soluciones/huertos.jpg', 'assets/soluciones/manglar.jpg',
