@@ -10,7 +10,7 @@
     ['score', /\b(?:puntaje|puntuacion|score)\b/],
     ['difference', /\b(?:diferencias?|difieren|que cambia)\b/],
     ['comparison', /\b(?:parec\w*|compar\w*|coinciden\w*|similitud|similares?)\b/],
-    ['start', /\b(?:hola|mapa|ayuda|emp(?:ie|e)z\w*|com(?:ie|e)nz\w*|buscar|selector)\b/],
+    ['start', /\b(?:mapa|ayuda|emp(?:ie|e)z\w*|com(?:ie|e)nz\w*|buscar|selector)\b/],
   ];
   const scoreMeaning = 'El puntaje resume el parecido de las subcuencas con los indicadores y pesos del enfoque elegido.';
   const labelByAction = {
@@ -36,7 +36,10 @@
   const membershipQuestion = /\b(?:es|seria|esta|queda|pertenece|forma parte|se considera)\b/;
   const countryQuestion = /\b(?:(?:que|cual) pais|cual es el pais|donde (?:esta|queda))\b/;
   const referredPlace = /\b(?:(?:ese|esa|este|esta|aquel|aquella) (?:lugar|pais|localidad|comunidad|zona|ciudad)|los de (?:ahi|alli|alla)|las de (?:ahi|alli|alla))\b/;
-  const navigationCommand = /^(?:(?:oye|molinerito|por favor) )*(?:(?:me )?(?:puedes|podrias) )?(?:muestrame|muestra|mostrar(?:me)?|ubicame|ubica|ubicar(?:me)?|llevame|llevarme|abre|abrir|busca|buscar(?:me)?|encuentra|encontrar)\b/;
+  const greeting = /^(?:(?:hola|buenos dias|buenas tardes|buenas noches)(?: |$))+/;
+  const navigationCommand = /^(?:(?:oye|molinerito|por favor) )*(?:(?:me )?(?:puedes|podrias) )?(?:muestra(?:me)?|mostrar(?:me)?|ubica(?:me)?|ubicar(?:me)?|lleva(?:me)?|llevar(?:me)?|abre(?:me)?|abrir(?:me)?|busca(?:me|s)?|buscar(?:me)?|encuentra(?:me)?|encontrar(?:me)?)\b(?: me\b)?/;
+  const overviewPrefix = /^(?:que (?:hay|tenemos) en|cuentame (?:de|sobre)) /;
+  const overviewSuffix = / que (?:hay|tenemos)$/;
   const readAloudCommand = /^(?:molinerito )?(?:leeme|lee|dime en voz alta)\b/;
   const currentProfileQuestion = /\b(?:esta ficha|este perfil|estos indicadores|estos datos)\b/;
   const solutionQuestion = /\b(?:solucion(?:es)?|casos? (?:ambientales?|documentados?|registrados?|de)|intervencion(?:es)?|que (?:hicieron|aplicaron|implementaron)|que se (?:hizo|aplico|implemento|uso))\b/;
@@ -94,6 +97,20 @@
     return exact.length ? exact : matches;
   }
 
+  function localityRequest(text, findPlaces, countries) {
+    const command = navigationCommand.exec(text);
+    const phrase = text.slice(command?.[0].length ?? 0).trim()
+      .replace(/(?: en el mapa| por favor)+$/, '');
+    const overview = overviewPrefix.test(phrase) || overviewSuffix.test(phrase);
+    const name = phrase.replace(overviewPrefix, '').replace(overviewSuffix, '')
+      .replace(/^(?:en|la de|el de|me refiero a) /, '').trim();
+    const country = countryAsPlace(name, countries);
+    return {
+      command: Boolean(command), overview, country,
+      places: name && !country ? matchesNamedPlace(name, findPlaces) : [],
+    };
+  }
+
   function cataloguePlaces(question, findPlaces, countryCode) {
     const text = question.replace(/[?!.]+\s*$/, '');
     for (const preposition of text.matchAll(/\b(?:en|de|para)\s+/giu)) {
@@ -104,7 +121,7 @@
     return [];
   }
 
-  async function interpret(question, context, previousOrigin, place) {
+  async function interpret(question, context, { previousOrigin, place, possiblePlaces, pendingTopic, lastGeneralTurn }) {
     try {
       const response = await fetch('./api/guia', {
         method: 'POST',
@@ -112,6 +129,8 @@
         body: JSON.stringify({
           question, currentOrigin: context.originId, currentLens: context.lens, previousOrigin,
           hasOpenComparison: Boolean(context.comparison), namedOrigin: place?.id,
+          possiblePlaces: possiblePlaces.slice(0, 5).map(({ id, name }) => ({ id, name })),
+          pendingTopic, lastGeneralTurn,
         }),
         signal: AbortSignal.timeout(12000),
       });
@@ -218,7 +237,10 @@
         : { lines: [`${country.name} está fuera de Centroamérica.`] };
     }
     if (region && (listQuestion.test(text) || text === region)) return explainCentralAmerica(countries);
-    if (country && (listQuestion.test(text) || text === normalize(country.name))) return explainCountry(country);
+    const hasDistinctLocality = place && place.country_code === country?.code && !countryAsPlace(place.name, countries);
+    if (country && !hasDistinctLocality && (listQuestion.test(text) || text === normalize(country.name))) {
+      return explainCountry(country);
+    }
     return null;
   }
 
@@ -458,6 +480,8 @@
     let previousOrigin = '';
     let previousCountryCode = '';
     let pendingCountryComparison;
+    let pendingLocality;
+    let lastGeneralTurn;
     let dictation;
     let dictatedDraft = false;
     let speaking;
@@ -793,6 +817,7 @@
 
     async function answerFromCatalogue(topic, id, lens, text) {
       if (topic === 'profile') {
+        solutionConversation = undefined;
         const profile = id && readProfile(id);
         return profile ? explain('profile', { profile }, text)
           : { lines: ['Indícame una localidad del mapa para consultar su clúster e indicadores históricos.'] };
@@ -887,6 +912,27 @@
       dialog.close();
     }
 
+    function openLocality(place, reply) {
+      reply({ lines: [`Abrí el perfil de ${place.name}, ${place.country}. Puedes ver la localidad marcada en el mapa.`] },
+        () => showOrigin(place.id));
+    }
+
+    async function replyForLocality(place, { topic, lens, text }, reply) {
+      previousOrigin = place.id;
+      previousCountryCode = place.country_code;
+      if (topic === 'navigate') {
+        openLocality(place, reply);
+        return;
+      }
+      const answer = await answerFromCatalogue(topic === 'overview' ? 'solutions' : topic, place.id, lens, text);
+      if (topic === 'overview') {
+        const intro = `${place.name}, ${place.country}, pertenece al clúster «${place.group}».`;
+        reply({ ...answer, ...mapAction([place]), lines: [intro, ...answer.lines] });
+      } else {
+        reply(answer);
+      }
+    }
+
     function followNavigation(text, topic, context, country, place, explicitPlace, reply) {
       if (!navigationCommand.test(text) || ['outside', 'sources', 'coverage', 'difference', 'score'].includes(topic)) return false;
       if (similarityQuestion.test(text)) {
@@ -902,8 +948,7 @@
       }
       if (!place?.id) return false;
       previousOrigin = place.id;
-      reply({ lines: [`Abrí el perfil de ${place.name}, ${place.country}. Puedes ver la localidad marcada en el mapa.`] },
-        () => showOrigin(place.id));
+      openLocality(place, reply);
       return true;
     }
 
@@ -927,9 +972,9 @@
       setStatus(waitingForReply);
       try {
         const countries = readGeography() ?? new Map();
-        const text = normalize(question).replace(/\bpais([a-z]+)\b/g, (word, name) =>
+        const text = normalize(question).replace(greeting, '').replace(/\bpais([a-z]+)\b/g, (word, name) =>
           countryAsPlace(name, countries) ? 'pais ' + name : word);
-        const localTopic = questionTopic(text);
+        const localTopic = text ? questionTopic(text) : 'start';
         const readAloud = readAloudCommand.test(text);
         const reply = (answer, navigate) => {
           const message = addMessage(botName, answer);
@@ -951,13 +996,40 @@
           && (historicalProfileQuestion.test(text) || profileIndicators.some(([pattern]) => pattern.test(text)));
         const asksForCase = solutionQuestion.test(text) && !/\b(?:pronostico|tiempo real|manana|hoy)\b/.test(text);
         const exact = explicitPlace ? findPlaces(explicitPlace) : [];
+        const locality = localityRequest(text, findPlaces, countries);
+        const priorLocality = pendingLocality;
+        pendingLocality = undefined;
+        const wantedLens = lensForQuestion(text, context.lens);
+        const followup = !locality.command && !locality.overview && priorLocality;
+        const matchingPlaces = followup && locality.country && priorLocality.choices
+          ? priorLocality.choices.filter(item => item.country_code === locality.country.code) : locality.places;
         const namedCataloguePlaces = asksForCase || asksForIndicators ? cataloguePlaces(question, findPlaces, country?.code) : [];
         const mentioned = exact.length ? exact : namedCataloguePlaces.length ? namedCataloguePlaces : mentionPlaces(text);
         const inCountry = country ? mentioned.filter(place => place.country_code === country.code) : [];
         const places = inCountry.length && !exact.length ? inCountry : mentioned;
         const place = places.length === 1 ? places[0]
           : namedCataloguePlaces.length ? places.find(item => item.id === (context.originId || previousOrigin)) : null;
-        const wantedLens = lensForQuestion(text, context.lens);
+        const plan = await interpret(question, context, {
+          previousOrigin, place: matchingPlaces.length ? matchingPlaces.length === 1 ? matchingPlaces[0] : null : place,
+          possiblePlaces: matchingPlaces.length ? matchingPlaces : places, pendingTopic: priorLocality?.topic, lastGeneralTurn,
+        });
+        lastGeneralTurn = undefined;
+        mode.textContent = plan ? 'Guía de AmbientIA · Gemma 4' : 'Guía de AmbientIA · Modo local';
+        if (!similar && matchingPlaces.length && (!pendingCountryComparison || locality.command || locality.overview || followup)) {
+          pendingCountryComparison = undefined;
+          const modelTopic = ['navigate', 'profile', 'solutions'].includes(plan?.topic) ? plan.topic : 'overview';
+          const topic = locality.overview ? 'overview' : locality.command ? 'navigate' : modelTopic;
+          const request = followup || { topic, lens: plan?.lens || wantedLens, text };
+          const found = matchingPlaces.length === 1 ? matchingPlaces[0]
+            : matchingPlaces.find(item => item.id === (context.originId || previousOrigin));
+          if (found) {
+            await replyForLocality(found, request, reply);
+          } else {
+            pendingLocality = { ...request, choices: matchingPlaces };
+            reply(explainAmbiguity(matchingPlaces[0].name, matchingPlaces));
+          }
+          return;
+        }
         const contextPlace = !country && (!/\b(?:de|en|para)\b/.test(text) || referredPlace.test(text)
           || /\b(?:aqui|mi localidad|mi comunidad|mi ciudad|mismo cluster|otro cluster|(?:este|ese) caso|(?:esta|esa) solucion)\b/.test(text));
         const caseAnswer = contextPlace && !places.length && !asksForIndicators && !/^(?:fuentes?|metodo)\b/.test(text)
@@ -968,13 +1040,24 @@
         }
         const catalogueTopic = asksForCase && (localTopic !== 'sources' || place) ? 'solutions' : asksForIndicators ? 'profile' : null;
         const catalogueOrigin = place?.id || (contextPlace ? context.originId || previousOrigin : '');
+        if (plan?.topic === 'general' && plan.answer && !(catalogueTopic && namedCataloguePlaces.length)) {
+          solutionConversation = undefined;
+          lastGeneralTurn = { question, answer: plan.answer };
+          reply({ lines: plan.answer.split(/\n\s*\n/) });
+          return;
+        }
         if (catalogueTopic) {
           if (places.length > 1 && !place) {
             const names = new Set(places.map(item => normalize(item.name)));
-            reply(names.size === 1 ? explainAmbiguity(places[0].name, places)
-              : { lines: ['Menciona una localidad a la vez para consultar sus indicadores o casos.'] });
+            if (names.size === 1) {
+              pendingLocality = { topic: catalogueTopic, lens: wantedLens, text, choices: places };
+              reply(explainAmbiguity(places[0].name, places));
+            } else {
+              reply({ lines: ['Menciona una localidad a la vez para consultar sus indicadores o casos.'] });
+            }
           } else {
             if (catalogueOrigin) previousOrigin = catalogueOrigin;
+            else pendingLocality = { topic: catalogueTopic, lens: wantedLens, text };
             reply(await answerFromCatalogue(catalogueTopic, catalogueOrigin, wantedLens, text));
           }
           return;
@@ -1083,16 +1166,21 @@
           reply(explain(localTopic, context));
           return;
         }
-        const plan = await interpret(question, context, previousOrigin, place);
-        mode.textContent = plan ? 'Guía de AmbientIA · Gemma 4' : 'Guía de AmbientIA · Modo local';
-        if (['solutions', 'profile'].includes(plan?.topic)) {
-          const plannedPlace = plan.place && findPlaces(plan.place);
-          if (plannedPlace?.length > 1) {
-            reply(explainAmbiguity(plan.place, plannedPlace));
+        if (['navigate', 'overview', 'solutions', 'profile'].includes(plan?.topic)) {
+          const plannedPlaces = plan.place ? matchesNamedPlace(plan.place, findPlaces) : [];
+          const modelPlace = plan.originId ? findPlaces(plan.originId)[0] : plannedPlaces.length === 1 ? plannedPlaces[0] : null;
+          const candidates = plannedPlaces.length ? plannedPlaces : places;
+          const request = { topic: plan.topic, lens: plan.lens || wantedLens, text };
+          if (modelPlace && (candidates.length <= 1 || modelPlace.id === place?.id)) {
+            await replyForLocality(modelPlace, request, reply);
+          } else if (candidates.length > 1) {
+            pendingLocality = { ...request, choices: candidates };
+            reply(explainAmbiguity(candidates[0].name, candidates));
+          } else if (!plan.place && catalogueOrigin && findPlaces(catalogueOrigin).length === 1) {
+            await replyForLocality(findPlaces(catalogueOrigin)[0], request, reply);
           } else {
-            const id = plan.originId || plannedPlace?.[0]?.id || (!plan.place ? catalogueOrigin : '');
-            if (id) previousOrigin = id;
-            reply(await answerFromCatalogue(plan.topic, id, plan.lens || wantedLens, text));
+            pendingLocality = request;
+            reply({ lines: ['Indícame la localidad y, si recuerdas, su país.'] });
           }
           return;
         }
@@ -1102,7 +1190,16 @@
           return;
         }
         if (plan?.topic === 'country' && plan.countryCode && !explicitPlace) {
-          reply(explainCountry(countries?.get(plan.countryCode)));
+          const cityMentioned = !country ? places
+            : places.filter(item => item.country_code === country.code && !countryAsPlace(item.name, countries));
+          if (cityMentioned.length === 1) {
+            await replyForLocality(cityMentioned[0], { topic: 'overview', lens: wantedLens, text }, reply);
+          } else if (cityMentioned.length > 1) {
+            pendingLocality = { topic: 'overview', lens: wantedLens, text, choices: cityMentioned };
+            reply(explainAmbiguity(cityMentioned[0].name, cityMentioned));
+          } else {
+            reply(explainCountry(countries.get(plan.countryCode)));
+          }
           return;
         }
         const lookup = plan?.originId || explicitPlace || plan?.place;
@@ -1179,6 +1276,8 @@
       cancelDictation();
       stopSpeech();
       solutionConversation = undefined;
+      pendingLocality = undefined;
+      lastGeneralTurn = undefined;
       voiceOptions.open = false;
       launcher.setAttribute('aria-expanded', 'false');
       if (trigger?.isConnected) trigger.focus({ preventScroll: true });
