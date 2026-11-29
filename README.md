@@ -28,7 +28,7 @@ Para volver a ejecutar el modelo y regenerar los datos de la aplicación final, 
 
 ## 🎥 Video Explicativo
 
-[YouTube ](https://www.youtube.com/watch?v=FvDaEvhyhL0) 
+[Presiona este Link para ver nuestro video ](https://www.youtube.com/watch?v=FvDaEvhyhL0) 
 Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, la historia de la comunidad, el modelo y el funcionamiento de la plataforma.
 
 ---
