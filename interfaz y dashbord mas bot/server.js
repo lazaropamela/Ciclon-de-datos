@@ -7,7 +7,7 @@ const http = require('node:http');
 const path = require('node:path');
 
 const host = '127.0.0.1';
-const configuredPort = process.env.PORT ?? '4182';
+const configuredPort = process.env.PORT ?? '4183';
 const port = Number(configuredPort);
 const root = realpathSync(__dirname);
 const assetsRoot = path.join(root, 'assets');
@@ -19,7 +19,14 @@ const pages = new Map([
   ['/map.css', 'map.css'],
   ['/app.js', 'app.js'],
   ['/map.js', 'map.js'],
-  ['/data/ambientia-v2.json', path.join('data', 'ambientia-v2.json')],
+  ['/guia.js', 'guia.js'],
+  ['/guia.css', 'guia.css'],
+  ['/bienvenida.css', 'bienvenida.css'],
+  ['/modelo-ciclon.js', 'modelo-ciclon.js'],
+  ['/buscador.js', 'buscador.js'],
+  ['/comparacion-worker.js', 'comparacion-worker.js'],
+  ['/data/catalogo-ciclon.json', path.join('data', 'catalogo-ciclon.json')],
+  ['/data/metodo-ciclon.json', path.join('data', 'metodo-ciclon.json')],
 ]);
 
 const contentTypes = {
