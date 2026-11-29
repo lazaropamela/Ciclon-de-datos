@@ -1,0 +1,233 @@
+/* ==========================================================================
+   AMBIENTIA v2 · 04-VIEW-INTRO.CSS
+   PANTALLA 1: Bosque de bienvenida (`assets/hero-forest.png`) + Molinerito
+   animado saludando + Pregunta central + Botón PLAY / VAMOS.
+   ========================================================================== */
+
+.view-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(20px, 3.5vw, 44px);
+  background-color: var(--bg-canvas);
+}
+
+/* Fondo de bosque real con niebla luminosa TheTrail */
+.intro-forest-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(231, 233, 232, 0.72) 0%,
+      rgba(231, 233, 232, 0.42) 48%,
+      rgba(20, 22, 21, 0.42) 100%
+    ),
+    url('../../assets/hero-forest.png');
+  background-size: cover;
+  background-position: center 45%;
+  animation: forestBreathe 18s ease-in-out infinite alternate;
+}
+
+@keyframes forestBreathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.intro-header {
+  position: absolute;
+  top: clamp(18px, 2.8vw, 32px);
+  left: clamp(20px, 3.5vw, 46px);
+  right: clamp(20px, 3.5vw, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+/* Tarjeta central cristalizada sobre el bosque */
+.intro-stage {
+  position: relative;
+  z-index: 3;
+  width: min(820px, 100%);
+  padding: clamp(28px, 4vw, 46px) clamp(24px, 4vw, 48px);
+  border-radius: 32px;
+  background: rgba(242, 244, 243, 0.78);
+  backdrop-filter: blur(18px) saturate(1.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 32px 72px rgba(20, 22, 21, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+/* Escena de Molinerito animado dando la bienvenida */
+.molinerito-welcome-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.molinerito-hero-avatar {
+  width: 96px;
+  height: 108px;
+  flex-shrink: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 18px rgba(20, 22, 21, 0.18));
+  transition: transform 0.25s var(--ease-smooth);
+}
+
+.molinerito-hero-avatar:hover {
+  transform: scale(1.08);
+}
+
+.molinerito-speech {
+  position: relative;
+  max-width: 470px;
+  text-align: left;
+  padding: 13px 18px;
+  border-radius: 20px;
+  background: var(--surface-white);
+  border: 1px solid rgba(20, 22, 21, 0.08);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-charcoal);
+}
+
+.molinerito-speech strong {
+  color: var(--ink-obsidian);
+}
+
+.intro-question {
+  margin: 0;
+  font-size: clamp(2rem, 4.3vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: var(--ink-obsidian);
+}
+
+.btn-vamos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  background: var(--ink-obsidian);
+  color: var(--ink-on-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 17px 46px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-float);
+  transition: transform 0.28s var(--ease-smooth), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-vamos-play {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+  color: var(--ink-obsidian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  padding-left: 2px;
+}
+
+.btn-vamos:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: var(--accent-cobalt);
+  box-shadow: var(--shadow-cobalt);
+}
+
+.intro-quote {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Animaciones de Molinerito (molino girando, flotación suave, saludo, parpadeo) */
+.molinerito-float {
+  animation: molineritoFloat 3.3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.molinerito-pinwheel {
+  animation: spinPinwheel 5.2s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.molinerito-arm-wave {
+  animation: waveHand 2.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 18% 78%;
+}
+
+.molinerito-eyes {
+  animation: blinkEyes 4.6s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes molineritoFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes spinPinwheel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes waveHand {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+  75% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes blinkEyes {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}

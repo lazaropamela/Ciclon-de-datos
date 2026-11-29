@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AmbientIA · Comunidades en Diálogo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@300;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Arquitectura CSS modular (Paleta exclusiva TheTrail) -->
+    <link rel="stylesheet" href="./src/styles/01-palette-tokens.css" />
+    <link rel="stylesheet" href="./src/styles/02-base-layout.css" />
+    <link rel="stylesheet" href="./src/styles/03-components.css" />
+    <link rel="stylesheet" href="./src/styles/04-view-intro.css" />
+    <link rel="stylesheet" href="./src/styles/05-view-explorer.css" />
+    <link rel="stylesheet" href="./src/styles/06-view-matches.css" />
+    <link rel="stylesheet" href="./src/styles/07-molinerito-bot.css" />
+  </head>
+
+  <body>
+    <div id="status-toast" class="status-toast is-hidden" role="status"></div>
+
+    <!-- App paso a paso tipo juego (100vh por pantalla con deslizamiento automático) -->
+    <div class="app-viewport">
+      <div class="app-track" id="app-track" data-step="0">
+        <!-- ==================== PANTALLA 1: BOSQUE + MOLINERITO + PLAY ==================== -->
+        <section id="view-intro" class="app-view view-intro" aria-labelledby="intro-question">
+          <div class="intro-forest-bg" aria-hidden="true"></div>
+
+          <header class="intro-header">
+            <div class="brand-inline brand-inline--glass" aria-label="AmbientIA">
+              <svg class="brand-cloud-icon" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                <path
+                  d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>AmbientIA</span>
+            </div>
+
+            <div class="ods-badge-group" aria-label="ODS">
+              <span class="ods-label">ODS</span>
+              <div class="ods-squares">
+                <span class="ods-square" title="ODS 11 · Comunidades sostenibles">11</span>
+                <span class="ods-square ods-square--climate" title="ODS 13 · Acción por el clima">13</span>
+                <span class="ods-square ods-square--cobalt" title="ODS 15 · Ecosistemas terrestres">15</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="intro-stage">
+            <!-- Molinerito animado dando la bienvenida sobre el bosque -->
+            <div class="molinerito-welcome-row">
+              <div id="intro-molinerito-slot" title="Haz clic para conversar con Molinerito"></div>
+              <div class="molinerito-speech">
+                <strong>¡Hola! Soy Molinerito</strong> — Tu guía en este recorrido paso a paso.
+                Te ayudaré a explorar mapas, descubrir qué comunidades de Latinoamérica comparten
+                retos ambientales con la tuya y qué podemos aprender juntas.
+              </div>
+            </div>
+
+            <h1 id="intro-question" class="intro-question">
+              ¿Qué podemos aprender de una comunidad similar?
+            </h1>
+
+            <button type="button" class="btn-vamos" id="btn-vamos">
+              <span class="btn-vamos-play" aria-hidden="true">▶</span>
+              <span>VAMOS</span>
+            </button>
+
+            <p class="intro-quote">
+              Que cada match sea el comienzo de más acciones positivas · Datos abiertos LAC
+            </p>
+          </div>
+        </section>
+
+        <!-- ==================== PANTALLAS 2 y 3: PASO 1 (ELEGIR) Y PASO 2 (PERFIL + MAPAS) ==================== -->
+        <section id="view-explorer" class="app-view view-explorer" aria-label="Mapa satelital 3D y perfil territorial">
+          <header class="explorer-topbar">
+            <div class="explorer-topbar-left">
+              <button type="button" class="back-pill-subtle" id="btn-back-intro">↑ Inicio</button>
+              <div class="mode-switch" id="explorer-mode-switch" role="group" aria-label="Modo de lectura">
+                <button type="button" class="mode-switch-btn is-active" data-reading-mode="comunidad">Comunidad</button>
+                <button type="button" class="mode-switch-btn" data-reading-mode="investigador">Investigador</button>
+              </div>
+            </div>
+
+            <div class="game-stepper" id="explorer-stepper" aria-label="Progreso del recorrido"></div>
+
+            <div class="explorer-topbar-right">
+              <div class="brand-inline brand-inline--glass" aria-label="AmbientIA">
+                <svg class="brand-cloud-icon" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M8.5 20H27.5C30.8 20 33.5 17.6 33.5 14.7C33.5 12 31.2 9.8 28.2 9.4C27.3 5.8 23.8 3.2 19.6 3.2C15.1 3.2 11.4 6.2 10.8 10.1C10.3 10 9.8 9.9 9.3 9.9C5.5 9.9 2.5 12.5 2.5 15.8C2.5 18.1 5.1 20 8.5 20Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>AmbientIA</span>
+              </div>
+            </div>
+          </header>
+
+          <div class="explorer-sea-bg" aria-hidden="true"></div>
+
+          <div class="explorer-canvas">
+            <div class="map-zone">
+              <div id="map-relief-container" class="map-relief-host"></div>
+
+              <div class="map-selector-dock">
+                <div class="community-select-wrap">
+                  <span class="select-search-badge" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20L16.65 16.65" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <label for="community-dropdown" class="sr-only">Seleccionar comunidad</label>
+                  <select id="community-dropdown" class="community-select">
+                    <option value="">Cargando comunidades...</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">▾</span>
+                </div>
+              </div>
+
+              <div class="map-controls-dock" role="toolbar" aria-label="Controles del mapa">
+                <button type="button" class="map-ctrl-btn is-active" id="map-ctrl-3d" title="Relieve 3D">3D</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-zoom-in" title="Acercar">+</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-zoom-out" title="Alejar">−</button>
+                <button type="button" class="map-ctrl-btn" id="map-ctrl-reset" title="Centrar">⌖</button>
+              </div>
+            </div>
+
+            <aside class="explorer-side" id="problem-panel-container"></aside>
+          </div>
+        </section>
+
+        <!-- ==================== PANTALLA 4: PASO 3 y 4 (COMPARAR Y EXPLICAR EL MATCH) ==================== -->
+        <section id="view-matches" class="app-view view-matches" aria-label="Coincidencias fundamentadas con otras comunidades">
+          <div class="matches-shell" id="matches-gallery-container"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Botón flotante de Molinerito (en Vistas 2–4) + Panel de Chat -->
+    <button type="button" id="molinerito-launcher" class="molinerito-launcher is-hidden" aria-label="Hablar con Molinerito">
+      <span id="molinerito-launcher-icon"></span>
+      <span class="molinerito-launcher-copy">
+        <span>Molinerito</span>
+        <small>Guía IA</small>
+      </span>
+    </button>
+    <aside id="molinerito-drawer" class="molinerito-drawer is-hidden" aria-label="Chat de Molinerito"></aside>
+
+    <!-- Modal global para ampliar mapas ATLAS y gráficos de validación -->
+    <div id="app-modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+      <div class="modal-sheet">
+        <button type="button" class="modal-close-btn" id="app-modal-close" aria-label="Cerrar">✕</button>
+        <div id="app-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Módulos JS -->
+    <script src="./src/data/atlasCatalog.js"></script>
+    <script src="./src/data/territoryInsights.js"></script>
+    <script src="./src/components/molineritoMascot.js"></script>
+    <script src="./src/components/mapRelief3D.js"></script>
+    <script src="./src/components/diagnosisPanel.js"></script>
+    <script src="./src/components/matchesView.js"></script>
+    <script src="./src/components/molineritoBot.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
