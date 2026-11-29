@@ -16,11 +16,11 @@ Nuestra solución está desplegada en la web y funciona tanto en **computadora c
 Instala [Node.js LTS](https://nodejs.org/en/download). Desde la raíz del repositorio, ejecuta:
 
 ~~~sh
-cd "interfaz y dashbord mas bot"
+cd ambientia-app-web-chatbot
 node server.js
 ~~~
 
-Abre [AmbientIA en local](http://127.0.0.1:4183/). En Windows también puedes iniciar con `iniciar.cmd` dentro de esa carpeta. Molinerito responde en local con el catálogo incluido. La interpretación de preguntas abiertas y las respuestas generales con Gemma se ejecutan en Cloudflare. [Instrucciones completas](interfaz%20y%20dashbord%20mas%20bot/README.md#ejecutar-en-local)
+Abre [AmbientIA en local](http://127.0.0.1:4183/). En Windows también puedes iniciar con `iniciar.cmd` dentro de esa carpeta. Molinerito responde en local con el catálogo incluido. La interpretación de preguntas abiertas y las respuestas generales con Gemma se ejecutan en Cloudflare. [Instrucciones completas](ambientia-app-web-chatbot/README.md#ejecutar-en-local)
 
 ---
 
@@ -60,7 +60,7 @@ Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, l
 
 ## 📁 Carpetas principales
 
-* `interfaz y dashbord mas bot/` — Web final, mapa interactivo y asistente Molinerito.
+* `ambientia-app-web-chatbot/` — Web final, mapa interactivo y asistente Molinerito.
 * `model/` — Scripts reproducibles del modelo híbrido en Python y resultados.
 * `noticia_final/` — 9 PDFs oficiales, 21 casos con clúster asignado y licencias verificadas.
 * `data/` — Bases geoespaciales abiertas y respaldos de licencias.

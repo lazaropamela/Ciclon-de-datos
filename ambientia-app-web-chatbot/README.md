@@ -10,7 +10,7 @@ AmbientIA compara el entorno de **32.854 localidades de América Latina y el Car
 2. Abre una terminal en la raíz del repositorio y ejecuta estos comandos.
 
    ```sh
-   cd "interfaz y dashbord mas bot"
+   cd ambientia-app-web-chatbot
    node server.js
    ```
 
@@ -36,7 +36,7 @@ La página precarga el catálogo y la portada WebP sin pérdida. `_headers` rese
 | Ajuste de Cloudflare Pages con GitHub | Valor |
 | --- | --- |
 | Repositorio del equipo | `lazaropamela/Ciclon-de-datos` |
-| Directorio raíz | `interfaz y dashbord mas bot` |
+| Directorio raíz | `ambientia-app-web-chatbot` |
 | Comando de compilación | `node preparar-pages.cjs` |
 | Directorio de salida | `pages-assets` |
 | Enlace de Workers AI | `AI`, declarado en `wrangler.jsonc` |
