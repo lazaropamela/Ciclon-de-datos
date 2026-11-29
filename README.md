@@ -1,7 +1,7 @@
 # 🌱 AmbientIA · Comunidades en Diálogo
 ### *Proyecto Hackatón CoAfina 2026 — Equipo Ciclón de Datos*
 
-¡Bienvenido al repositorio de **AmbientIA**! Nuestra plataforma web conecta **32,854 comunidades de 48 países y territorios** de América Latina y el Caribe para descubrir **comunidades gemelas** según su clima, agua, relieve y suelo, y compartir **soluciones reales con licencia abierta**.
+¡Bienvenido al repositorio de **AmbientIA**! Nuestra plataforma web conecta **32,854 comunidades de 48 países y territorios** de América Latina y el Caribe para descubrir **comunidades gemelas** según su clima, agua, relieve y suelo, y compartir **soluciones ambientales documentadas**.
 
 ---
 
@@ -10,6 +10,17 @@
 Nuestra solución está desplegada en la web y funciona tanto en **computadora como en celular**.
 
 ➡️ **[Accede a AmbientIA aquí](https://ambientia-coafina.pages.dev/)**
+
+## Ejecutar en local
+
+Instala [Node.js LTS](https://nodejs.org/en/download). Desde la raíz del repositorio, ejecuta:
+
+~~~sh
+cd "interfaz y dashbord mas bot"
+node server.js
+~~~
+
+Abre [AmbientIA en local](http://127.0.0.1:4183/). En Windows también puedes iniciar con `iniciar.cmd` dentro de esa carpeta. Molinerito responde en local con el catálogo incluido. La interpretación de preguntas abiertas y las respuestas generales con Gemma se ejecutan en Cloudflare. [Instrucciones completas](interfaz%20y%20dashbord%20mas%20bot/README.md#ejecutar-en-local)
 
 ---
 
@@ -24,7 +35,7 @@ Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, l
 
 * 🗺️ **Encuentra comunidades gemelas:** compara 13 variables biofísicas clave sobre 16,904 subcuencas con un puntaje transparente de similitud (enfoques *Balanceado*, *Clima* y *Agua*).
 * 📚 **Conecta con soluciones reales:** vincula los 5 clústeres de paisajes con **21 casos documentados** del Banco Mundial y la FAO (`noticia_final/`), además de permitir que las comunidades propongan sus propias experiencias.
-* 🎙️ **Asistente accesible con voz (*Molinerito*):** responde preguntas por texto o **comando de voz** (y lee en voz alta) citando siempre la fuente del informe.
+* 🎙️ **Asistente accesible con voz (*Molinerito*):** responde preguntas por texto y puede usar voz o dictado según el navegador. Las fichas y las respuestas sobre casos enlazan al informe.
 
 ---
 
@@ -59,4 +70,6 @@ Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, l
 
 ## ⚖️ Licencias
 
-Código propio bajo **[Licencia MIT](LICENSE)**. Los conjuntos de datos y reportes mantienen sus licencias abiertas originales documentadas en [`ATRIBUCIONES_Y_LICENCIAS.md`](ATRIBUCIONES_Y_LICENCIAS.md).
+Código propio bajo **[Licencia MIT](LICENSE)**. Los conjuntos de datos e informes conservan sus condiciones de uso, documentadas en [`ATRIBUCIONES_Y_LICENCIAS.md`](ATRIBUCIONES_Y_LICENCIAS.md).
+
+Las siete ilustraciones temáticas generadas con IA para las fichas y los aportes se ofrecen bajo CC0 1.0 Universal. [Archivos y condiciones](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md#ilustraciones-temáticas-generadas-con-ia)

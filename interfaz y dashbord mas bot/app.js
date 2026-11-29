@@ -9,14 +9,14 @@
     'workspace-grid', 'workspace-panel', 'workspace-map', 'workspace-map-title',
     'view-tabs', 'tab-results', 'tab-map', 'status', 'sources', 'sources-content',
     'welcome', 'welcome-layout', 'welcome-heading', 'overview-map-card', 'hero-layout',
-    'hero', 'hero-heading', 'hero-map-instruction', 'hero-legend', 'hero-clusters',
+    'hero', 'hero-heading', 'hero-map-title', 'hero-map-instruction', 'hero-legend', 'hero-clusters',
     'explorer', 'explorer-link', 'menu-toggle', 'site-nav', 'home-back', 'change-origin',
-    'workspace-map-instruction', 'workspace-map-group', 'workspace-map-group-name',
+    'workspace-map-instruction',
     'map-scope', 'skip-link',
   ].map((id) => [id, byId(id)]));
   const get = (id) => refs[id];
   const state = {
-    data: null, catalogue: null, country: '', originId: '', lens: 'balanceado', view: 'profile',
+    data: null, catalogue: null, originCountryFilter: '', originId: '', lens: 'balanceado', view: 'profile',
     results: { all: [], top: [] }, resultMode: 'all', resultPage: 0,
     targetId: '', destinationCode: '', mobile: 'results', loading: false,
   };
@@ -35,6 +35,7 @@
   // The display uses Spanish decimal commas and dots for thousands.
   const metric = (value, unit) => Number.isFinite(value) ? `${number(value)} ${escape(unit)}` : 'Sin dato';
   const score = (value) => Number.isFinite(value) ? `${number(value, scoreFormat)}/100` : 'Sin dato';
+  const guideScore = (value) => `${value.toFixed(1)}%`;
   const origin = () => state.data?.communities[state.originId];
   const target = () => state.data?.communities[state.targetId];
   const matches = () => state.results[state.resultMode];
@@ -97,7 +98,6 @@
         if (welcoming) legend.before(clusters);
         else legend.append(clusters);
       }
-      legend.hidden = welcoming || !state.data;
     }
     document.body.dataset.screen = screen;
     get('welcome').hidden = !welcoming;
@@ -111,8 +111,6 @@
     explorerLink.dataset.screenLink = welcoming ? 'home' : 'explorer';
     if (exploring) explorerLink.setAttribute('aria-current', 'page');
     else explorerLink.removeAttribute('aria-current');
-    get('hero-map-instruction').textContent = welcoming ? 'Toca una localidad para ver su clúster.'
-      : 'Toca una localidad para ver su clúster o búscala por nombre.';
     const heading = get(screenHeadings[screen]);
     get('skip-link').href = `#${heading.id}`;
     if (moveFocus) {
@@ -139,15 +137,22 @@
     if (screen !== next) showScreen(next);
   }
 
-  function chooseCountry(code, scroll = false) {
-    state.country = state.data?.countries.has(code) ? code : '';
-    chooseOrigin('', scroll ? 'profile' : undefined);
+  function chooseCountry(code, openExplorer = false) {
+    state.originCountryFilter = state.data?.countries.has(code) ? code : '';
+    const selected = origin();
+    if (!openExplorer && selected && (!state.originCountryFilter || selected.country_code === state.originCountryFilter)) {
+      render();
+      return;
+    }
+    chooseOrigin('', openExplorer ? 'explorer' : undefined);
   }
 
   function chooseOrigin(id, destination) {
     const place = state.data?.communities[id];
     state.originId = place?.id ?? '';
-    if (place) state.country = place.country_code;
+    if (place && state.originCountryFilter && place.country_code !== state.originCountryFilter) {
+      state.originCountryFilter = '';
+    }
     state.results = { all: [], top: [] };
     state.resultMode = 'all';
     state.resultPage = 0;
@@ -156,15 +161,11 @@
     state.view = 'profile';
     state.lens = 'balanceado';
     state.mobile = 'results';
-    if (place && destination === 'map') {
-      runSearch(true, 'map');
-      return;
-    }
     render();
-    if (destination === 'profile') navigate('explorer');
+    if (destination) navigate(destination);
   }
 
-  function runSearch(goToResults = true, tab = 'results') {
+  function runSearch(goToResults = true) {
     const place = origin();
     if (!place) return;
     const rows = state.data.rankCluster(place, state.lens, state.destinationCode);
@@ -172,7 +173,7 @@
     state.view = 'results';
     state.resultPage = 0;
     state.targetId = '';
-    if (goToResults) state.mobile = tab;
+    if (goToResults) state.mobile = 'results';
     render();
     if (goToResults) navigate('explorer');
   }
@@ -181,7 +182,7 @@
     const row = matches().find(({ place }) => place.id === id);
     if (!row) return;
     if (row.score === null) {
-      chooseOrigin(id, 'profile');
+      chooseOrigin(id, 'explorer');
       return;
     }
     state.targetId = id;
@@ -237,6 +238,14 @@
     }
   }
 
+  function showMapGroup(prefix, place) {
+    const label = byId(prefix + '-map-group');
+    label.hidden = !place;
+    if (!place) return;
+    label.dataset.cluster = place.cluster;
+    label.querySelector('strong').textContent = place.group;
+  }
+
   function showMaps() {
     if (!state.data) return;
     const selected = origin();
@@ -245,34 +254,42 @@
       if (!mapWarning) {
         mapWarning = true;
         for (const id of ['hero-map', 'workspace-map']) {
-          get(id).innerHTML = '<p class="empty-state">El mapa no está disponible. Puedes seguir usando el selector y las coincidencias.</p>';
+          get(id).innerHTML = '<p class="empty-state">El mapa no está disponible. Puedes seguir buscando comunidades por nombre.</p>';
         }
       }
       return;
     }
-    const country = state.data.countries.get(state.country);
-    const points = country?.origins ?? state.data.localities;
+    const country = state.data.countries.get(state.originCountryFilter);
+    const points = selected ? state.data.localitiesByCluster.get(selected.cluster) ?? [selected]
+      : country?.origins ?? state.data.localities;
     const overview = {
-      selectedId: selected?.id, viewType: selected ? 'origin' : country ? 'country' : 'region',
-      showCatalogue: true,
+      selectedId: selected?.id, viewType: selected ? 'cluster' : country ? 'country' : 'region',
+      showCatalogue: true, cluster: selected?.cluster ?? null,
     };
     if (screen !== 'explorer') {
       heroMap ??= window.AmbientiaMap.create(get('hero-map'), {
         label: 'Mapa de comunidades de América Latina y el Caribe',
-        onSelect: (id) => chooseOrigin(id, 'map'),
+        onSelect: (id) => chooseOrigin(id, screen === 'welcome' ? 'home' : undefined),
       });
       const welcoming = screen === 'welcome';
+      const preview = welcoming ? null : selected;
+      const browsingPoints = welcoming ? state.data.localities : points;
       const mapCount = byId('hero-count');
       mapCount.hidden = false;
-      mapCount.textContent = `${number(welcoming ? state.data.definition.total : points.length)} localidades`;
-      heroMap.set(welcoming ? state.data.localities : points,
-        welcoming ? { viewType: 'region', showCatalogue: true } : overview);
+      mapCount.textContent = `${number(browsingPoints.length)} ${browsingPoints.length === 1 ? 'comunidad' : 'comunidades'}`;
+      get('hero-map-title').textContent = preview ? 'Mapa de comunidades parecidas' : 'Mapa de comunidades';
+      get('hero-map-instruction').textContent = preview ? 'El mapa muestra comunidades con entornos parecidos.'
+        : welcoming ? 'Elige una comunidad en el mapa para ver otras parecidas.' : 'Elige una comunidad en el mapa o búscala por su nombre.';
+      get('hero-clusters').hidden = Boolean(preview);
+      get('hero-legend').hidden = welcoming || Boolean(preview);
+      showMapGroup('hero', preview);
+      heroMap.set(browsingPoints, welcoming ? { viewType: 'region', showCatalogue: true } : overview);
       return;
     }
     workspaceMap ??= window.AmbientiaMap.create(get('workspace-map'), {
       label: 'Mapa del explorador de AmbientIA',
       onSelect: (id) => {
-        if (state.view === 'profile') chooseOrigin(id, 'map');
+        if (state.view === 'profile') chooseOrigin(id);
         else if (state.view === 'results') selectMapMatch(id);
       },
     });
@@ -299,14 +316,14 @@
   }
 
   function profileMarkup(c) {
-    const country = state.data?.countries.get(state.country);
+    const country = state.data?.countries.get(state.originCountryFilter);
     const examples = country ? state.data.suggest('', country.code, 2)
       : ['pe-3939459', 'ar-3832594'].map(id => state.data?.communities[id]).filter(Boolean);
     if (!c) return `<div class="empty-state">
       <span class="panel-eyebrow">Perfil territorial</span>
       <h2 class="panel-title">Elige una comunidad</h2>
       <p>${country
-        ? `Explora las ${number(country.origins.length)} localidades de ${escape(country.name)}. Elige un punto del mapa o escribe un nombre.`
+        ? `Explora las ${number(country.origins.length)} comunidades de ${escape(country.name)}. Elige un punto del mapa o escribe un nombre.`
         : 'Elige un país o busca por nombre para ver el perfil ambiental y encontrar comunidades parecidas.'}</p>
       ${examples.length ? `<div class="empty-examples">
         <p>${country ? `Ejemplos de ${escape(country.name)}` : 'Prueba con un ejemplo'}</p>
@@ -331,15 +348,15 @@
 
   function resultsMarkup() {
     const rows = matches();
-    if (!rows.length) return `<div class="empty-state"><h2 class="panel-title">Sin coincidencias</h2><p>${state.results.all.length
-      ? 'Cambia el enfoque o selecciona «Todas» para ver las localidades del clúster.'
-      : 'No hay otras localidades de este clúster para el país elegido.'}</p></div>`;
+    if (!rows.length) return `<div class="empty-state"><h2 class="panel-title">Sin comunidades parecidas</h2><p>${state.results.all.length
+      ? 'Prueba con otro enfoque o elige «Todas» para ver el mapa completo.'
+      : 'Prueba con otro país o elige «Todos».'}</p></div>`;
     const start = state.resultPage * resultsPerPage;
     const end = Math.min(start + resultsPerPage, rows.length);
     const featuredId = state.targetId || (start === 0 ? rows[0].place.id : '');
-    const count = `${number(rows.length)} ${rows.length === 1 ? 'localidad' : 'localidades'}`;
+    const count = `${number(rows.length)} ${rows.length === 1 ? 'comunidad' : 'comunidades'}`;
     const sameBasin = origin().basin;
-    return `<div class="results-heading"><h2 class="panel-title" id="results-heading" tabindex="-1">${state.resultMode === 'top' ? 'Top 10 de similitud' : 'Comunidades del clúster'}</h2><span>${count}</span></div>
+    return `<div class="results-heading"><h2 class="panel-title" id="results-heading" tabindex="-1">${state.resultMode === 'top' ? 'Las más parecidas' : 'Comunidades parecidas'}</h2><span>${count}</span></div>
       <ol class="results-list" start="${start + 1}">${rows.slice(start, end).map(({ place, score: value }) => {
         const { id, name, country, basin } = place;
         const featured = id === featuredId;
@@ -357,7 +374,7 @@
           </button>
         </li>`;
       }).join('')}</ol>
-      ${rows.length > resultsPerPage ? `<nav class="results-pager" aria-label="Páginas de localidades">
+      ${rows.length > resultsPerPage ? `<nav class="results-pager" aria-label="Páginas de comunidades">
         <button type="button" data-result-page="-1"${start === 0 ? ' disabled' : ''}>Anterior</button>
         <span>${number(start + 1)}–${number(end)} de ${number(rows.length)}</span>
         <button type="button" data-result-page="1"${end === rows.length ? ' disabled' : ''}>Siguiente</button>
@@ -404,7 +421,7 @@
         ${difference ? `<div><dt>Mayor diferencia</dt><dd>${escape(difference.label)}</dd></div>` : ''}
       </dl>` : ''}
     </section>
-    <p class="source-note">${sameBasin ? 'Ambas localidades comparten los indicadores de la misma subcuenca.' : 'Los indicadores describen las subcuencas.'}</p>
+    <p class="source-note">${sameBasin ? 'Ambas comunidades comparten los datos de la misma subcuenca.' : 'Los indicadores describen las subcuencas.'}</p>
     <div class="panel-action"><button class="button primary" type="button" data-details>Ver detalles y fuentes</button></div>`;
   }
 
@@ -427,8 +444,8 @@
   function render() {
     const c = origin();
     const m = currentComparison();
-    heroPicker.update(c, state.country);
-    workspacePicker.update(c, state.country);
+    heroPicker.update(c, state.originCountryFilter);
+    workspacePicker.update(c, state.originCountryFilter);
     get('hero-search').disabled = !heroPicker.hasSelection();
     get('lens-select').value = state.lens;
     const searching = state.view === 'results';
@@ -451,11 +468,10 @@
     get('workspace-search').hidden = state.view !== 'profile';
     get('workspace-search').disabled = !workspacePicker.hasSelection();
     get('workspace-map-instruction').hidden = state.view !== 'profile';
-    get('workspace-map-instruction').textContent = searching
-      ? 'Toca una localidad para seleccionarla. Tócala de nuevo para abrir su comparación.'
-      : 'Toca una localidad para ver su clúster o búscala por nombre.';
+    get('workspace-map-instruction').textContent = c ? 'El mapa muestra comunidades con entornos parecidos.'
+      : 'Elige una comunidad en el mapa o búscala por su nombre.';
     get('workspace-back').hidden = !['compare', 'details'].includes(state.view);
-    get('workspace-back').textContent = state.view === 'details' ? 'Volver a la comparación' : 'Volver a coincidencias';
+    get('workspace-back').textContent = state.view === 'details' ? 'Volver a la comparación' : 'Volver a las comunidades parecidas';
     get('workspace-heading').textContent = {
       profile: c ? `Perfil de ${c.name}` : 'Explorar comunidades',
       results: c?.name ?? 'Comunidades parecidas',
@@ -463,31 +479,25 @@
       details: 'Detalles de la comparación',
     }[state.view];
     get('workspace-map-title').textContent = {
-      profile: 'Mapa de comunidades', results: 'Mapa del clúster',
-      compare: 'Origen y coincidencia', details: 'Origen y coincidencia',
+      profile: c ? 'Mapa de comunidades parecidas' : 'Mapa de comunidades', results: 'Mapa de comunidades parecidas',
+      compare: 'Comunidades comparadas', details: 'Comunidades comparadas',
     }[state.view];
     get('map-scope').hidden = !searching;
     for (const button of get('map-scope').querySelectorAll('[data-result-mode]')) {
       button.setAttribute('aria-pressed', String(button.dataset.resultMode === state.resultMode));
     }
-    const clusterLabel = get('workspace-map-group');
-    clusterLabel.hidden = !searching;
-    if (searching) {
-      clusterLabel.dataset.cluster = c.cluster;
-      get('workspace-map-group-name').textContent = c.group;
-    }
+    showMapGroup('workspace', searching || state.view === 'profile' ? c : null);
     const mapCount = byId('workspace-count');
     if (state.data && mapCount) {
-      const browsingCount = state.data.countries.get(state.country)?.origins.length ?? state.data.definition.total;
+      const browsingCount = c ? state.data.localitiesByCluster.get(c.cluster)?.length ?? 1
+        : state.data.countries.get(state.originCountryFilter)?.origins.length ?? state.data.definition.total;
       const visibilityCount = searching ? matches().length : browsingCount;
       mapCount.hidden = !searching && state.view !== 'profile';
-      mapCount.textContent = `${number(visibilityCount)} ${visibilityCount === 1 ? 'localidad' : 'localidades'}`;
+      mapCount.textContent = `${number(visibilityCount)} ${visibilityCount === 1 ? 'comunidad' : 'comunidades'}`;
     }
     get('workspace-grid').dataset.view = state.view;
     get('workspace-grid').dataset.selected = String(Boolean(c));
-    get('hero-clusters').hidden = !state.data;
-    get('hero-legend').hidden = screen !== 'home' || !state.data;
-    byId('workspace-clusters').hidden = !state.data || state.view !== 'profile';
+    byId('workspace-clusters').hidden = !state.data || state.view !== 'profile' || Boolean(c);
     get('view-tabs').hidden = !searching;
     setTab(state.mobile);
     get('workspace-panel').innerHTML = state.view === 'results' ? resultsMarkup()
@@ -502,16 +512,17 @@
   function openSources() {
     const definition = state.data?.definition;
     get('sources-content').innerHTML = `<h3>De dónde salen los datos</h3>
-      <p>El catálogo, los indicadores y los grupos provienen de <a href="${escape(definition?.source.url ?? 'https://github.com/lazaropamela/Ciclon-de-datos')}" target="_blank" rel="noopener">resultado_final_variables_modelo.csv</a>, del equipo Ciclón de Datos. ${definition ? `Reúne ${number(definition.total)} localidades en ${number(definition.basins)} subcuencas.` : ''}</p>
+      <p>El catálogo, los indicadores y los grupos provienen de <a href="${escape(definition?.source.url ?? 'https://github.com/lazaropamela/Ciclon-de-datos')}" target="_blank" rel="noopener">resultado_final_variables_modelo.csv</a>, del equipo Ciclón de Datos. ${definition ? `Reúne ${number(definition.total)} comunidades en ${number(definition.basins)} subcuencas.` : ''}</p>
       <p>BasinATLAS v1.0 y GeoNames aportan datos bajo <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Las variables de textura y carbono orgánico del suelo provienen de SoilGrids1km, bajo <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</p>
       <p>La base derivada se distribuye bajo ODbL 1.0, con atribución a Linke et al. (BasinATLAS), GeoNames y Hengl et al. (SoilGrids1km). <a href="data/catalogo-ciclon.json" download>Descargar catálogo y perfiles (JSON)</a> · <a href="data/metodo-ciclon.json" download>Descargar diccionario y método (JSON)</a>.</p>
       <p>Fronteras y relieve sombreado de <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a>, de dominio público. Cada ficha de solución cita su informe, página y condiciones de uso.</p>
+      <p>Las ilustraciones temáticas de las fichas y de la invitación a compartir una solución se generaron con IA para AmbientIA y se ofrecen bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es" target="_blank" rel="noopener">CC0 1.0 Universal</a>.</p>
       <h3>Cómo se comparan</h3>
       <p>La similitud de Gower usa el mismo peso por indicador dentro de cada enfoque. Los valores se ajustan a la escala P1–P99 de las subcuencas únicas, con transformación logarítmica en indicadores asimétricos. La comparación requiere datos en común para al menos dos tercios de los indicadores del enfoque.</p>
       ${definition ? `<ul>${Object.values(definition.lenses).map(({ label, columns }) =>
         `<li><strong>${escape(label)}</strong> · ${columns.map(index => escape(definition.variables[index].label)).join(', ')}</li>`).join('')}</ul>` : ''}
-      <p>El explorador muestra las demás localidades del clúster de origen. El Top 10 se ordena según el puntaje del enfoque elegido y el filtro de país. Las localidades de la misma subcuenca comparten los indicadores ambientales.</p>
-      <p>En la consulta de Molinerito entre dos países, cada subcuenca se representa con la localidad elegible de menor identificador GeoNames.</p>
+      <p>El explorador reúne comunidades del mismo grupo ambiental. El Top 10 se ordena por parecido según el enfoque y el país elegidos. Las comunidades de la misma subcuenca comparten los indicadores ambientales.</p>
+      <p>En la consulta de Molinerito entre dos países, cada subcuenca se representa con la comunidad elegible de menor identificador GeoNames.</p>
       <h3>Límites</h3>
       <p>Los indicadores describen las subcuencas y corresponden a los periodos históricos de la fuente. Los grupos territoriales se toman del CSV y el puntaje refleja la cercanía ambiental según el enfoque elegido.</p>`;
     get('sources').showModal();
@@ -521,7 +532,7 @@
     const c = origin();
     const m = target();
     const items = [
-      ['¿Cómo empiezo?', 'Toca una comunidad en el mapa para ver su clúster. Si usas el buscador, elige una localidad y pulsa «Ver comunidades parecidas».'],
+      ['¿Cómo empiezo?', 'Elige una comunidad en el mapa o búscala por su nombre. Luego pulsa «Ver comunidades parecidas».'],
       ['¿Qué significa el puntaje?', 'Resume el parecido entre las subcuencas según los indicadores del enfoque que elegiste. Un puntaje más alto indica mayor parecido dentro de esa comparación.'],
       ['¿De dónde salen los datos?', 'BasinATLAS aporta los indicadores de subcuenca y GeoNames las coordenadas y nombres. Puedes consultar los límites y la procedencia en «Fuentes y método».'],
     ];
@@ -532,10 +543,28 @@
       `<details${(contextual ? index === 0 : m ? index === 1 : index === 0) ? ' open' : ''}><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join('');
   }
 
+  const guideUnits = {
+    '°C': 'grados Celsius',
+    'mm/año': 'milímetros al año',
+    'm s.n.m.': 'metros sobre el nivel del mar',
+    '°': 'grados',
+    '%': '%',
+    't/ha': 'toneladas por hectárea',
+    'kg/ha/año': 'kilos por hectárea al año',
+    razón: '',
+  };
+  function guideValue(value, unit) {
+    if (!Number.isFinite(value)) return null;
+    const name = guideUnits[unit] ?? unit;
+    return name ? `${number(value)} ${name}` : number(value);
+  }
+
   function indicatorReading(row) {
     if (!row || !Number.isFinite(row.origin_val) || !Number.isFinite(row.target_val)) return null;
-    const unit = row.unit && row.unit !== 'razón' ? ` ${row.unit}` : '';
-    return { label: row.label, origin: `${number(row.origin_val)}${unit}`, target: `${number(row.target_val)}${unit}` };
+    return {
+      key: row.variable, label: row.label,
+      origin: guideValue(row.origin_val, row.unit), target: guideValue(row.target_val, row.unit),
+    };
   }
 
   function readGuidePair(c, m, lens) {
@@ -544,7 +573,7 @@
       id: `${c.id}/${lens}/${m.target_id}`,
       origin: c.name, target: m.target_name, lens: lensLabel(lens),
       targetCountryCode: m.target_country_code,
-      score: score(m.score), coverage: m.coverage_n, total: m.coverage_total,
+      score: guideScore(m.score), coverage: m.coverage_n, total: m.coverage_total,
       sameBasin, similarity: sameBasin ? null : indicatorReading(featuredSimilarity(m)),
       difference: indicatorReading(m.top_differences?.find(row => row.difference > 0)),
     };
@@ -559,7 +588,7 @@
       group,
       metrics: indicators.map(({ key, label, unit, value }) => ({
         key, label: label.toLocaleLowerCase('es'), featured: featuredProfileMetrics.has(key),
-        value: Number.isFinite(value) ? `${number(value)} ${unit}` : null,
+        value: guideValue(value, unit),
       })),
     };
   }
@@ -573,8 +602,8 @@
       view: state.view,
       originId: c?.id ?? '',
       originName: c?.name ?? '',
-      originCountryCode: c?.country_code ?? state.country,
-      countryName: state.data?.countries.get(state.country)?.name ?? '',
+      originCountryCode: c?.country_code ?? state.originCountryFilter,
+      countryName: c?.country ?? state.data?.countries.get(state.originCountryFilter)?.name ?? '',
       destinationName: state.data?.countries.get(state.destinationCode)?.name ?? '',
       lens: state.lens,
       exampleAvailable: Boolean(state.data?.communities['pe-3939459']),
@@ -597,12 +626,15 @@
     const candidates = candidate ? state.data.find(candidate) : [];
     const pair = candidates.length === 1 ? state.data.comparison(community, candidates[0], lens) : null;
     return {
-      community, destination, lens, lensLabel: lensLabel(lens),
+      community, destination, lens,
       comparison: pair ? readGuidePair(community, pair, lens) : null,
       total: rows.length,
       matches: rows.slice(0, 3).filter(row => row.score !== null).map(({ place: match, score: value }) => {
         const comparison = state.data.comparison(community, match, lens);
-        return { name: match.name, country: match.country, score: score(value), similarity: indicatorReading(featuredSimilarity(comparison)) };
+        return {
+          origin: community.name, name: match.name, country: match.country, score: guideScore(value),
+          sameBasin: community.basin === match.basin, similarity: indicatorReading(featuredSimilarity(comparison)),
+        };
       }),
     };
   }
@@ -623,8 +655,8 @@
         worker.onmessage = ({ data }) => {
           const result = data.result;
           finish(result ? { ...result, rows: result.rows.map(({ origin: name, match }) => ({
-            origin: name, name: match.target_name, score: score(match.score),
-            indicator: indicatorReading(match.top_similarities[0]),
+            origin: name, name: match.target_name, country: match.target_country, score: guideScore(match.score),
+            similarity: indicatorReading(featuredSimilarity(match)),
           })) } : null);
         };
         worker.postMessage({ type: 'load', catalogue: state.catalogue, definition: state.data.definition });
@@ -644,10 +676,9 @@
     findPlaces: (text, code) => state.data?.find(text, code) ?? [],
     mentionPlaces: (text, code) => state.data?.mentioned(text, code) ?? [],
     compareCountries: compareGuideCountries,
-    readLensLabel: lensLabel,
     showCountry: (code) => chooseCountry(code, true),
     showOrigin(id) {
-      if (state.data?.communities[id]) chooseOrigin(id, 'profile');
+      if (state.data?.communities[id]) chooseOrigin(id, 'explorer');
     },
     showMatches(originId, lens, destinationCode) {
       const place = state.data?.communities[originId];
@@ -771,7 +802,7 @@
     const example = event.target.closest('[data-example]');
     const match = event.target.closest('[data-match]');
     const resultPage = event.target.closest('[data-result-page]');
-    if (example && state.data) chooseOrigin(example.dataset.example, 'profile');
+    if (example && state.data) chooseOrigin(example.dataset.example, screen === 'home' ? undefined : 'explorer');
     else if (match) openComparison(match.dataset.match);
     else if (resultPage) changeResultsPage(Number(resultPage.dataset.resultPage));
     else if (event.target.closest('[data-details]')) { state.view = 'details'; render(); navigate('explorer'); }

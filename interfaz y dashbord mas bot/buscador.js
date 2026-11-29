@@ -83,7 +83,7 @@
         message.className = 'locality-option-message';
         message.setAttribute('role', 'option');
         message.setAttribute('aria-disabled', 'true');
-        message.textContent = 'Sin localidades para esta búsqueda.';
+        message.textContent = 'No encontramos comunidades con ese nombre.';
         rows.append(message);
       }
       list.replaceChildren(rows);
@@ -116,7 +116,7 @@
       const selected = browseSelection && place && input.value === place.name;
       results = model.suggest(selected ? '' : input.value.trim(), country.value, Infinity);
       clearActive();
-      count.textContent = `${formatCount.format(results.length)} ${results.length === 1 ? 'localidad' : 'localidades'}`;
+      count.textContent = `${formatCount.format(results.length)} ${results.length === 1 ? 'comunidad' : 'comunidades'}`;
       popover.hidden = false;
       input.setAttribute('aria-expanded', 'true');
       fitPopover();

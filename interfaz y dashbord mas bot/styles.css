@@ -585,7 +585,7 @@ select:disabled { opacity: .65; }
 }
 .map-scope button:hover { background: var(--accent-light); }
 .map-scope button[aria-pressed="true"] { color: white; background: var(--accent); }
-.workspace-map-pane .map-cluster-label { margin: 0 .5rem .78rem; padding: .34rem .52rem; line-height: 1.24; }
+.map-card .map-cluster-label { margin: 0 .5rem .78rem; padding: .34rem .52rem; line-height: 1.24; }
 .map-cluster-label strong { font-weight: 650; }
 .workspace-grid[data-view="results"] .workspace-map { height: clamp(20rem, 52svh, 36rem); border-radius: .65rem; }
 .workspace-grid[data-view="results"] .workspace-panel { padding: clamp(.82rem, 1.4vw, 1.35rem); }

@@ -75,10 +75,11 @@
             <h2><svg class="ui-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="hero-map-title">Mapa de comunidades</span></h2>
             <span class="map-count" id="hero-count" hidden></span>
           </div>
+          <p class="cluster-chip map-cluster-label" id="hero-map-group" hidden><span aria-hidden="true"></span><strong></strong></p>
           <div class="map-frame hero-map" id="hero-map" aria-label="Mapa de comunidades de América Latina y el Caribe">
             <p class="map-loading">Cargando el mapa…</p>
           </div>
-          <p class="map-instruction" id="hero-map-instruction">Toca una localidad para ver su clúster.</p>
+          <p class="map-instruction" id="hero-map-instruction">Elige una comunidad en el mapa para ver otras parecidas.</p>
           <ul class="map-clusters" id="hero-clusters" aria-label="Grupos ambientales" hidden></ul>
           <details class="hero-legend" id="hero-legend" hidden><summary>Ver leyenda</summary></details>
         </section>
@@ -90,16 +91,16 @@
           <a class="flow-back" href="./" data-screen-link="welcome"><span aria-hidden="true">←</span> Volver al inicio</a>
           <h1 id="hero-heading" tabindex="-1">Elige tu comunidad</h1>
           <p class="lead">Escribe el nombre o elige un punto del mapa.</p>
-          <div class="hero-control" role="group" aria-label="Buscar una localidad">
+          <div class="hero-control" role="group" aria-label="Buscar una comunidad">
             <div class="hero-field">
-              <label for="hero-select">Localidad</label>
+              <label for="hero-select">Comunidad</label>
               <div class="locality-picker">
                 <svg class="ui-icon field-icon" aria-hidden="true"><use href="#icon-search"/></svg>
                 <input id="hero-select" type="search" role="combobox" aria-autocomplete="list"
                   aria-controls="hero-options" aria-expanded="false" autocomplete="off" placeholder="Ej. Cusco" disabled>
                 <div class="locality-popover" hidden>
                   <p class="locality-count" role="status"></p>
-                  <div id="hero-options" class="locality-options" role="listbox" aria-label="Localidades disponibles"></div>
+                  <div id="hero-options" class="locality-options" role="listbox" aria-label="Comunidades disponibles"></div>
                 </div>
               </div>
             </div>
@@ -144,13 +145,13 @@
           <div class="workspace-title">
             <a class="home-back" id="home-back" href="#hero" data-screen-link="home">Volver al buscador</a>
             <h2 id="workspace-heading" tabindex="-1">Explorar comunidades</h2>
-            <a class="flow-back" id="change-origin" href="#hero" data-screen-link="home" hidden><span aria-hidden="true">←</span> Cambiar localidad</a>
+            <a class="flow-back" id="change-origin" href="#hero" data-screen-link="home" hidden><span aria-hidden="true">←</span> Cambiar comunidad</a>
             <div id="workspace-guide-question"></div>
           </div>
           <div id="workspace-guide-slot" class="cauce-slot"></div>
         </header>
         <div class="workspace-toolbar toolbar-layout" id="workspace-tools">
-          <button class="button secondary workspace-back" id="workspace-back" type="button" hidden>Volver a coincidencias</button>
+          <button class="button secondary workspace-back" id="workspace-back" type="button" hidden>Volver a las comunidades parecidas</button>
           <div class="toolbar-field" id="origin-country-field">
             <label for="origin-country"><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"/></svg>País o territorio</label>
             <div class="select-wrap country-filter">
@@ -161,10 +162,10 @@
             <label for="origin-select"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pin"/></svg>Comunidad de origen</label>
             <div class="locality-picker">
               <input id="origin-select" type="search" role="combobox" aria-autocomplete="list"
-                aria-controls="origin-options" aria-expanded="false" autocomplete="off" placeholder="Busca una localidad" disabled>
+                aria-controls="origin-options" aria-expanded="false" autocomplete="off" placeholder="Busca una comunidad" disabled>
               <div class="locality-popover" hidden>
                 <p class="locality-count" role="status"></p>
-                <div id="origin-options" class="locality-options" role="listbox" aria-label="Localidades disponibles"></div>
+                <div id="origin-options" class="locality-options" role="listbox" aria-label="Comunidades disponibles"></div>
               </div>
             </div>
           </div>
@@ -183,7 +184,7 @@
         </div>
       </div>
       <div class="shell workspace-content">
-        <div id="view-tabs" class="view-tabs" role="group" aria-label="Vista de coincidencias" hidden>
+        <div id="view-tabs" class="view-tabs" role="group" aria-label="Vistas de comunidades parecidas" hidden>
           <button id="tab-results" type="button" aria-pressed="true" aria-controls="workspace-panel">Resultados</button>
           <button id="tab-map" type="button" aria-pressed="false" aria-controls="workspace-map-pane">Mapa</button>
         </div>
@@ -192,7 +193,7 @@
             <div class="map-card-heading">
               <h3><svg class="ui-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="workspace-map-title">Mapa de comunidades</span></h3>
               <span class="map-count" id="workspace-count" hidden></span>
-              <div class="map-scope" id="map-scope" role="group" aria-label="Localidades que se muestran en el mapa" hidden>
+              <div class="map-scope" id="map-scope" role="group" aria-label="Comunidades que se muestran en el mapa" hidden>
                 <button type="button" data-result-mode="all" aria-controls="workspace-map workspace-panel" aria-pressed="true">Todas</button>
                 <button type="button" data-result-mode="top" aria-controls="workspace-map workspace-panel" aria-pressed="false">Top 10</button>
               </div>
@@ -201,7 +202,7 @@
             <div class="map-frame workspace-map" id="workspace-map" aria-label="Mapa del explorador">
               <p class="map-loading">Cargando el mapa…</p>
             </div>
-            <p class="map-instruction" id="workspace-map-instruction">Toca una localidad para ver su clúster o búscala por nombre.</p>
+            <p class="map-instruction" id="workspace-map-instruction">Elige una comunidad en el mapa o búscala por su nombre.</p>
             <ul class="map-clusters" id="workspace-clusters" aria-label="Grupos ambientales" hidden></ul>
           </section>
           <div class="workspace-side">
@@ -262,11 +263,14 @@
     </div>
     <form class="dialog-content solution-proposal-form" id="solution-proposal-form">
       <p><strong id="solution-proposal-place"></strong></p>
-      <p>Prepara un borrador para compartir con el equipo cuando se habilite el canal de aportes.</p>
+      <p>Tu propuesta quedará lista para enviar a <strong id="solution-proposal-recipient">javierestadisticainformatica23@gmail.com</strong>. El equipo la revisará antes de decidir si la publica.</p>
       <label>Problema ambiental <textarea name="problem" rows="2" maxlength="500" required></textarea></label>
       <label>Qué hicieron <textarea name="action" rows="3" maxlength="1000" required></textarea></label>
       <label>Enlace de respaldo (opcional) <input name="source" type="url" maxlength="500" placeholder="https://"></label>
-      <button class="button primary" type="submit">Copiar propuesta</button>
+      <div class="solution-proposal-actions">
+        <button class="button primary" type="submit" value="email">Abrir correo para revisión</button>
+        <button class="button secondary" type="submit" value="copy">Copiar propuesta</button>
+      </div>
       <p id="solution-proposal-status" class="source-note" role="status" hidden></p>
       <label id="solution-proposal-output" hidden>Borrador <textarea rows="5" readonly></textarea></label>
     </form>
@@ -302,8 +306,8 @@
       <div class="cauce-prompts" role="group" aria-label="Preguntas sugeridas">
         <button type="button" data-cauce-prompt="profile" hidden>Explica esta ficha</button>
         <button type="button" data-cauce-prompt="example">Ver un ejemplo</button>
-        <button type="button" data-cauce-prompt="comparison" hidden>Explica esta coincidencia</button>
-        <button type="button" data-cauce-prompt="score">Entender el puntaje</button>
+        <button type="button" data-cauce-prompt="comparison" hidden>¿En qué se parecen?</button>
+        <button type="button" data-cauce-prompt="score">¿Qué significa el porcentaje?</button>
         <button type="button" data-cauce-prompt="sources">Ver fuentes</button>
       </div>
       <form class="cauce-form" id="cauce-form">

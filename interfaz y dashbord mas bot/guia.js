@@ -2,20 +2,22 @@
   'use strict';
 
   const botName = 'Molinerito';
+  const methodQuestion = /\b(?:metodo|gower|como (?:se )?(?:calcul\w*|mid\w*|compar\w*) (?:el |las )?(?:parecido|similitud|puntaje|comunidades|porcentaje(?: de (?:parecido|similitud))?(?! de)))\b/;
   const topics = [
     ['outside', /\b(?:pronostico|llovera|va a llover|manana|hoy|tiempo real|riesgos?|inundacion)\b/],
     ['coverage', /\b(?:cobertura|sin datos?|faltan|faltantes|cuantas variables)\b/],
-    ['sources', /\b(?:fuentes?|basinatlas|geonames|gower|licencias?|metodo|de donde salen)\b/],
+    ['sources', methodQuestion],
+    ['sources', /\b(?:fuentes?|basinatlas|geonames|soilgrids(?:1km)?|licencias?|de donde salen)\b/],
     ['example', /\bejemplo\b/],
-    ['score', /\b(?:puntaje|puntuacion|score)\b/],
+    ['score', /\b(?:puntaje|puntuacion|score|que significa (?:el|ese|este) porcentaje)\b/],
     ['difference', /\b(?:diferencias?|difieren|que cambia)\b/],
-    ['comparison', /\b(?:parec\w*|compar\w*|coinciden\w*|similitud|similares?)\b/],
+    ['comparison', /\b(?:pare[cz]\w*|compar\w*|coinciden\w*|similitud|similares?)\b/],
     ['start', /\b(?:mapa|ayuda|emp(?:ie|e)z\w*|com(?:ie|e)nz\w*|buscar|selector)\b/],
   ];
-  const scoreMeaning = 'El puntaje resume el parecido de las subcuencas con los indicadores y pesos del enfoque elegido.';
+  const scoreMeaning = 'El porcentaje muestra cuánto se parecen los dos lugares según los datos. Más cerca del 100% significa más parecido.';
   const labelByAction = {
-    details: 'Ver indicadores y fuentes',
-    sources: 'Abrir Fuentes y método',
+    details: 'Ver los datos de la comparación',
+    sources: 'Ver de dónde salen los datos',
     example: 'Abrir el ejemplo de Huancayo',
   };
   const countryAliases = [
@@ -32,7 +34,12 @@
     countries: new Set(['BZ', 'CR', 'SV', 'GT', 'HN', 'NI', 'PA']),
   };
   const listQuestion = /\b(?:cidades?|ciudad(?:es)?|localidades?|poblacion(?:es)?|comunidades?|pueblos?|lugares?|hay|tenemos|tienes|algun[ao]s?|cuales|disponibles)\b/;
-  const similarityQuestion = /\b(?:compatib\w*|parec\w*|compar\w*\s+(?:con|entre)|coinciden\w*|simil\w*|semej\w*|afines?)\b/;
+  const similarityQuestion = /\b(?:compatib\w*|pare[cz]\w*|compar\w*\s+(?:con|entre)|coinciden\w*|simil\w*|semej\w*|afines?)\b/;
+  const matchListQuestion = /\b(?:(?:comunidades|lugares|pueblos|ciudades|localidades) (?:que )?(?:mas )?(?:se pare[cz]\w*|parecid[oa]s|similares|afines)|cuales se parecen|mejores coincidencias)\b/;
+  const matchReasonQuestion = /\b(?:por que|(?:en que|como) (?:se pare[cz]\w*|son parecid[oa]s?)|que tienen? en comun)\b/;
+  const shortReasonQuestion = /^(?:y )?(?:por que(?: (?:estas|esas)(?: tres| comunidades)?)?|que tienen? en comun)$/;
+  const ownCommunity = /\b(?:(?:mi|nuestra) (?:comunidad|localidad|pueblo|ciudad|barrio|zona)|la mia|la nuestra)\b/;
+  const communityReference = /\b(?:(?:mi|nuestra|esta|esa) (?:comunidad|localidad|pueblo|ciudad|barrio|zona)|la mia|la nuestra|aqui|aca)\b/;
   const membershipQuestion = /\b(?:es|seria|esta|queda|pertenece|forma parte|se considera)\b/;
   const countryQuestion = /\b(?:(?:que|cual) pais|cual es el pais|donde (?:esta|queda))\b/;
   const referredPlace = /\b(?:(?:ese|esa|este|esta|aquel|aquella) (?:lugar|pais|localidad|comunidad|zona|ciudad)|los de (?:ahi|alli|alla)|las de (?:ahi|alli|alla))\b/;
@@ -44,15 +51,16 @@
   const currentProfileQuestion = /\b(?:esta ficha|este perfil|estos indicadores|estos datos)\b/;
   const solutionQuestion = /\b(?:solucion(?:es)?|casos? (?:ambientales?|documentados?|registrados?|de)|intervencion(?:es)?|que (?:hicieron|aplicaron|implementaron)|que se (?:hizo|aplico|implemento|uso))\b/;
   const similarSolutionQuestion = /\b(?:parecid[oa]s?|similares?|(?:otro|mismo) cluster|otras? (?:comunidades?|localidades?|ciudades?|casos|soluciones))\b/;
-  const historicalProfileQuestion = /\b(?:perfil ambiental|indicadores?(?: ambientales?)?|a que (?:cluster|grupo)|(?:cual|que) (?:es su |es el )?(?:grupo ambiental|cluster))\b/;
+  const groupQuestion = /\b(?:a que (?:cluster|grupo)|(?:cual|que) (?:es su |es el )?(?:grupo ambiental|cluster))\b/;
+  const historicalProfileQuestion = /\b(?:perfil ambiental|indicadores?(?: ambientales?)?)\b/;
   const profileIndicators = [
-    [/\bamplitud termica\b/, 'amplitud_termica_anual_c'],
+    [/\b(?:amplitud termica|cuanto cambia la temperatura)\b/, 'amplitud_termica_anual_c'],
     [/\btemperatura(?: media)?\b/, 'temp_media_anual_subcuenca_c'],
-    [/\b(?:precipitacion|lluvia anual)\b/, 'lluvia_anual_subcuenca_mm'],
+    [/\b(?:precipitacion|cuanto llueve|cuanta lluvia|lluvia (?:anual|al ano))\b/, 'lluvia_anual_subcuenca_mm'],
     [/\bevapotranspiracion\b/, 'evapot_potencial_anual_subcuenca_mm'],
     [/\bescorrentia\b/, 'escorrentia_superficial_anual_mm'],
     [/\bestacionalidad\b/, 'estacionalidad_lluvia_cv'],
-    [/\b(?:elevacion|altitud|altura)\b/, 'elevacion_media_subcuenca_m'],
+    [/\b(?:elevacion|altitud|altura|que tan alt[oa])\b/, 'elevacion_media_subcuenca_m'],
     [/\bpendiente\b/, 'pendiente_media_subcuenca_grados'],
     [/\barcilla\b/, 'suelo_arcilla_subcuenca_pct'],
     [/\barena\b/, 'suelo_arena_subcuenca_pct'],
@@ -60,11 +68,34 @@
     [/\berosion\b/, 'erosion_suelo_subcuenca_kg_ha_anio'],
     [/\b(?:bosque|cobertura boscosa)\b/, 'bosque_2000_subcuenca_pct'],
   ];
+  const simpleFactors = {
+    temp_media_anual_subcuenca_c: 'la temperatura promedio durante el año',
+    amplitud_termica_anual_c: 'cuánto cambia la temperatura durante el año',
+    lluvia_anual_subcuenca_mm: 'cuánto llueve al año',
+    evapot_potencial_anual_subcuenca_mm: 'cuánta agua puede pasar al aire desde el suelo y las plantas',
+    escorrentia_superficial_anual_mm: 'cuánta agua corre por la superficie del terreno',
+    estacionalidad_lluvia_cv: 'cómo se reparte la lluvia a lo largo del año',
+    elevacion_media_subcuenca_m: 'la altura del terreno',
+    pendiente_media_subcuenca_grados: 'qué tan inclinado es el terreno',
+    suelo_arcilla_subcuenca_pct: 'la cantidad de arcilla que hay en el suelo',
+    suelo_arena_subcuenca_pct: 'la cantidad de arena que hay en el suelo',
+    carbono_organico_suelo_subcuenca_t_ha: 'la cantidad de carbono que guarda el suelo',
+    erosion_suelo_subcuenca_kg_ha_anio: 'cuánta tierra pierde el suelo con el tiempo',
+    bosque_2000_subcuenca_pct: 'cuánto terreno tenía bosque en el año 2000',
+  };
   const list = new Intl.ListFormat('es', { type: 'conjunction' });
   const alphabetical = (a, b) => a.localeCompare(b, 'es');
   const count = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
+  const caseReference = /\b(?:(?:este|ese|del) caso|(?:esta|esa) solucion)\b/;
+  const caseDetails = [
+    [/\b(?:problemas?|amenaza)\b/, 'problem'],
+    [/\b(?:que (?:hicieron|usaron|aplicaron|implementaron)|como lo hicieron|medida|herramienta)\b/, 'summary'],
+    [/\b(?:resultados?|impacto|funciono|lograron|sirv(?:e|io)|que paso despues)\b/, 'outcome'],
+    [/\b(?:se parecen?|parecido|similitud|porcentaje)\b/, 'similarity'],
+    [/\b(?:fuente|informe|referencia)\b/, 'reference'],
+  ];
 
-  const normalize = window.AmbientiaModel.normalize;
+  const { normalize, placeKey } = window.AmbientiaModel;
   function questionTopic(text) {
     return topics.find(([, pattern]) => pattern.test(text))?.[0];
   }
@@ -85,7 +116,7 @@
 
   function requestedPlace(question) {
     const tail = question.match(
-      /\b(?:compatibles?\s+con|(?:parecid[oa]s?|similares?|afines?|se\s+parecen?)\s+(?:a|al)|coincidencias?\s+(?:para|de|del|con))\s+(.+)/iu,
+      /\b(?:compatibles?\s+con|(?:parecid[oa]s?|similares?|afines?|se\s+pare(?:cen?|zcan?))\s+(?:a|al)|coincidencias?\s+(?:para|de|del|con))\s+(.+)/iu,
     )?.[1];
     if (!tail) return '';
     return tail.split(/\s+(?:y\s+)?(?:(?:en|de|por)\s+)?(?:qu[eé]|cu[aá]l(?:es)?|c[oó]mo)(?=\s|[?!.;]|$)|\s+(?:por favor|(?:por|en|según)\s+(?:el enfoque de\s+)?(?:clima|agua|balanceado|presi[oó]n humana|costa y manglar))(?=\s|[?!.;]|$)|[?!.;]/iu, 1)[0].trim();
@@ -113,15 +144,15 @@
 
   function cataloguePlaces(question, findPlaces, countryCode) {
     const text = question.replace(/[?!.]+\s*$/, '');
-    for (const preposition of text.matchAll(/\b(?:en|de|para)\s+/giu)) {
-      const name = text.slice(preposition.index + preposition[0].length).trim();
+    for (const prefix of text.matchAll(/\b(?:en|del?|para|est[aá]|queda|tiene)\s+/giu)) {
+      const name = text.slice(prefix.index + prefix[0].length).trim();
       const matches = matchesNamedPlace(name, findPlaces, countryCode);
       if (matches.length) return matches;
     }
     return [];
   }
 
-  async function interpret(question, context, { previousOrigin, place, possiblePlaces, pendingTopic, lastGeneralTurn }) {
+  async function interpret(question, context, { previousOrigin, place, possiblePlaces, pendingTopic, lastGeneralTurn, hasOpenCase }) {
     try {
       const response = await fetch('./api/guia', {
         method: 'POST',
@@ -130,7 +161,7 @@
           question, currentOrigin: context.originId, currentLens: context.lens, previousOrigin,
           hasOpenComparison: Boolean(context.comparison), namedOrigin: place?.id,
           possiblePlaces: possiblePlaces.slice(0, 5).map(({ id, name }) => ({ id, name })),
-          pendingTopic, lastGeneralTurn,
+          pendingTopic, lastGeneralTurn, hasOpenCase,
         }),
         signal: AbortSignal.timeout(12000),
       });
@@ -140,43 +171,60 @@
     }
   }
 
-  function explainSearch(place, result, candidate = '') {
+  const matchItem = ({ name, country, score }) => `${name}, ${country} (${score})`;
+  const factorName = ({ key, label }) => simpleFactors[key] ?? label.toLocaleLowerCase('es');
+
+  function metricItem(metric) {
+    const name = factorName(metric);
+    return `${name[0].toLocaleUpperCase('es')}${name.slice(1)} · ${metric.value ?? 'Dato no disponible'}`;
+  }
+
+  function matchReason({ origin, name, similarity, sameBasin }) {
+    if (sameBasin) {
+      return `${origin} y ${name} comparten los mismos datos del entorno porque están en una zona donde la lluvia corre hacia el mismo lugar.`;
+    }
+    return similarity
+      ? `El entorno de ${origin} y el de ${name} se parecen en ${factorName(similarity)}.`
+      : `Faltan datos para explicar el parecido entre ${origin} y ${name}.`;
+  }
+
+  function explainMatchReasons(matches) {
+    return matches.length === 1
+      ? { lines: [matchReason(matches[0])] }
+      : { items: matches.map(matchReason) };
+  }
+
+  function explainSearch(place, result, { candidate = '', own = false, reason = false, includeScores = false } = {}) {
     if (result === undefined) {
       return { lines: ['La búsqueda estará disponible cuando se carguen las comunidades.'] };
     }
     if (!result) {
-      return { lines: [`No encontré «${place}» como localidad de origen en esta demo. Puedes consultar las localidades disponibles en el selector.`] };
+      return { lines: [`No encontré «${place}». Puedes buscar tu comunidad por nombre en el mapa.`] };
     }
 
     if (result.alternatives) return explainAmbiguity(place, result.alternatives);
-    const { community, comparison, destination, matches, total, lens, lensLabel } = result;
-    const name = `${community.name}, ${community.country}`;
+    const { community, comparison, destination, matches, total, lens } = result;
     const openMatches = {
       action: 'matches', originId: community.id, lens, countryCode: destination?.code,
-      actionLabel: `Ver clúster de ${community.name} (${count.format(total)})`,
+      actionLabel: 'Ver comunidades parecidas en el mapa',
     };
     if (candidate) {
-      const lines = comparison
-        ? explain('comparison', { comparison }).lines
-        : [`Para comparar «${candidate}» con ${community.name}, elige otra localidad con datos suficientes.`];
-      return { ...openMatches, lines };
+      if (comparison && reason) return { ...openMatches, lines: [matchReason({ ...comparison, name: comparison.target })] };
+      if (comparison) return { ...openMatches, lines: explain('comparison', { comparison }).lines };
+      return { ...openMatches, lines: [`Me faltan datos para comparar ${community.name} y ${candidate}.`] };
     }
     if (!matches.length) {
-      return total ? { ...openMatches, lines: [`El clúster de ${name} tiene localidades disponibles. Prueba otro enfoque para calcular su similitud.`] }
-        : { lines: ['No hay otras localidades de este clúster con el filtro de país elegido.'] };
+      return total ? { ...openMatches, lines: ['Faltan datos para calcular el parecido. Prueba con otro enfoque.'] }
+        : { lines: [destination ? `No encontré comunidades parecidas en ${destination.name}.` : 'No encontré otras comunidades parecidas.'] };
     }
 
-    const scope = destination ? ` en ${destination.name}` : '';
-    const lines = [`Estas son las mejores coincidencias en el clúster de ${name}${scope} con el enfoque ${lensLabel}.`];
-    for (const match of matches) {
-      const { similarity } = match;
-      const summary = `${match.name}, ${match.country} · ${match.score}.`;
-      lines.push(similarity
-        ? `${summary} En ${similarity.label.toLocaleLowerCase('es')}, el modelo registra ${similarity.origin} en ${community.name} y ${similarity.target} en ${match.name}.`
-        : summary);
-    }
-    lines.push('Los indicadores describen las subcuencas de las localidades.');
-    return { ...openMatches, lines };
+    if (reason && !includeScores) return { ...openMatches, ...explainMatchReasons(matches) };
+    const scope = destination ? ` de ${destination.name}` : '';
+    return {
+      ...openMatches,
+      lines: [`Estas son las comunidades${scope} más parecidas a ${own ? 'la tuya' : community.name} 🙂`],
+      items: matches.map(match => reason ? `${matchItem(match)}. ${matchReason(match)}` : matchItem(match)),
+    };
   }
 
   function explainCountry(result) {
@@ -186,7 +234,7 @@
       .flatMap(({ id }) => origins.find(place => place.id === id)?.name ?? []);
     const names = [...new Set([...examples, ...origins.slice(0, 12).map(place => place.name)])].slice(0, 4);
     return {
-      lines: [`${name} tiene ${count.format(origins.length)} ${origins.length === 1 ? 'localidad que puedes explorar' : 'localidades que puedes explorar'} en la base de Ciclón de Datos.`,
+      lines: [`Puedes explorar ${count.format(origins.length)} ${origins.length === 1 ? 'comunidad' : 'comunidades'} en ${name}.`,
         `Por ejemplo, ${list.format(names)}.`],
       action: 'country', countryCode: code, actionLabel: `Ver ${name} en el mapa`,
     };
@@ -202,7 +250,7 @@
     const members = [...countries.values()].filter(({ code }) => centralAmerica.countries.has(code));
     const origins = members.flatMap(country => country.origins);
     const names = list.format(members.map(({ name }) => name).sort(alphabetical));
-    const lines = [`La base tiene ${count.format(origins.length)} localidades en Centroamérica. Puedes explorar ${names}.`];
+    const lines = [`Puedes explorar ${count.format(origins.length)} comunidades en Centroamérica, en ${names}.`];
     return { lines, ...mapAction(origins) };
   }
 
@@ -210,16 +258,17 @@
     const countries = [...new Set(alternatives.map(locality => locality.country))];
     if (alternatives.length <= 4) {
       return {
-        lines: [`Encontré ${alternatives.length} localidades con este nombre. ¿A cuál te refieres?`],
-        choices: alternatives.map(locality => ({
-          action: 'origin', originId: locality.id,
-          actionLabel: `${locality.name} · ${locality.country} · ${locality.group} (${locality.lat.toFixed(3)}, ${locality.lng.toFixed(3)})`,
-        })),
+        lines: [`Encontré ${alternatives.length} comunidades con este nombre. ¿A cuál te refieres?`],
+        choices: alternatives.map(community => {
+          const needsPosition = alternatives.some(other => other !== community && other.country === community.country);
+          const position = needsPosition ? ` (${community.lat.toFixed(3)}, ${community.lng.toFixed(3)})` : '';
+          return { action: 'origin', originId: community.id, actionLabel: `${community.name}, ${community.country}${position}` };
+        }),
       };
     }
     const qualifier = countries.length > 1 ? ` Indica el país. Aparece en ${list.format(countries.slice(0, 6))}.`
-      : ' Usa el buscador para elegir la que corresponde por sus coordenadas.';
-    return { lines: [`Encontré ${count.format(alternatives.length)} localidades que coinciden con «${place}».${qualifier}`] };
+      : ' En el mapa puedes ver dónde queda cada una.';
+    return { lines: [`Encontré ${count.format(alternatives.length)} comunidades con el nombre «${place}».${qualifier}`] };
   }
 
   function explainPlaceCountry(place) {
@@ -267,82 +316,95 @@
     }[name] ?? currentLens;
   }
 
-  function explainCountryMatches(result, lensLabel) {
-    const { originCountry, targetCountry, evaluated, total, rows } = result;
+  function explainCountryMatches({ originCountry, targetCountry, total, rows }) {
     if (originCountry === targetCountry) {
-      return { lines: ['La comparación busca localidades de distintos países. Elige otro país para buscar coincidencias.'] };
+      return { lines: ['Elige dos países distintos para buscar comunidades parecidas.'] };
     }
     if (!rows.length) {
-      return { lines: [`Entre los resultados disponibles del enfoque ${lensLabel} para ${originCountry} no aparecen localidades de ${targetCountry}. Puedes consultar con otro enfoque.`] };
+      return { lines: [`No encontré comunidades parecidas en ${targetCountry}. Prueba con otro enfoque.`] };
     }
-    const lines = [`Estas son coincidencias entre ${originCountry} y ${targetCountry} con el enfoque ${lensLabel}. Se encontraron coincidencias para ${count.format(evaluated)} de ${count.format(total)} subcuencas de origen.`];
-    for (const { origin, name, score, indicator } of rows) {
-      const heading = `${origin} → ${name}, ${targetCountry} · ${score}.`;
-      lines.push(indicator
-        ? `${heading} ${indicator.label} · ${indicator.origin} en ${origin} y ${indicator.target} en ${name}.`
-        : heading);
+    if (total === 1) return {
+      lines: [`Encontré esta comunidad de ${targetCountry} parecida a ${rows[0].origin} 🙂`],
+      items: rows.map(matchItem),
+    };
+    return {
+      lines: [`Estas son las comunidades de ${targetCountry} más parecidas a las de ${originCountry} 🙂`],
+      items: rows.map(row => `${matchItem(row)} con ${row.origin}, ${originCountry}`),
+    };
+  }
+
+  function solutionDetails(solution, text) {
+    const lines = caseDetails.flatMap(([pattern, field]) => pattern.test(text) && solution[field] ? [solution[field]] : []);
+    if (/\b(?:adaptar|replicar|aplicar aqui)\b/.test(text)) {
+      lines.push('Primero, revisa si tu comunidad tiene el mismo problema. El informe cuenta qué necesitaron para hacer el trabajo.');
     }
-    lines.push('El puntaje compara indicadores de las subcuencas.');
-    return { lines };
+    return lines;
   }
 
   function explain(topic, { comparison: pair, exampleAvailable, profile }, text = '') {
     const lines = [];
     const answer = (action, pairId) => ({ lines, action, pairId });
     if (topic === 'sources') {
-      lines.push('AmbientIA usa el CSV final de Ciclón de Datos. BasinATLAS v1.0 aporta indicadores de subcuenca, SoilGrids1km aporta datos de suelo y GeoNames aporta nombres y coordenadas.',
-        'Los casos ambientales reúnen fichas con informes del Banco Mundial y la FAO. En cada ficha puedes abrir el informe y consultar su página y licencia.');
+      if (methodQuestion.test(text)) {
+        lines.push('Comparamos datos como la lluvia, la temperatura y el terreno de cada comunidad. Cuanto más se parecen esos datos, más alto es el porcentaje.');
+      } else if (/\blicencias?\b/.test(text)) {
+        lines.push('Cada fuente tiene sus propias reglas para usar y compartir sus datos. Puedes verlas en «Fuentes y método».');
+      } else if (/\bsoilgrids(?:1km)?\b/.test(text)) {
+        lines.push('SoilGrids reúne datos sobre el suelo, como cuánta arena o arcilla contiene.');
+      } else if (/\bbasinatlas\b/.test(text)) {
+        lines.push('BasinATLAS reúne datos del entorno en zonas donde el agua corre hacia un mismo lugar. De ahí usamos datos como la lluvia, la temperatura y el terreno.');
+      } else if (/\bgeonames\b/.test(text)) {
+        lines.push('GeoNames reúne nombres de lugares y su ubicación. De ahí sacamos los puntos que ves en el mapa.');
+      } else {
+        lines.push('BasinATLAS nos da datos sobre el entorno. GeoNames indica dónde está cada comunidad. En las fichas puedes abrir el informe de cada solución.');
+      }
       return answer('sources');
     }
     if (topic === 'outside') {
-      lines.push('La demo compara indicadores ambientales de subcuencas. Para saber qué cubren los datos y de qué periodos provienen, abre «Fuentes y método».');
+      lines.push('Aquí puedes ver cómo ha sido el entorno de tu comunidad en años anteriores. Para saber qué pasa hoy, revisa los avisos y el pronóstico de tu zona.');
       return answer('sources');
     }
     if (topic === 'profile' && profile) {
-      lines.push(`La ficha de ${profile.name} resume el entorno de su subcuenca${profile.group ? `, del grupo «${profile.group}»` : ''}.`);
-      const keys = new Set(profileIndicators.filter(([pattern]) => pattern.test(text)).map(([, key]) => key));
-      const metrics = profile.metrics.filter(({ key, featured, value }) => keys.size ? keys.has(key) : featured && value);
-      for (const { label, value } of metrics) {
-        lines.push(value ? `El catálogo registra ${value} de ${label}.` : `El catálogo no tiene un valor de ${label} para esta subcuenca.`);
+      if (groupQuestion.test(text) && profile.group) {
+        lines.push(`El grupo de ${profile.name} se llama «${profile.group}». El nombre describe el clima y el terreno que tienen en común varias comunidades.`);
+        return answer('sources');
       }
-      lines.push('Los indicadores describen la subcuenca y corresponden a los periodos históricos de la fuente.');
-      return answer('sources');
+      const keys = new Set(profileIndicators.filter(([pattern]) => pattern.test(text)).map(([, key]) => key));
+      if (keys.has('amplitud_termica_anual_c') && !/\btemperatura media\b/.test(text)) keys.delete('temp_media_anual_subcuenca_c');
+      const metrics = profile.metrics.filter(({ key, featured, value }) => keys.size ? keys.has(key) : featured && value);
+      lines.push(metrics.length ? `Estos datos describen el entorno de ${profile.name} en años anteriores.`
+        : `Hay pocos datos disponibles sobre el entorno de ${profile.name}.`);
+      return { ...answer('sources'), items: metrics.map(metricItem) };
     }
     if (topic === 'start') {
-      lines.push('Toca una comunidad del mapa para ver su clúster. También puedes elegirla en el buscador y pulsar «Ver comunidades parecidas». En el mapa puedes pasar de «Todas» a «Top 10».');
+      lines.push('Elige una comunidad en el mapa o búscala por su nombre. Luego pulsa «Ver comunidades parecidas».');
       return answer(exampleAvailable ? 'example' : undefined);
     }
     if (topic === 'clarify' || topic === 'matches' || topic === 'pair') {
-      lines.push('Dime qué localidad quieres explorar. Puedes probar con «¿Qué localidades se parecen a Cusco?»');
+      lines.push('Dime el nombre de tu comunidad. Por ejemplo, «¿Qué comunidades se parecen a Cusco?».');
       return answer();
     }
     if (topic === 'score') {
-      lines.push(pair ? `${pair.origin} y ${pair.target} obtuvieron ${pair.score} con el enfoque ${pair.lens}.` : scoreMeaning);
+      lines.push(pair ? `El parecido entre ${pair.origin} y ${pair.target} es del ${pair.score} con el enfoque «${pair.lens}».` : scoreMeaning);
       if (pair) lines.push(scoreMeaning);
-      lines.push('Se interpreta como una medida de similitud dentro del modelo. Para decidir si una experiencia sirve en otro lugar, revisa también los indicadores y el contexto local.');
       return answer(pair ? 'details' : undefined, pair?.id);
     }
     if (['comparison', 'difference', 'coverage'].includes(topic)) {
       if (!pair) {
-        lines.push('Abre una comparación para que pueda consultar su puntaje y sus indicadores. Puedes probar con el ejemplo de Huancayo.');
+        lines.push('Elige dos comunidades para que pueda contarte en qué se parecen y qué cambia.');
         return answer(exampleAvailable ? 'example' : undefined);
       }
-      lines.push(`${pair.origin} y ${pair.target} · ${pair.lens} · ${pair.score}`);
-      if (pair.sameBasin) lines.push('Las dos localidades comparten los indicadores de la misma subcuenca.');
-      if (topic !== 'coverage') {
-        const indicators = topic === 'difference'
-          ? [['Una diferencia', pair.difference]]
-          : [['Un parecido', pair.similarity], ['Una diferencia', pair.difference]];
-        for (const [heading, row] of indicators) {
-          if (row) lines.push(`${heading} está en ${row.label.toLocaleLowerCase('es')}, con ${row.origin} en ${pair.origin} y ${row.target} en ${pair.target}.`);
-        }
-      }
-      if (Number.isInteger(pair.coverage) && Number.isInteger(pair.total)) {
-        lines.push(`Se usaron ${pair.coverage} de ${pair.total} variables. Los indicadores describen las subcuencas.`);
+      if (topic === 'comparison') lines.push(matchReason({ ...pair, name: pair.target }));
+      if (topic === 'coverage') {
+        lines.push(`Pudimos usar ${pair.coverage} de los ${pair.total} datos previstos para comparar los dos lugares.`);
+      } else if (pair.difference) {
+        lines.push(`Una diferencia está en ${factorName(pair.difference)}. El dato es ${pair.difference.origin} en ${pair.origin} y ${pair.difference.target} en ${pair.target}.`);
+      } else if (topic === 'difference') {
+        lines.push('Con los datos disponibles no encontré una diferencia clara entre las dos comunidades.');
       }
       return answer('details', pair.id);
     }
-    lines.push('Puedo buscar localidades, explicar sus indicadores y consultar soluciones documentadas. Prueba con «¿Qué solución ambiental se aplicó en Lima, Perú?»');
+    lines.push('Puedo buscar comunidades parecidas y contarte qué tienen en común. Prueba con «¿Qué comunidades se parecen a Cusco?».');
     return answer();
   }
 
@@ -351,9 +413,9 @@
       const pair = `${comparison.origin} y ${comparison.target}`;
       return {
         key: `${view}/${comparison.id}`,
-        hint: view === 'details' ? `¿Te explico los indicadores de ${pair}?` : `¿Te explico la comparación entre ${pair}?`,
+        hint: view === 'details' ? `¿Te explico los datos de ${pair}?` : `¿Te explico la comparación entre ${pair}?`,
         welcome: view === 'details'
-          ? `Estás viendo los indicadores de ${pair}. Dime cuál quieres revisar.`
+          ? `Estás viendo los datos de ${pair}. Dime cuál quieres revisar.`
           : `Estás comparando ${pair}. Puedo explicarte en qué se parecen y qué cambia.`,
       };
     }
@@ -362,23 +424,23 @@
       const destination = destinationName ? ` en ${destinationName}` : '';
       return {
         key: onResults ? `${view}/${originId}/${lens}/${destinationName}` : `${view}/${originId}`,
-        hint: onResults ? '¿Te explico el puntaje de similitud?' : `¿Quieres que te explique los datos de ${originName}?`,
+        hint: onResults ? '¿Te cuento en qué se parecen?' : `¿Quieres que te explique los datos de ${originName}?`,
         welcome: onResults
-          ? `Estás viendo las coincidencias de ${originName}${destination}. Pregúntame por el puntaje o por lo que tienen en común.`
-          : `Estás viendo la ficha de ${originName}. Puedo explicarte qué indican la temperatura, la lluvia y la elevación que aparecen aquí.`,
+          ? `Estás viendo comunidades parecidas a ${originName}${destination}. Puedo contarte en qué se parecen.`
+          : `Estás viendo la ficha de ${originName}. Puedo explicarte los datos de lluvia, temperatura y altura del terreno.`,
       };
     }
     if (screen === 'explorer') {
       return {
         key: `${screen}/${countryName}`,
         hint: countryName ? `¿Te ayudo a explorar ${countryName}?` : '¿Buscamos una comunidad?',
-        welcome: countryName ? `Estás explorando ${countryName}. Elige un punto del mapa o dime qué localidad buscas.`
-          : 'Elige una localidad en el mapa o dime cuál quieres explorar.',
+        welcome: countryName ? `Estás explorando ${countryName}. Elige un punto del mapa o dime el nombre de la comunidad que buscas.`
+          : 'Elige una comunidad en el mapa o dime cuál quieres explorar.',
       };
     }
     return {
       key: 'home',
-      hint: '¡Hola! ¿Te ayudo a buscar una localidad en el mapa?',
+      hint: '¡Hola! ¿Buscamos tu comunidad en el mapa?',
       welcome: `Hola, soy ${botName}. Te ayudo a explorar el mapa y entender qué se parece y qué cambia entre dos comunidades.`,
     };
   }
@@ -419,10 +481,12 @@
   }
 
   function speechText(message) {
-    const phrases = Array.from(message.querySelectorAll('p'), paragraph => {
-      const text = paragraph.textContent.trim()
+    const phrases = Array.from(message.querySelectorAll('p, li'), element => {
+      const text = element.textContent.trim()
         .replace(/(\d+(?:,\d+)?)\/100\b/g, '$1 sobre cien')
         .replace(/(?<=\d)\.(?=\d{3}(?:\D|$))/g, '')
+        .replace(/(\d+)\.(\d+)(?=%)/g, '$1,$2')
+        .replace(/(\d)\s*%/g, '$1 por ciento')
         .replace(/\s*·\s*/g, ', ')
         .replace(/\s*→\s*/g, ' con ')
         .replace(/mm\/año/g, 'milímetros al año')
@@ -433,7 +497,7 @@
     return phrases.filter(Boolean).join(' ');
   }
 
-  function create({ readContext, readProfile, readSolutions, searchMatches, readGeography, findPlaces, mentionPlaces, compareCountries, readLensLabel,
+  function create({ readContext, readProfile, readSolutions, searchMatches, readGeography, findPlaces, mentionPlaces, compareCountries,
     showCountry, showOrigin, showMatches, showExample, showDetails, showSources }) {
     const launcher = document.getElementById('cauce-open');
     const homeSlot = document.getElementById('hero-guide-slot');
@@ -482,6 +546,7 @@
     let pendingCountryComparison;
     let pendingLocality;
     let lastGeneralTurn;
+    let recentMatches;
     let dictation;
     let dictatedDraft = false;
     let speaking;
@@ -762,13 +827,13 @@
       const currentPlace = screen === 'explorer' ? originName : '';
       contextLabel.hidden = !comparison && !currentPlace;
       contextLabel.textContent = comparison ? `${comparison.origin} · ${comparison.target} · ${comparison.lens}`
-        : currentPlace ? `${currentPlace} · ${view === 'results' ? 'Coincidencias' : 'Perfil territorial'}` : '';
+        : currentPlace ? `${currentPlace} · ${view === 'results' ? 'Comunidades parecidas' : 'Datos de la comunidad'}` : '';
       if (log.childElementCount === 1 && welcome.textContent !== prompt.welcome) welcome.textContent = prompt.welcome;
       profileButton.hidden = !profile;
       scoreButton.hidden = Boolean(profile);
       exampleButton.hidden = Boolean(comparison);
       exampleButton.disabled = !currentPlace && !exampleAvailable;
-      exampleButton.textContent = currentPlace ? `Buscar parecidas a ${currentPlace}` : 'Ver un ejemplo';
+      exampleButton.textContent = currentPlace ? 'Ver comunidades parecidas' : 'Ver un ejemplo';
       comparisonButton.hidden = !comparison;
       for (const button of log.querySelectorAll('[data-cauce-pair]')) {
         button.hidden = button.dataset.caucePair !== comparison?.id;
@@ -798,21 +863,15 @@
       open(opener);
       trigger = opener;
       solutionConversation = solution;
-      addMessage(botName, { lines: solution.lines, sourceUrl: solution.url });
+      addMessage(botName, { lines: [solution.summary], sourceUrl: solution.url });
     }
 
     function solutionAnswer(text) {
       if (!solutionConversation) return null;
-      const { lines, url, record, similarity } = solutionConversation;
-      const answer = [
-        [/\b(?:problema|amenaza)\b/, `El problema descrito en «${record.title}» es ${record.problem}.`],
-        [/\b(?:que hicieron|como lo hicieron|medida|herramienta)\b/, `La medida documentada fue ${record.action}.`],
-        [/\b(?:resultado|impacto|funciono|lograron)\b/, `Para el caso de ${record.scope}, el informe reporta: ${record.outcome}.`],
-        [/\b(?:adaptar|replicar|aplicar aqui)\b/, `Antes de adaptar la medida, revisa si en tu localidad se presenta esta amenaza: ${record.problem}. Contrasta también los recursos y las condiciones que describe la fuente.`],
-        [/\b(?:similitud|porcentaje)\b/, similarity],
-      ].filter(([pattern, line]) => line && pattern.test(text)).map(([, line]) => line);
-      if (answer.length) return { lines: answer, sourceUrl: url };
-      return /\b(?:este caso|esta solucion|informe|fuente del caso)\b/.test(text) ? { lines, sourceUrl: url } : null;
+      const { summary, url } = solutionConversation;
+      const lines = solutionDetails(solutionConversation, text);
+      if (lines.length) return { lines, sourceUrl: url };
+      return caseReference.test(text) ? { lines: [summary], sourceUrl: url } : null;
     }
 
     async function answerFromCatalogue(topic, id, lens, text) {
@@ -820,33 +879,37 @@
         solutionConversation = undefined;
         const profile = id && readProfile(id);
         return profile ? explain('profile', { profile }, text)
-          : { lines: ['Indícame una localidad del mapa para consultar su clúster e indicadores históricos.'] };
+          : { lines: ['Dime el nombre de una comunidad para ver los datos de su entorno.'] };
       }
       const result = id && await readSolutions(id, lens);
-      if (!result) return { lines: ['¿Sobre qué localidad del mapa quieres consultar las soluciones ambientales?'] };
+      if (!result) return { lines: ['¿En qué comunidad quieres buscar soluciones ambientales?'] };
       previousOrigin = id;
-      const { place, group, cases, suggestion } = result;
+      const { place, cases, suggestion } = result;
       const lines = [];
-      if (!cases.length) lines.push(`El catálogo todavía no registra una solución ambiental propia en ${place}.`);
+      if (!cases.length) lines.push(`Todavía no tengo un caso documentado en ${place}.`);
       const showRelated = !cases.length || similarSolutionQuestion.test(text);
       const entries = showRelated ? [suggestion].filter(Boolean) : cases;
       if (showRelated) {
         if (suggestion) {
-          const label = suggestion.type === 'regional' ? 'Una referencia regional' : 'Un caso de otra comunidad';
-          lines.push(`${label} del clúster «${group}» es el siguiente.`);
+          lines.push(suggestion.type === 'regional'
+            ? 'Puedes consultar este caso regional.'
+            : 'Encontré este caso en una comunidad parecida.');
         } else {
-          lines.push(`El catálogo todavía no reúne otros casos para el clúster «${group}».`);
+          lines.push('Aún no hay casos documentados en comunidades parecidas.');
         }
       }
       solutionConversation = entries[0];
-      for (const entry of entries) lines.push(...entry.lines);
+      for (const entry of entries) {
+        const details = solutionDetails(entry, text);
+        lines.push(...(details.length ? details : [entry.summary]));
+      }
       const sourceLinks = entries.map(({ url, record }) => ({
         url, label: entries.length > 1 ? `Ver informe · ${record.title}` : 'Ver informe',
       }));
       return { lines, sourceLinks };
     }
 
-    function addMessage(author, { lines, choices = [], sourceUrl, sourceLinks = sourceUrl ? [{ url: sourceUrl, label: 'Ver informe' }] : [], ...answer }) {
+    function addMessage(author, { lines = [], items = [], choices = [], sourceUrl, sourceLinks = sourceUrl ? [{ url: sourceUrl, label: 'Ver informe' }] : [], ...answer }) {
       const message = document.createElement('article');
       message.className = `cauce-message${author === 'Tú' ? ' cauce-message-user' : ''}`;
       message.setAttribute('aria-label', author);
@@ -854,6 +917,15 @@
         const paragraph = document.createElement('p');
         paragraph.textContent = line;
         message.append(paragraph);
+      }
+      if (items.length) {
+        const results = document.createElement('ul');
+        for (const item of items) {
+          const entry = document.createElement('li');
+          entry.textContent = item;
+          results.append(entry);
+        }
+        message.append(results);
       }
       const controls = document.createElement('div');
       controls.className = 'cauce-message-controls';
@@ -893,17 +965,31 @@
       return message;
     }
 
+    function rememberMatches(rows) {
+      if (!rows?.length) {
+        recentMatches = undefined;
+        return;
+      }
+      const { originId, lens, destinationName } = readContext();
+      recentMatches = { rows, originId, lens, destinationName };
+    }
+
+    function searchAnswer(lookup, result, options = {}) {
+      if (result?.community) previousOrigin = result.community.id;
+      if (!options.candidate) rememberMatches(result?.matches);
+      return explainSearch(lookup, result, options);
+    }
+
     function answerQuestion(question, topic) {
       addMessage('Tú', { lines: [question] });
       const context = readContext();
       if (topic === 'example' && context.screen === 'explorer' && context.originId) {
         const result = searchMatches(context.originId, context.lens);
-        if (result?.community) previousOrigin = result.community.id;
-        addMessage(botName, explainSearch(context.originName, result));
+        addMessage(botName, searchAnswer(context.originName, result));
         return;
       }
       if (topic === 'example') showExample();
-      addMessage(botName, explain(topic === 'example' ? 'comparison' : topic, readContext()));
+      addMessage(botName, explain(topic === 'example' ? 'comparison' : topic, readContext(), normalize(question)));
     }
 
     function closeForNavigation(afterClose) {
@@ -913,36 +999,34 @@
     }
 
     function openLocality(place, reply) {
-      reply({ lines: [`Abrí el perfil de ${place.name}, ${place.country}. Puedes ver la localidad marcada en el mapa.`] },
+      reply({ lines: [`Abrí la ficha de ${place.name}, ${place.country}. Puedes ver la comunidad en el mapa.`] },
         () => showOrigin(place.id));
     }
 
-    async function replyForLocality(place, { topic, lens, text }, reply) {
+    async function replyForLocality(place, { topic, lens, text, own, reason, includeScores }, reply) {
       previousOrigin = place.id;
       previousCountryCode = place.country_code;
       if (topic === 'navigate') {
         openLocality(place, reply);
         return;
       }
-      const answer = await answerFromCatalogue(topic === 'overview' ? 'solutions' : topic, place.id, lens, text);
-      if (topic === 'overview') {
-        const intro = `${place.name}, ${place.country}, pertenece al clúster «${place.group}».`;
-        reply({ ...answer, ...mapAction([place]), lines: [intro, ...answer.lines] });
-      } else {
-        reply(answer);
+      if (topic === 'matches') {
+        reply(searchAnswer(place.name, searchMatches(place.id, lens), { own, reason, includeScores }));
+        return;
       }
+      const answer = await answerFromCatalogue(topic === 'overview' ? 'solutions' : topic, place.id, lens, text);
+      reply(topic === 'overview' ? { ...answer, ...mapAction([place]) } : answer);
     }
 
     function followNavigation(text, topic, context, country, place, explicitPlace, reply) {
       if (!navigationCommand.test(text) || ['outside', 'sources', 'coverage', 'difference', 'score'].includes(topic)) return false;
       if (similarityQuestion.test(text)) {
-        if (!place && (country || explicitPlace)) return false;
+        if (!place && (country || (explicitPlace && !communityReference.test(normalize(explicitPlace))))) return false;
         const originId = place ? place.id : context.originId || previousOrigin;
         if (!originId) return false;
         const result = searchMatches(originId, lensForQuestion(text, context.lens));
         if (!result?.matches?.length) return false;
-        previousOrigin = result.community.id;
-        reply(explainSearch(result.community.name, result),
+        reply(searchAnswer(result.community.name, result, { own: ownCommunity.test(text) }),
           () => showMatches(result.community.id, result.lens, result.destination?.code));
         return true;
       }
@@ -965,6 +1049,8 @@
       stopSpeech();
       input.value = '';
       const context = readContext();
+      const previousMatches = recentMatches;
+      recentMatches = undefined;
       addMessage('Tú', { lines: [question] });
       submitButton.disabled = true;
       micButton.disabled = true;
@@ -988,14 +1074,23 @@
             listen(voiceButton);
           }
         };
+        const replyFromData = (answer) => {
+          lastGeneralTurn = undefined;
+          solutionConversation = undefined;
+          mode.textContent = 'Guía de AmbientIA · Modo local';
+          reply(answer);
+        };
         const namedCountries = countriesMentioned(text, countries);
         const country = namedCountries.length === 1 ? namedCountries[0] : null;
         const explicitPlace = requestedPlace(question);
         const similar = similarityQuestion.test(text);
-        const asksForIndicators = !similar && localTopic !== 'outside' && localTopic !== 'sources'
-          && (historicalProfileQuestion.test(text) || profileIndicators.some(([pattern]) => pattern.test(text)));
+        const explicitContext = communityReference.test(normalize(explicitPlace));
+        const asksForIndicators = localTopic !== 'outside' && localTopic !== 'sources'
+          && (groupQuestion.test(text) || (!similar && (historicalProfileQuestion.test(text)
+            || profileIndicators.some(([pattern]) => pattern.test(text)))));
         const asksForCase = solutionQuestion.test(text) && !/\b(?:pronostico|tiempo real|manana|hoy)\b/.test(text);
-        const exact = explicitPlace ? findPlaces(explicitPlace) : [];
+        const refersToCase = caseReference.test(text);
+        const exact = explicitPlace && !explicitContext ? findPlaces(explicitPlace) : [];
         const locality = localityRequest(text, findPlaces, countries);
         const priorLocality = pendingLocality;
         pendingLocality = undefined;
@@ -1004,14 +1099,71 @@
         const matchingPlaces = followup && locality.country && priorLocality.choices
           ? priorLocality.choices.filter(item => item.country_code === locality.country.code) : locality.places;
         const namedCataloguePlaces = asksForCase || asksForIndicators ? cataloguePlaces(question, findPlaces, country?.code) : [];
-        const mentioned = exact.length ? exact : namedCataloguePlaces.length ? namedCataloguePlaces : mentionPlaces(text);
+        const mentionText = similar ? text.replace(communityReference, ' ') : text;
+        const mentioned = exact.length ? exact : namedCataloguePlaces.length ? namedCataloguePlaces : mentionPlaces(mentionText);
         const inCountry = country ? mentioned.filter(place => place.country_code === country.code) : [];
         const places = inCountry.length && !exact.length ? inCountry : mentioned;
         const place = places.length === 1 ? places[0]
           : namedCataloguePlaces.length ? places.find(item => item.id === (context.originId || previousOrigin)) : null;
-        const plan = await interpret(question, context, {
+        const own = ownCommunity.test(text);
+        const reason = !asksForCase && !(solutionConversation && refersToCase)
+          && !['outside', 'sources'].includes(localTopic) && matchReasonQuestion.test(text);
+        const listIndex = text.search(matchListQuestion);
+        const includeScores = reason && listIndex >= 0 && listIndex < text.search(matchReasonQuestion);
+        const matchOptions = { own, reason, includeScores };
+
+        if (reason && !includeScores) {
+          const remembered = previousMatches?.originId === context.originId && previousMatches.lens === context.lens
+              && previousMatches.destinationName === context.destinationName ? previousMatches.rows : [];
+          const words = ` ${text} `;
+          const namedMatches = remembered.filter(({ name }) => {
+            const key = placeKey(name);
+            return words.includes(` ${key} `)
+              && (!explicitPlace || explicitContext || exact.some(place => place.key === key));
+          });
+          const generalReason = !places.length && (similar || shortReasonQuestion.test(text));
+          if (context.comparison && generalReason && !explicitPlace) {
+            const pair = context.comparison;
+            replyFromData({ lines: [matchReason({ ...pair, name: pair.target })], action: 'details', pairId: pair.id });
+            return;
+          }
+          if (similar && explicitPlace && (exact.length === 1 || (explicitContext && !namedMatches.length))) {
+            const originId = explicitContext ? context.originId || previousOrigin : exact[0].id;
+            const [candidate, other] = mentionPlaces(text.split(/\bse pare[cz]\w*\b/, 1)[0]);
+            if (originId && candidate && !other && candidate.id !== originId) {
+              const result = searchMatches(originId, wantedLens, candidate.id);
+              replyFromData(searchAnswer(explicitPlace, result, { candidate: candidate.name, reason }));
+              return;
+            }
+          }
+          if (namedMatches.length || (remembered.length && generalReason && (!explicitPlace || explicitContext) && !country)) {
+            rememberMatches(remembered);
+            replyFromData(explainMatchReasons(namedMatches.length ? namedMatches : remembered));
+            return;
+          }
+        }
+
+        const asksForMatches = !asksForCase && !navigationCommand.test(text)
+          && !['outside', 'sources', 'score', 'coverage', 'difference'].includes(localTopic)
+          && (listIndex >= 0 || (similar && (explicitPlace || reason))
+            || (context.view === 'results' && shortReasonQuestion.test(text)));
+        const matchesInContext = (explicitContext || !explicitPlace) && !places.length && !namedCountries.length;
+        const matchesForNamedPlace = exact.length === 1 && namedCountries.every(({ code }) => code === place?.country_code);
+        if (asksForMatches && (matchesInContext || matchesForNamedPlace)) {
+          const id = place?.id || context.originId || previousOrigin;
+          if (id) {
+            replyFromData(searchAnswer(place?.name || context.originName, searchMatches(id, wantedLens), matchOptions));
+          } else {
+            pendingLocality = { topic: 'matches', lens: wantedLens, text, ...matchOptions };
+            replyFromData({ lines: ['¿Cómo se llama tu comunidad? Dime su nombre y, si lo sabes, el país.'] });
+          }
+          return;
+        }
+
+        const plan = followup?.topic === 'matches' && !similar && matchingPlaces.length ? null : await interpret(question, context, {
           previousOrigin, place: matchingPlaces.length ? matchingPlaces.length === 1 ? matchingPlaces[0] : null : place,
           possiblePlaces: matchingPlaces.length ? matchingPlaces : places, pendingTopic: priorLocality?.topic, lastGeneralTurn,
+          hasOpenCase: Boolean(solutionConversation),
         });
         lastGeneralTurn = undefined;
         mode.textContent = plan ? 'Guía de AmbientIA · Gemma 4' : 'Guía de AmbientIA · Modo local';
@@ -1032,9 +1184,10 @@
         }
         const contextPlace = !country && (!/\b(?:de|en|para)\b/.test(text) || referredPlace.test(text)
           || /\b(?:aqui|mi localidad|mi comunidad|mi ciudad|mismo cluster|otro cluster|(?:este|ese) caso|(?:esta|esa) solucion)\b/.test(text));
-        const caseAnswer = contextPlace && !places.length && !asksForIndicators && !/^(?:fuentes?|metodo)\b/.test(text)
+        const caseFollowUp = refersToCase && !country && !namedCataloguePlaces.length;
+        const caseAnswer = !asksForIndicators && (caseFollowUp || (contextPlace && !places.length && localTopic !== 'sources'))
           ? solutionAnswer(text) : null;
-        if (caseAnswer) {
+        if (caseAnswer && (plan?.topic !== 'general' || caseFollowUp)) {
           reply(caseAnswer);
           return;
         }
@@ -1043,7 +1196,7 @@
         if (plan?.topic === 'general' && plan.answer && !(catalogueTopic && namedCataloguePlaces.length)) {
           solutionConversation = undefined;
           lastGeneralTurn = { question, answer: plan.answer };
-          reply({ lines: plan.answer.split(/\n\s*\n/) });
+          reply({ lines: plan.answer.split(/\n+/).map(line => line.trim()).filter(Boolean) });
           return;
         }
         if (catalogueTopic) {
@@ -1053,7 +1206,7 @@
               pendingLocality = { topic: catalogueTopic, lens: wantedLens, text, choices: places };
               reply(explainAmbiguity(places[0].name, places));
             } else {
-              reply({ lines: ['Menciona una localidad a la vez para consultar sus indicadores o casos.'] });
+              reply({ lines: ['Dime el nombre de una comunidad a la vez para consultar sus datos o sus casos.'] });
             }
           } else {
             if (catalogueOrigin) previousOrigin = catalogueOrigin;
@@ -1064,19 +1217,20 @@
         }
         const replyCountryMatches = async (originCode, targetCode, lens, originId) => {
           if (originCode === targetCode) {
-            reply({ lines: ['Elige un país distinto para buscar coincidencias internacionales.'] });
+            reply({ lines: ['Elige dos países distintos para buscar comunidades parecidas.'] });
             return;
           }
           const result = await compareCountries(originCode, targetCode, lens, originId);
           if (result) {
             previousCountryCode = targetCode;
-            reply(explainCountryMatches(result, readLensLabel(result.lens)));
+            rememberMatches(result.rows);
+            reply(explainCountryMatches(result));
           } else {
-            reply({ lines: ['No pude cargar las coincidencias entre esos países. Puedes volver a intentar.'] });
+            reply({ lines: ['No pude cargar las comunidades parecidas de esos países. Puedes volver a intentarlo.'] });
           }
         };
         if (similar && /\b(?:presion humana|costa y manglar)\b/.test(text)) {
-          reply({ lines: ['Con los indicadores de Ciclón de Datos puedes comparar con los enfoques Balanceado, Clima y Agua.'] });
+          reply({ lines: ['Puedes comparar el clima, el agua o mirar varios datos a la vez con la opción «Balanceado».'] });
           return;
         }
         const pending = pendingCountryComparison;
@@ -1092,7 +1246,7 @@
           const lens = clarifiedCountryCode ? lensForQuestion(text, pending.lens) : wantedLens;
           if (!targetCode) {
             pendingCountryComparison = { origin: comparisonOrigin, lens };
-            reply({ lines: [`¿Con qué localidad o país quieres comparar las localidades de ${comparisonOrigin.name}?`] });
+            reply({ lines: [`¿Con qué comunidad o país quieres comparar los lugares de ${comparisonOrigin.name}?`] });
             return;
           }
           await replyCountryMatches(comparisonOrigin.code, targetCode, lens);
@@ -1119,8 +1273,7 @@
             const first = originChoices.length === 1 ? originChoices[0] : null;
             const second = targetChoices.length === 1 ? targetChoices[0] : null;
             if (first && second && first.id !== second.id) {
-              previousOrigin = first.id;
-              reply(explainSearch(first.name, searchMatches(first.id, wantedLens, second.id), second.name));
+              reply(searchAnswer(first.name, searchMatches(first.id, wantedLens, second.id), { candidate: second.name, reason }));
               return;
             }
             const alternatives = originChoices.length > 1 ? originChoices : targetChoices;
@@ -1132,24 +1285,25 @@
         }
         if (localTopic !== 'outside') previousCountryCode = country?.code ?? place?.country_code ?? previousCountryCode;
         if (navigationCommand.test(text) && country && !similar && (!place || countryAsPlace(place.name, countries))) {
-          reply({ lines: [`Abrí las localidades de ${country.name} en el mapa.`] }, () => showCountry(country.code));
+          reply({ lines: [`Abrí las comunidades de ${country.name} en el mapa.`] }, () => showCountry(country.code));
           return;
         }
         if ((navigationCommand.test(text) || countryQuestion.test(text) || exact.length) && places.length > 1
             && !['outside', 'sources', 'coverage', 'difference', 'score'].includes(localTopic)) {
           const localityName = exact.length ? explicitPlace : places[0].name;
+          if (asksForMatches && exact.length) pendingLocality = { topic: 'matches', lens: wantedLens, text, ...matchOptions, choices: places };
           reply(explainAmbiguity(localityName, places));
           return;
         }
         if (followNavigation(text, localTopic, context, country, place, explicitPlace, reply)) return;
         if (context.profile && !localTopic && currentProfileQuestion.test(text)
             && (!places.length || places.some(item => item.id === context.originId))) {
-          reply(explain('profile', context));
+          reply(explain('profile', context, text));
           return;
         }
         if (readAloud && context.comparison && ['comparison', 'difference', 'score', 'coverage'].includes(localTopic)) {
           const topic = /\b(?:que se parece|parecidos?|semejanzas?|en comun)\b/.test(text) ? 'comparison' : localTopic;
-          reply(explain(topic, context));
+          reply(explain(topic, context, text));
           return;
         }
         const directAnswer = answerGeography(text, localTopic, countries, country, place);
@@ -1158,12 +1312,11 @@
           return;
         }
         if (similar && exact.length === 1 && localTopic !== 'outside') {
-          previousOrigin = place.id;
-          reply(explainSearch(place.name, searchMatches(place.id, wantedLens)));
+          reply(searchAnswer(place.name, searchMatches(place.id, wantedLens), matchOptions));
           return;
         }
         if (['start', 'score', 'coverage', 'sources', 'outside'].includes(localTopic) || (context.comparison && localTopic === 'difference')) {
-          reply(explain(localTopic, context));
+          reply(explain(localTopic, context, text));
           return;
         }
         if (['navigate', 'overview', 'solutions', 'profile'].includes(plan?.topic)) {
@@ -1180,7 +1333,7 @@
             await replyForLocality(findPlaces(catalogueOrigin)[0], request, reply);
           } else {
             pendingLocality = request;
-            reply({ lines: ['Indícame la localidad y, si recuerdas, su país.'] });
+            reply({ lines: ['Dime el nombre de la comunidad y, si lo recuerdas, su país.'] });
           }
           return;
         }
@@ -1202,31 +1355,30 @@
           }
           return;
         }
-        const lookup = plan?.originId || explicitPlace || plan?.place;
+        const lookup = plan?.originId || (explicitContext ? context.originId || previousOrigin : explicitPlace) || plan?.place;
         const lookupCountry = lookup && countryAsPlace(lookup, countries);
         if (lookupCountry) {
           reply(similarityQuestion.test(text)
-            ? { lines: [`¿Con qué localidad o país quieres comparar las localidades de ${lookupCountry.name}?`] }
+            ? { lines: [`¿Con qué comunidad o país quieres comparar los lugares de ${lookupCountry.name}?`] }
             : explainCountry(lookupCountry));
           return;
         }
         if (lookup) {
           const candidate = !explicitPlace && plan?.topic === 'pair' ? plan.candidate : '';
-          const result = searchMatches(lookup, plan?.lens, candidate);
-          if (result?.community) previousOrigin = result.community.id;
-          reply(explainSearch(lookup, result, candidate));
+          reply(searchAnswer(lookup, searchMatches(lookup, plan?.lens || wantedLens, candidate), { candidate, ...matchOptions }));
         } else if (localTopic === 'example') {
           showExample();
           reply(explain('comparison', readContext()));
+        } else if (!plan && !localTopic) {
+          reply({ lines: ['Ahora mismo no puedo responder esa pregunta. Puedo ayudarte a buscar comunidades o a comparar sus datos.'] });
         } else {
           const topic = plan?.topic ?? localTopic;
           const otherOrigin = plan?.originId && plan.originId !== context.originId;
           if (otherOrigin && ['comparison', 'difference', 'coverage', 'score'].includes(topic)) {
             const result = searchMatches(plan.originId, plan.lens);
-            if (result?.community) previousOrigin = result.community.id;
-            reply(explainSearch(plan.originId, result));
+            reply(searchAnswer(plan.originId, result, { reason }));
           } else {
-            reply(explain(topic, context));
+            reply(explain(topic, context, text));
           }
         }
       } catch (error) {
