@@ -13,8 +13,7 @@ En este repositorio **no se aplica una licencia única a todos los archivos**:
 | Componente | Licencia aplicable | Alcance exacto | Respaldo en el repositorio |
 |---|---|---|---|
 | **Código propio del equipo** | **MIT** | Código del modelo, el explorador, el mapa, Molinerito, las Pages Functions y los generadores. Los titulares figuran en el aviso del repositorio. | [`LICENSE`](LICENSE) |
-| **Ilustraciones temáticas de fichas y aportes** | **CC0 1.0 Universal** | Siete JPG en `interfaz y dashbord mas bot/assets/soluciones/`, generados con IA para AmbientIA. La dedicación se aplica en la medida en que el equipo tenga derechos sobre los archivos. | [Lista de imágenes](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md#ilustraciones-tem%C3%A1ticas-generadas-con-ia) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es) |
-| **Paisaje de portada y dos imágenes de Molinerito** | **Permiso de reutilización por confirmar** | `hero.png`, `molinerito.png` y `molinerito-reposo.png` en los recursos de la interfaz. | [Inventario de la interfaz](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md) |
+| **Ilustraciones de AmbientIA** | **CC0 1.0 Universal** | Siete ilustraciones de fichas y aportes, el paisaje `hero.png` y las dos imágenes de Molinerito. La dedicación cubre los derechos que tenga el equipo sobre esos diez archivos. | [Lista de imágenes](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md#ilustraciones-de-ambientia) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es) |
 | **Google Gemma 4 26B A4B IT** | **Apache 2.0 para los pesos del modelo** | Workers AI ejecuta el modelo que interpreta preguntas y genera respuestas generales en Molinerito. | [Licencia de Gemma](https://gemma.ai/resources/apache-2/) · [Modelo en Workers AI](https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/) |
 | **Cloudflare Pages y Workers AI** | **Condiciones del servicio** | Alojamiento del explorador y ejecución remota de Gemma. | [Condiciones de Cloudflare](https://www.cloudflare.com/terms/) |
 | **OpenAI Codex** | **Términos de OpenAI** para el servicio y **Apache 2.0** para Codex CLI | Asistencia al desarrollo de AmbientIA. | [Términos del servicio](https://openai.com/policies/terms-of-use/) · [Licencia de Codex CLI](https://github.com/openai/codex/blob/main/LICENSE) |
@@ -178,3 +177,23 @@ Todas las transformaciones de limpieza y estandarización ya fueron aplicadas al
 - **Insumos complementarios en `data/externos/`** *(no leídos por `model/` ni por `web/`)*:
   - [`data/externos/AmbientIA_CHELSA_Estacional.csv`](data/externos/AmbientIA_CHELSA_Estacional.csv) (`874,786` bytes, SHA-256 `27e08514ad80c0d80aba5fa69195b50193076989608f38110aca1637515d2dde`): derivado climático de **CHELSA v2.1** (Karger, D.N., Conrad, O., Böhner, J., Kawohl, T., Kreft, H., Soria-Auza, R.W., Zimmermann, N.E., Linder, H.P., & Kessler, M., 2017/2021; `https://chelsa-climate.org/`, **CC BY 4.0**) cruzado con **GeoNames** (`CC BY 4.0`), empleado únicamente como capa auxiliar en `piloto_web_scraping/scraping/` y `Noticias/`.
   - [`data/externos/ghsl_latam_caribe.csv`](data/externos/ghsl_latam_caribe.csv) (`2,608` bytes, SHA-256 `39a92ac1efa4ac044b1b6f9308f9abb0891f7a2c39cedf1f25c0bbc164efcc68`): derivado demográfico/urbano de **GHSL R2023A** (`GHS-POP` y `GHS-BUILT-S`, Comisión Europea JRC, **CC BY 4.0**; avisos de copyright locales en [`data/kit_ambientia/licencias/GHS_POP_copyright.txt`](data/kit_ambientia/licencias/GHS_POP_copyright.txt) y [`data/kit_ambientia/licencias/GHS_BUILT_S_copyright.txt`](data/kit_ambientia/licencias/GHS_BUILT_S_copyright.txt)).
+
+---
+
+## 7. Licencias de la interfaz web y de Molinerito
+
+| Recurso | Licencia o condiciones | Alcance |
+| --- | --- | --- |
+| **Código de la web y de Molinerito** | **MIT** | Código propio del equipo para la interfaz, el mapa, el servidor local y la función de Cloudflare. |
+| **Modelo Gemma 4** | **Apache 2.0** | Pesos del modelo que Molinerito usa para responder preguntas generales en línea. |
+| **Cloudflare Pages y Workers AI** | **Condiciones de Cloudflare** | Alojamiento de la página y ejecución del modelo en línea. |
+| **Mapa de Natural Earth** | **Dominio público** | Fronteras y relieve sombreado del explorador. |
+| **Catálogo ambiental y diccionario de indicadores** | **ODbL 1.0** | Datos derivados que usa la web, con sus atribuciones. |
+| **Ilustraciones de AmbientIA** | **CC0 1.0 Universal** | Incluye las siete ilustraciones de fichas y aportes, el paisaje `hero.png` y las dos imágenes de Molinerito, `molinerito.png` y `molinerito-reposo.png`. |
+| **Informes de soluciones ambientales** | **Según cada fuente** | Cada ficha enlaza al informe original. El inventario detalla las licencias y las restricciones de uso comercial que correspondan. |
+
+**Reutilización de las imágenes.** El equipo dedica bajo CC0 los derechos que tenga sobre esas diez imágenes. Se pueden copiar, adaptar y redistribuir, incluso con fines comerciales, en el alcance de esa dedicación. [Creative Commons CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.es)
+
+OpenAI Codex se usó como asistencia durante el desarrollo. El servicio se rige por los términos de OpenAI y el cliente Codex CLI se distribuye bajo Apache 2.0.
+
+El aviso MIT identifica a los titulares del código del equipo. El inventario de la interfaz detalla los archivos, las fuentes y las condiciones de cada recurso. [Aviso MIT](LICENSE) · [Inventario de la interfaz](interfaz%20y%20dashbord%20mas%20bot/LICENCIAS.md)

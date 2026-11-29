@@ -70,4 +70,4 @@ Mira nuestra presentación en menos de 5 minutos donde explicamos el problema, l
 
 ## ⚖️ Licencias
 
-El registro maestro reúne las licencias del código, Molinerito, las ilustraciones, los datos y los informes. El código del equipo está bajo **MIT** y las siete ilustraciones temáticas generadas con IA se ofrecen bajo **CC0 1.0 Universal**. [Registro maestro de licencias](ATRIBUCIONES_Y_LICENCIAS.md) · [Aviso MIT](LICENSE)
+El registro maestro reúne las licencias del código, Molinerito, las ilustraciones, los datos y los informes. El código del equipo está bajo **MIT** y las diez ilustraciones de la web se ofrecen bajo **CC0 1.0 Universal**. [Registro maestro de licencias](ATRIBUCIONES_Y_LICENCIAS.md) · [Licencias de la interfaz](ATRIBUCIONES_Y_LICENCIAS.md#7-licencias-de-la-interfaz-web-y-de-molinerito) · [Aviso MIT](LICENSE)

@@ -25,13 +25,21 @@ El modelo estadístico alimenta los indicadores y los puntajes. Gemma interpreta
 | **GRIP v4**, capa `A05` del conjunto maestro | **ODbL 1.0**, abierta con compartir igual | Meijer et al. (2018). Densidad vial archivada en el conjunto maestro. Los tres enfoques de esta web prescinden de esas columnas. [Publicación](https://doi.org/10.1088/1748-9326/aabd42) · [Trazabilidad del conjunto](../ATRIBUCIONES_Y_LICENCIAS.md). |
 | **Catálogo web y definición de sus indicadores** | **ODbL 1.0**, abierta con compartir igual | `catalogo-ciclon.json` y `metodo-ciclon.json` conservan la atribución a Ciclón de Datos, GeoNames, BasinATLAS y SoilGrids1km. Ambos se pueden descargar desde **Fuentes y método** al abrir la web. [Catálogo](data/catalogo-ciclon.json) · [Definición](data/metodo-ciclon.json) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
 | **Natural Earth, Admin 0 Countries 1:110m v5.1.1** y **Natural Earth I Shaded Relief 1:50m v3.2.0** | **Dominio público**, reutilización libre | Fronteras adaptadas a SVG y relieve recortado, optimizado y servido como WebP. El mapa muestra el crédito Natural Earth. [Datos vectoriales](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/) · [Relieve](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/) · [Condiciones de uso](https://www.naturalearthdata.com/about/terms-of-use/). |
-| `assets/hero.png`, `assets/molinerito.png` y `assets/molinerito-reposo.png` | **Sin licencia abierta específica documentada** | El README anterior registra el paisaje como una ilustración generada para AmbientIA. La procedencia y el permiso de redistribución de cada ilustración deben constar en el registro del equipo si se les quiere asignar una licencia abierta o autorizar su reutilización fuera del proyecto. |
 
 **Transformaciones del catálogo.** La web agrupa los indicadores por subcuenca, conserva las etiquetas del CSV del equipo, declara unidades y calcula los rangos P1–P99 para estandarizar las comparaciones. Usa las tres variables edáficas de SoilGrids1km en el enfoque Balanceado. [CSV final fijado por commit](https://github.com/lazaropamela/Ciclon-de-datos/blob/88964db1ee6a5fc1b221a15622e040612c578655/model/resultados/resultado_final_variables_modelo.csv) · [Generador](generar-datos.py).
 
-## Ilustraciones temáticas generadas con IA
+## Ilustraciones de AmbientIA
 
-El Equipo Ciclón de Datos ofrece bajo **CC0 1.0 Universal** las siete imágenes generadas para AmbientIA con la herramienta de imágenes de OpenAI. La dedicación se aplica en la medida en que el equipo tenga derechos sobre esos archivos. Se permite copiarlos, modificarlos y redistribuirlos, incluso con fines comerciales. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) · [Términos de OpenAI sobre los resultados generados](https://openai.com/policies/terms-of-use/#content)
+El Equipo Ciclón de Datos ofrece bajo **CC0 1.0 Universal** las diez imágenes enumeradas en esta sección. La dedicación se aplica en la medida en que el equipo tenga derechos sobre esos archivos. Se permite copiarlos, modificarlos y redistribuirlos, incluso con fines comerciales, en el alcance de esa dedicación. [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es)
+
+| Archivo | Uso |
+| --- | --- |
+| `assets/hero.png` | Paisaje de portada, registrado como ilustración generada para AmbientIA. |
+| `assets/molinerito.png`, `assets/molinerito-reposo.png` | Dos estados de Molinerito en la interfaz. |
+
+### Ilustraciones temáticas generadas con IA
+
+Las siete imágenes temáticas se generaron para AmbientIA con la herramienta de imágenes de OpenAI. [Términos de OpenAI sobre los resultados generados](https://openai.com/policies/terms-of-use/#content)
 
 | Archivos en `assets/soluciones/` | Uso |
 | --- | --- |
