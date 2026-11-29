@@ -16,7 +16,7 @@ Tanto el código de este repositorio como el **100% de los datos empleados** son
 | **Código fuente (`model/`)** | Scripts de modelado (`01_tipologia_subcuencas.py`, `02_motor_gemelas_gower.py`, `config_variables.py`). | 2026. | **MIT License** | Equipo AmbientIA (CoAfina 2026). Basado en librerías open source (`numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`, `joblib`). |
 
 * **Indicación de cambios y cumplimiento ODbL 1.0 / CC BY 4.0:** Sobre los datos originales se aplicó recorte espacial a América Latina y el Caribe, unión punto-en-polígono en nivel 12, conversión de valores centinela (`-9999`, `-999`) a `NaN`, reescalado a unidades físicas reales, derivación de 5 indicadores auditables (`amplitud_termica_anual_c`, `estacionalidad_lluvia_cv`, `meses_deficit_hidrico`, `cambio_huella_humana_93_09`, `manglar_subcuenca_pct`) y estandarización robusta para modelado no supervisado. Los resultados tabulares derivados de Capa 1 que incorporan o derivan de las 3 columnas de SoilGrids1km (p. ej. `resultados/resumen_perfiles_clusters.csv`) se comparten públicamente bajo **ODbL 1.0**, manteniendo el código fuente bajo **MIT License**. Los 5 lentes de similitud de Gower (Capa 2) usan exclusivamente columnas **CC BY 4.0**. Ver trazabilidad completa columna por columna en [`../ATRIBUCIONES_Y_LICENCIAS.md`](../ATRIBUCIONES_Y_LICENCIAS.md).
-* **Universo procesado:** `32,854` comunidades válidas (`99.95%` de las `32,872` originales) agrupadas en **`16,904` subcuencas únicas** de `48` países y territorios (`51` subcuencas transfronterizas).
+* **Universo procesado:** `32,854` comunidades válidas (`99.95%` de las `32,872` originales) agrupadas en **`16,904` subcuencas únicas** de `50` países y territorios (`51` subcuencas transfronterizas).
 * **Política de nulos:** nunca se imputan ceros sobre datos faltantes.
 
 ---
@@ -111,13 +111,33 @@ model/
 
 *(La licencia MIT del código fuente se encuentra en [`../LICENSE`](../LICENSE).)*
 
-### Reproducción paso a paso
-El script lee automáticamente el dataset comprimido en `../data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip`:
+### Reproducir el modelo paso a paso
 
-```bash
-pip install -r requirements.txt
+La reproducción empieza con el [ZIP de BasinATLAS incluido en el repositorio](../data/basinatlas/ambientia_lac_comunidades_basinatlas_v10.zip). El ZIP contiene la tabla de localidades y subcuencas con las variables ya preparadas para el modelo.
+
+Desde la raíz del repositorio, ejecuta estos comandos con Python instalado.
+
+```sh
+cd model
+python -m pip install -r requirements.txt
 python 01_tipologia_subcuencas.py --k-final 5
 python 02_motor_gemelas_gower.py
 ```
 
-Si deseas actualizar la interfaz web tras regenerar el modelo, copia `resultados/ambientia_v2_frontend.json` a `../web/data/ambientia-v2.json`.
+Los resultados se guardan en `model/resultados/`. El archivo `ambientia_v2_frontend.json` alimenta el explorador anterior, disponible en `web/`.
+
+### Regenerar y abrir la aplicación final
+
+Después de ejecutar el modelo, continúa desde `model/`. El primer comando exporta el CSV que utilizan los generadores de la aplicación final.
+
+```sh
+python generar_tabla.py --k-final 5
+cd ../ambientia-app-web-chatbot
+python generar-datos.py ../model/resultados/resultado_final_variables_modelo.csv
+python generar-soluciones.py ../noticia_final
+node server.js
+```
+
+Abre la dirección que indique la terminal. Por defecto es `http://127.0.0.1:4183/`.
+
+En la prueba, estos pasos regeneraron el catálogo de **32.854 localidades**, los indicadores de **16.904 subcuencas** y las **21 fichas de soluciones**. El catálogo web abarca **50 países y territorios**. El conjunto de candidatos de la Capa 2 abarca **48**, al seleccionar una localidad representativa por subcuenca.

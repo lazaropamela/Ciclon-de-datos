@@ -1,7 +1,7 @@
 # 🌱 AmbientIA · Comunidades en Diálogo
 ### *Proyecto Hackatón CoAfina 2026 — Equipo Ciclón de Datos*
 
-¡Bienvenido al repositorio de **AmbientIA**! Nuestra plataforma web conecta **32,854 comunidades de 48 países y territorios** de América Latina y el Caribe para descubrir **comunidades gemelas** según su clima, agua, relieve y suelo, y compartir **soluciones ambientales documentadas**.
+¡Bienvenido al repositorio de **AmbientIA**! Nuestra plataforma web conecta **32,854 comunidades de 50 países y territorios** de América Latina y el Caribe para descubrir **comunidades gemelas** según su clima, agua, relieve y suelo, y compartir **soluciones ambientales documentadas**.
 
 ---
 
@@ -21,6 +21,8 @@ node server.js
 ~~~
 
 Abre [AmbientIA en local](http://127.0.0.1:4183/). En Windows también puedes iniciar con `iniciar.cmd` dentro de esa carpeta. Molinerito responde en local con el catálogo incluido. La interpretación de preguntas abiertas y las respuestas generales con Gemma se ejecutan en Cloudflare. [Instrucciones completas](ambientia-app-web-chatbot/README.md#ejecutar-en-local)
+
+Para volver a ejecutar el modelo y regenerar los datos de la aplicación final, sigue la [guía de reproducción](model/README.md#reproducir-el-modelo-paso-a-paso).
 
 ---
 
