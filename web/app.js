@@ -323,7 +323,7 @@
     const method = state.data?.method;
     get('sources-content').innerHTML = `<h3>De dónde salen los datos</h3>
       <p><a href="https://www.hydrosheds.org/hydroatlas" target="_blank" rel="noopener">BasinATLAS v1.0</a> aporta los indicadores de subcuenca. <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> aporta las localidades y coordenadas.</p>
-      <p>${escape(method?.sources_license ?? 'BasinATLAS y GeoNames, CC BY 4.0.')} La ficha metodológica del modelo identifica capas de BasinATLAS con condiciones ODbL.</p>
+      <p>${escape(method?.sources_license ?? 'BasinATLAS v1.0 y GeoNames, CC BY 4.0.')} La tipología de subcuencas (Capa 1) incorpora además 3 variables edáficas de SoilGrids1km (Hengl et al., 2014) distribuidas dentro de BasinATLAS v1.0 bajo <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>; los 5 enfoques de similitud de Gower usan únicamente columnas CC BY 4.0.</p>
       <p>Cartografía base de <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, de dominio público. El paisaje de la cabecera es una imagen ilustrativa generada para la interfaz.</p>
       <h3>Cómo se comparan</h3>
       <p>El modelo v2 utiliza una similitud de Gower ponderada. El enfoque cambia las variables y sus pesos. Solo se muestran coincidencias de otro país y otra subcuenca.</p>

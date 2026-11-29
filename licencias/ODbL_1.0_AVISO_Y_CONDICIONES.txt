@@ -7,8 +7,8 @@ Alcance: Columnas edáficas (SoilGrids1km) y de densidad vial (GRIP v4) integrad
 1. LICENCIA OFICIAL
 ================================================================================
 Nombre completo : Open Data Commons Open Database License (ODbL) v1.0
-Resumen oficial : https://opendatacommons.org/licenses/odbl/1-0/
-Texto legal     : https://opendatacommons.org/licenses/odbl/1.0/
+Resumen oficial : https://opendatacommons.org/licenses/odbl/summary/
+Texto legal     : https://opendatacommons.org/licenses/odbl/1-0/
 
 ================================================================================
 2. FUENTES PRIMARIAS BAJO ODbL v1.0 DENTRO DE BasinATLAS v1.0
@@ -21,14 +21,14 @@ Dentro de las 56 variables (281 atributos hidroambientales) de BasinATLAS v1.0
   A) SoilGrids1km (0-5 cm de suelo superficial, resolución nativa 30 arc-seg ~1 km)
      Variables : S01 (arcilla), S02 (limo), S03 (arena), S04 (carbono orgánico)
      Columnas originales (.gdb) -> Columnas estandarizadas (CSV maestro):
-       1. cly_pc_sav -> suelo_arcilla_subcuenca_pct              [USADA en model/ Capa 1]
-       2. cly_pc_uav -> suelo_arcilla_aguas_arriba_pct           [Solo en dataset maestro]
-       3. slt_pc_sav -> suelo_limo_subcuenca_pct                 [Solo en dataset maestro]
-       4. slt_pc_uav -> suelo_limo_aguas_arriba_pct              [Solo en dataset maestro]
-       5. snd_pc_sav -> suelo_arena_subcuenca_pct                [USADA en model/ Capa 1]
-       6. snd_pc_uav -> suelo_arena_aguas_arriba_pct             [Solo en dataset maestro]
-       7. soc_th_sav -> carbono_organico_suelo_subcuenca_t_ha    [USADA en model/ Capa 1]
-       8. soc_th_uav -> carbono_organico_suelo_aguas_arriba_t_ha [Solo en dataset maestro]
+       1. cly_pc_sav -> suelo_arcilla_subcuenca_pct              [USADA en model/ Capa 1 y CSVs finales]
+       2. cly_pc_uav -> suelo_arcilla_aguas_arriba_pct           [En .zip maestro y resultado_final_variables_completo.csv]
+       3. slt_pc_sav -> suelo_limo_subcuenca_pct                 [En .zip maestro y resultado_final_variables_completo.csv]
+       4. slt_pc_uav -> suelo_limo_aguas_arriba_pct              [En .zip maestro y resultado_final_variables_completo.csv]
+       5. snd_pc_sav -> suelo_arena_subcuenca_pct                [USADA en model/ Capa 1 y CSVs finales]
+       6. snd_pc_uav -> suelo_arena_aguas_arriba_pct             [En .zip maestro y resultado_final_variables_completo.csv]
+       7. soc_th_sav -> carbono_organico_suelo_subcuenca_t_ha    [USADA en model/ Capa 1 y CSVs finales]
+       8. soc_th_uav -> carbono_organico_suelo_aguas_arriba_t_ha [En .zip maestro y resultado_final_variables_completo.csv]
      Cita oficial:
        Hengl, T., de Jesus, J.M., MacMillan, R.A., Batjes, N.H., Heuvelink, G.B.,
        Ribeiro, E., Samuel-Rosa, A., Kempen, B., Leenaars, J., Walsh, M., &
@@ -40,8 +40,8 @@ Dentro de las 56 variables (281 atributos hidroambientales) de BasinATLAS v1.0
   B) Global Roads Inventory Project (GRIP) v4 (todos los tipos viales, 5 arc-min ~10 km)
      Variable  : A05 (densidad vial)
      Columnas originales (.gdb) -> Columnas estandarizadas (CSV maestro):
-       9.  rdd_mk_sav -> densidad_vial_subcuenca_m_km2           [Solo en dataset maestro]
-       10. rdd_mk_uav -> densidad_vial_aguas_arriba_m_km2        [Solo en dataset maestro]
+       9.  rdd_mk_sav -> densidad_vial_subcuenca_m_km2           [En .zip maestro y resultado_final_variables_completo.csv]
+       10. rdd_mk_uav -> densidad_vial_aguas_arriba_m_km2        [En .zip maestro y resultado_final_variables_completo.csv]
      Cita oficial:
        Meijer, J.R., Huijbregts, M.A.J., Schotten, K.C.G.J., & Schipper, A.M. (2018).
        Global patterns of current and future road infrastructure. Environmental
@@ -70,14 +70,19 @@ Share-Alike y Acceso Abierto sin restricciones técnicas):
         (Hengl et al., 2014), GRIP v4 (Meijer et al., 2018), BasinATLAS v1.0
         (Linke et al., 2019, CC BY 4.0) y GeoNames (CC BY 4.0).
 
-  2. model/resultados/resumen_perfiles_clusters.csv
-     (y las tablas completas comunidades_tipologia_v2.csv y subcuencas_tipologia_v2.csv
-     regenerables mediante model/01_tipologia_subcuencas.py):
+  2. model/resultados/resumen_perfiles_clusters.csv,
+     model/resultados/resultado_final_variables_modelo.csv (32,854 x 26) y
+     model/resultados/resultado_final_variables_completo.csv (32,872 x 326)
+     (más las tablas regenerables comunidades_tipologia_v2.csv y
+     subcuencas_tipologia_v2.csv mediante model/01_tipologia_subcuencas.py y
+     model/generar_tabla.py):
      -> Incorporan o derivan directamente de las 3 columnas SoilGrids1km usadas en
         Capa 1 (suelo_arcilla_subcuenca_pct, suelo_arena_subcuenca_pct y
-        carbono_organico_suelo_subcuenca_t_ha). Se comparten bajo ODbL v1.0 con
-        trazabilidad completa de columnas y transformaciones en
-        ../ATRIBUCIONES_Y_LICENCIAS.md.
+        carbono_organico_suelo_subcuenca_t_ha); adicionalmente,
+        resultado_final_variables_completo.csv incluye las 10 columnas ODbL v1.0
+        (SoilGrids1km y GRIP v4). Todas se comparten públicamente bajo ODbL v1.0
+        con acceso directo, abierto y sin DRM, y trazabilidad completa de columnas
+        y transformaciones en ../ATRIBUCIONES_Y_LICENCIAS.md.
 
   3. web/data/ambientia-v2.json y resultados de Capa 2 (gemelas_casos_referencia.csv,
      gemelas_mejor_por_pais.csv):

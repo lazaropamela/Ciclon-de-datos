@@ -1,0 +1,3 @@
+# Conservar los bytes exactos (LF) de respaldos oficiales verificados por SHA-256.
+licencias/GeoNames_README.txt -text
+licencias/HydroATLAS_metadata.json -text
