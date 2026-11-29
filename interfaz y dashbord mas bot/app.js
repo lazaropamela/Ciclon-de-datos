@@ -550,10 +550,24 @@
     };
   }
 
+  function readGuideProfile(id) {
+    const place = state.data?.communities[id];
+    if (!place) return null;
+    const { group, indicators } = state.data.profile(place);
+    return {
+      name: `${place.name}, ${place.country}`,
+      group,
+      metrics: indicators.map(({ key, label, unit, value }) => ({
+        key, label: label.toLocaleLowerCase('es'), featured: featuredProfileMetrics.has(key),
+        value: Number.isFinite(value) ? `${number(value)} ${unit}` : null,
+      })),
+    };
+  }
+
   function readGuideContext() {
     const c = origin();
     const m = screen === 'explorer' ? currentComparison() : null;
-    const profile = screen === 'explorer' && state.view === 'profile' && c ? state.data.profile(c) : null;
+    const profile = screen === 'explorer' && state.view === 'profile' ? readGuideProfile(c?.id) : null;
     return {
       screen,
       view: state.view,
@@ -565,13 +579,7 @@
       lens: state.lens,
       exampleAvailable: Boolean(state.data?.communities['pe-3939459']),
       comparison: c && m ? readGuidePair(c, m, state.lens) : null,
-      profile: profile && {
-        name: `${c.name}, ${c.country}`,
-        group: profile.group,
-        metrics: profile.indicators
-          .filter(({ key, value }) => featuredProfileMetrics.has(key) && Number.isFinite(value))
-          .map(({ label, unit, value }) => ({ label: label.toLocaleLowerCase('es'), value: `${number(value)} ${unit}` })),
-      },
+      profile,
     };
   }
 
@@ -629,6 +637,8 @@
 
   const guide = window.AmbientiaGuide.create({
     readContext: readGuideContext,
+    readProfile: readGuideProfile,
+    readSolutions: (id, lens) => solutions.readForGuide(state.data?.communities[id], lens),
     searchMatches: searchGuideMatches,
     readGeography: () => state.data?.countries,
     findPlaces: (text, code) => state.data?.find(text, code) ?? [],
