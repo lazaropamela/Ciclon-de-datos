@@ -390,7 +390,7 @@
         ? Math.max(...pair) : 0;
       const cells = pair.map((value, index) => `<td class="indicator-value" data-side="${index === 0 ? 'origin' : 'target'}">
         ${metric(value, row.unit)}
-        ${maximum > 0 ? `<span class="indicator-bar" style="--value:${(100 * value / maximum).toFixed(1)}%" aria-hidden="true"><span></span></span>` : ''}
+        ${maximum > 0 ? `<span class="indicator-bar" data-width="${(100 * value / maximum).toFixed(1)}%" aria-hidden="true"><span></span></span>` : ''}
       </td>`).join('');
       return `<tr><th scope="row">${escape(row.label)}</th>${cells}</tr>`;
     }).join('');
@@ -500,10 +500,14 @@
     byId('workspace-clusters').hidden = !state.data || state.view !== 'profile' || Boolean(c);
     get('view-tabs').hidden = !searching;
     setTab(state.mobile);
-    get('workspace-panel').innerHTML = state.view === 'results' ? resultsMarkup()
+    const panel = get('workspace-panel');
+    panel.innerHTML = state.view === 'results' ? resultsMarkup()
       : state.view === 'compare' && m ? comparisonMarkup(c, m)
       : state.view === 'details' && m ? detailsMarkup(c, m)
       : profileMarkup(c);
+    panel.querySelectorAll('.indicator-bar').forEach(bar => {
+      bar.style.setProperty('--value', bar.dataset.width);
+    });
     showSolutions(m);
     showMaps();
     guide.refresh();
