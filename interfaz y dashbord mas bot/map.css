@@ -1,8 +1,10 @@
 .ambientia-map {
   --map-ink: #153b44;
   --map-origin: #075e72;
+  --map-target: #ab4d1d;
+  --map-top: #ffd44b;
+  --map-top-edge: #523300;
   height: 100%;
-  min-height: 15rem;
   isolation: isolate;
   color: var(--map-ink);
 }
@@ -11,14 +13,14 @@
   position: relative;
   height: 100%;
   overflow: hidden;
-  background: linear-gradient(145deg, #bad9de 0%, #a0c6cf 60%, #8db8c6 100%);
+  background: linear-gradient(145deg, #b6d9dd, #99c6cf 60%, #83b7c7);
   cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  touch-action: pan-y;
   user-select: none;
 }
 
 .ambientia-map__scene--dragging { cursor: grabbing; }
-.ambientia-map__geo, .ambientia-map__markers {
+.ambientia-map__geo, .ambientia-map__points, .ambientia-map__markers {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -34,15 +36,19 @@
 }
 .ambientia-map__countries {
   fill: #ccdbbc;
-  stroke: #fffdf3;
-  stroke-width: 1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-/* Gentle color variation provides contrast without implying an elevation scale. */
 .ambientia-map__countries path:nth-child(4n + 1) { fill: #d7ddc2; }
 .ambientia-map__countries path:nth-child(4n + 2) { fill: #c3d5b1; }
 .ambientia-map__countries path:nth-child(4n + 3) { fill: #d7dfc5; }
+.ambientia-map__borders {
+  fill: none;
+  stroke: #4e6d60;
+  stroke-opacity: .82;
+  stroke-width: .95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ambientia-map__points { filter: drop-shadow(0 0 .75px #fffbed); }
 .ambientia-map__connection {
   fill: none;
   stroke: #085c6b;
@@ -77,6 +83,7 @@
   outline-offset: -1px;
 }
 .ambientia-map__marker:hover { z-index: 3; }
+.ambientia-map__marker:is([data-kind="current"], [data-kind="target"]) { z-index: 2; }
 .ambientia-map__dot {
   width: .78rem;
   height: .78rem;
@@ -86,7 +93,10 @@
   box-shadow: 0 0 0 1.5px var(--map-origin), 0 1px 4px #17394370;
   pointer-events: none;
 }
-.ambientia-map__marker[data-kind="candidate"] .ambientia-map__dot { background: #ffffff; }
+.ambientia-map__marker[data-kind="candidate"] .ambientia-map__dot {
+  background: var(--map-target);
+  box-shadow: 0 0 0 1px var(--map-target);
+}
 .ambientia-map__marker[data-kind="current"] .ambientia-map__dot {
   width: 1.02rem;
   height: 1.02rem;
@@ -96,14 +106,46 @@
   width: .92rem;
   height: .92rem;
   border-radius: .18rem;
-  background: #fffdf2;
+  background: var(--map-target);
+  box-shadow: 0 0 0 1.5px var(--map-target), 0 0 0 4px #f6fcf866;
   transform: rotate(45deg);
+}
+.ambientia-map[data-cluster] .ambientia-map__marker[data-kind="target"]:not([data-highlighted]) .ambientia-map__dot {
+  border-radius: 50%;
+  background: var(--map-cluster);
+  box-shadow: 0 0 0 2px var(--map-cluster), 0 0 0 5px #f6fcf866;
+  transform: none;
+}
+.ambientia-map .ambientia-map__marker[data-highlighted] .ambientia-map__dot {
+  width: .88rem;
+  height: .88rem;
+  border: 1.5px solid var(--map-top-edge);
+  border-radius: .15rem;
+  background: var(--map-top);
+  box-shadow: 0 0 0 1.5px #fffdf2, 0 1px 5px #54350073;
+  transform: rotate(45deg);
+}
+.ambientia-map__marker[data-near-origin] { transform: translate(-50%, -50%) translate(.75rem, -.66rem); }
+.ambientia-map__top-count {
+  position: absolute;
+  inset: .04rem -.15rem auto auto;
+  min-width: 1.08rem;
+  padding: .05rem .15rem;
+  border: 1px solid var(--map-top-edge);
+  border-radius: 999px;
+  color: var(--map-top-edge);
+  background: #fff5c0;
+  font-size: .67rem;
+  font-weight: 750;
+  line-height: 1.2;
+  pointer-events: none;
 }
 .ambientia-map__label {
   position: absolute;
   top: 50%;
   left: calc(50% + .9rem);
-  display: none;
+  display: grid;
+  gap: .24rem;
   transform: translateY(-50%);
   max-width: min(10em, 30vw);
   padding: .24rem .48rem;
@@ -124,14 +166,16 @@
   left: auto;
   right: calc(50% + .9rem);
 }
-.ambientia-map__marker:is(:hover, :focus-visible, [data-kind="current"], [data-kind="target"]) .ambientia-map__label {
-  display: block;
+.ambientia-map__marker[data-vertical="down"] .ambientia-map__label { transform: none; }
+.ambientia-map__compare { color: var(--map-origin); font-size: .69rem; }
+.ambientia-map__marker[data-kind="target"] .ambientia-map__label:has(.ambientia-map__compare:not([hidden])) {
+  pointer-events: auto;
 }
 
 .ambientia-map__controls {
   position: absolute;
   right: .65rem;
-  bottom: 1.85rem;
+  top: .65rem;
   display: flex;
   flex-direction: column;
   border: 1px solid #a0bcc1;
@@ -190,7 +234,15 @@
   border: 1.5px solid var(--map-origin);
 }
 .ambientia-map__symbol--origin { border-radius: 50%; background: var(--map-origin); }
-.ambientia-map__symbol--target { background: white; transform: rotate(45deg); }
+.ambientia-map__symbol--target { border-radius: 50%; background: var(--map-target); border-color: var(--map-target); }
+.ambientia-map__symbol--cluster { border-radius: 50%; background: var(--map-cluster); border-color: var(--map-cluster); }
+.ambientia-map__symbol--top {
+  border-radius: .12rem;
+  border-color: var(--map-top-edge);
+  background: var(--map-top);
+  transform: rotate(45deg);
+}
+.ambientia-map__legend[data-mode="pair"] .ambientia-map__symbol--target { border-radius: .13rem; transform: rotate(45deg); }
 .ambientia-map__message {
   position: absolute;
   left: .65rem;
@@ -202,4 +254,33 @@
   color: var(--map-ink);
   background: #ffffffeb;
   font-size: .88rem;
+}
+.ambientia-map__choices {
+  position: absolute;
+  z-index: 4;
+  inset: auto auto .8rem .8rem;
+  display: grid;
+  gap: .4rem;
+  max-width: calc(100% - 2.8rem);
+  max-height: calc(100% - 1.6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .65rem;
+  border: 1px solid #a0bcc1;
+  border-radius: .64rem;
+  color: var(--map-ink);
+  background: #fffdf7;
+  box-shadow: 0 3px 12px #23515d26;
+}
+.ambientia-map__choice {
+  padding: .45rem .6rem;
+  border: 1px solid #bed3d2;
+  border-radius: .45rem;
+  color: var(--map-ink);
+  background: #eaf4ef;
+  text-align: start;
+}
+
+@media (max-width: 900px) {
+  .workspace-map .ambientia-map__controls { right: auto; left: .65rem; }
 }

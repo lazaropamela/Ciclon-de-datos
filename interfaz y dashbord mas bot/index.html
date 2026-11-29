@@ -2,89 +2,182 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7f5">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e4eeeb">
   <meta name="description" content="Explora semejanzas y diferencias ambientales entre comunidades de América Latina y el Caribe.">
   <title>AmbientIA · Explorador ambiental</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="map.css">
+  <link rel="stylesheet" href="guia.css">
+  <link rel="stylesheet" href="bienvenida.css">
+  <link rel="stylesheet" href="assets/soluciones.css">
+  <script src="modelo-ciclon.js" defer></script>
+  <script src="buscador.js" defer></script>
   <script src="map.js" defer></script>
+  <script src="guia.js" defer></script>
+  <script src="assets/soluciones.js" defer></script>
   <script src="app.js" defer></script>
 </head>
-<body data-screen="home">
-  <a class="skip-link" id="skip-link" href="#hero-heading">Saltar al contenido</a>
+<body data-screen="welcome">
+  <svg class="ui-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M19 10c0 4.8-7 11-7 11S5 14.8 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 4.6 4.6"/></symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.8-9 4.8-9-4.8L12 3ZM3 12l9 4.8 9-4.8M3 16.2l9 4.8 9-4.8"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><circle cx="10" cy="7.5" r="3.5"/><path d="M3 20v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V20m.5-15.4a3.5 3.5 0 0 1 0 5.8M21 20v-1.5a5 5 0 0 0-2-4"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-audio" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4V4Zm4 4a5.5 5.5 0 0 1 0 8m3-11a9.5 9.5 0 0 1 0 14"/></symbol>
+  </svg>
+  <a class="skip-link" id="skip-link" href="#welcome-heading">Saltar al contenido</a>
   <header class="site-header">
     <div class="shell topbar">
-      <a class="brand" href="#hero" data-screen-link="home" aria-label="AmbientIA, inicio" aria-current="page">
+      <a class="brand" href="./" data-screen-link="welcome" aria-label="AmbientIA, inicio" aria-current="page">
         <svg class="brand-mark" aria-hidden="true" viewBox="0 0 70 24" fill="none"><path d="M2 21c10-2 20-17 29-17 8 0 11 8 18 8 5 0 6-4 10-2l9 8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
         <span>AmbientIA</span>
       </a>
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a class="nav-action nav-current" id="explorer-link" href="#explorer" data-screen-link="explorer">Explorar</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menú"
+        aria-controls="site-nav" aria-expanded="false">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a class="nav-action nav-current" id="explorer-link" href="#hero" data-screen-link="home">Explorar</a>
         <button class="nav-action" id="sources-open" type="button">Fuentes y método</button>
-        <button class="nav-action" id="guide-open" type="button">Guía</button>
+        <button class="nav-action" id="guide-open" type="button" aria-haspopup="dialog" aria-controls="guide">Guía</button>
       </nav>
     </div>
   </header>
   <div class="status-banner" id="status" role="status" hidden></div>
   <main>
-    <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="shell hero-layout">
-        <div class="hero-copy">
-          <h1 id="hero-heading" tabindex="-1">Encuentra comunidades con un entorno parecido</h1>
-          <p class="lead">Compara el clima, el relieve y el agua en América Latina y el Caribe.</p>
-          <div class="hero-field">
-            <label for="hero-select">Elige una comunidad</label>
-            <div class="hero-control">
-              <div class="select-wrap">
-                <select id="hero-select" disabled>
-                  <option value="">Cargando comunidades…</option>
-                </select>
-              </div>
-              <button class="button primary" id="hero-search" type="button" disabled>Ver comunidades parecidas</button>
+    <section class="welcome" id="welcome" aria-labelledby="welcome-heading">
+      <div class="shell welcome-layout" id="welcome-layout">
+        <div class="welcome-conversation">
+          <a class="welcome-character" href="#hero" data-screen-link="home" aria-label="Entrar al buscador con Molinerito">
+            <span class="welcome-art" aria-hidden="true">
+              <img class="welcome-leaf" src="assets/molinerito-reposo.png" width="256" height="256" alt="">
+              <img class="welcome-mouth" src="assets/molinerito.png" width="256" height="256" alt="">
+              <img class="welcome-wave" src="assets/molinerito-reposo.png" width="256" height="256" alt="">
+            </span>
+          </a>
+          <div class="welcome-message">
+            <h1 id="welcome-heading" tabindex="-1">¡Hola, soy Molinerito!</h1>
+            <p id="welcome-copy">Te ayudo a encontrar comunidades con un entorno parecido al tuyo. Comparemos el clima, el relieve y el agua en América Latina y el Caribe.</p>
+            <div class="welcome-actions">
+              <button class="button welcome-listen" id="welcome-listen" type="button" aria-pressed="false">
+                <svg class="ui-icon" aria-hidden="true"><use href="#icon-audio"/></svg><span id="welcome-voice-label">Escuchar</span>
+              </button>
+              <a class="button primary welcome-enter" id="welcome-enter" href="#hero" data-screen-link="home">Buscar mi comunidad</a>
             </div>
-          </div>
-          <div class="example-links" aria-label="Comunidades de ejemplo">
-            <span>Ejemplos</span>
-            <button type="button" data-example="pe-3939459" disabled>Huancayo</button>
-            <button type="button" data-example="ar-3832594" disabled>Villa Yacanto</button>
+            <p class="welcome-voice-status" id="welcome-voice-status" role="status" hidden></p>
           </div>
         </div>
-        <section class="map-card hero-map-card" aria-labelledby="hero-map-title">
+        <section class="map-card hero-map-card" id="overview-map-card" aria-labelledby="hero-map-title" aria-describedby="hero-map-instruction">
           <div class="map-card-heading">
-            <h2 id="hero-map-title">Mapa de comunidades</h2>
+            <h2><svg class="ui-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="hero-map-title">Mapa de comunidades</span></h2>
             <span class="map-count" id="hero-count" hidden></span>
           </div>
           <div class="map-frame hero-map" id="hero-map" aria-label="Mapa de comunidades de América Latina y el Caribe">
             <p class="map-loading">Cargando el mapa…</p>
           </div>
-          <p class="map-instruction">Selecciona un punto o usa el selector.</p>
+          <p class="map-instruction" id="hero-map-instruction">Toca una localidad para ver su clúster.</p>
+          <ul class="map-clusters" id="hero-clusters" aria-label="Grupos ambientales" hidden></ul>
+          <details class="hero-legend" id="hero-legend" hidden><summary>Ver leyenda</summary></details>
         </section>
       </div>
-      <a href="#explorer" class="explore-link" data-screen-link="explorer">Explorar el mapa <span aria-hidden="true">→</span></a>
     </section>
-    <section id="explorer" class="workspace" aria-labelledby="workspace-heading" hidden>
-      <header class="workspace-banner">
-        <div class="shell workspace-banner-inner">
-          <a class="home-back" id="home-back" href="#hero" data-screen-link="home">Volver al inicio</a>
-          <h2 id="workspace-heading" tabindex="-1">Explorar comunidades</h2>
+    <section class="hero" id="hero" aria-labelledby="hero-heading" hidden>
+      <div class="shell hero-layout" id="hero-layout">
+        <div class="hero-copy">
+          <a class="flow-back" href="./" data-screen-link="welcome"><span aria-hidden="true">←</span> Volver al inicio</a>
+          <h1 id="hero-heading" tabindex="-1">Elige tu comunidad</h1>
+          <p class="lead">Escribe el nombre o elige un punto del mapa.</p>
+          <div class="hero-control" role="group" aria-label="Buscar una localidad">
+            <div class="hero-field">
+              <label for="hero-select">Localidad</label>
+              <div class="locality-picker">
+                <svg class="ui-icon field-icon" aria-hidden="true"><use href="#icon-search"/></svg>
+                <input id="hero-select" type="search" role="combobox" aria-autocomplete="list"
+                  aria-controls="hero-options" aria-expanded="false" autocomplete="off" placeholder="Ej. Cusco" disabled>
+                <div class="locality-popover" hidden>
+                  <p class="locality-count" role="status"></p>
+                  <div id="hero-options" class="locality-options" role="listbox" aria-label="Localidades disponibles"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-field">
+              <label for="hero-country">País o territorio</label>
+              <div class="select-wrap country-filter">
+                <select id="hero-country" disabled><option value="">Todos los países</option></select>
+              </div>
+            </div>
+            <button class="button primary" id="hero-search" type="button" disabled>Ver comunidades parecidas</button>
+          </div>
+          <div class="example-links" aria-label="Comunidades de ejemplo">
+            <span>Prueba con</span>
+            <button type="button" data-example="pe-3939459" disabled>Huancayo</button>
+            <button type="button" data-example="ar-3832594" disabled>Villa Yacanto</button>
+          </div>
+          <div class="context-guide-slot" id="hero-guide-slot">
+            <div class="context-guide" id="context-guide" hidden>
+              <span class="context-mascot" aria-hidden="true">
+                <img src="assets/molinerito-reposo.png" width="256" height="256" alt="">
+                <img class="cauce-avatar-speaking" src="assets/molinerito.png" width="256" height="256" alt="">
+              </span>
+              <div class="context-bubble">
+                <p id="context-hint"></p>
+                <div class="context-actions">
+                  <button class="context-ask" type="button" data-guide aria-haspopup="dialog" aria-controls="guide">Preguntar<span class="sr-only"> a Molinerito</span></button>
+                  <button class="context-listen" id="context-listen" type="button" aria-label="Escuchar a Molinerito" title="Escuchar a Molinerito" aria-pressed="false">
+                    <svg class="ui-icon" aria-hidden="true"><use href="#icon-audio"/></svg>
+                  </button>
+                </div>
+                <p class="context-voice-status" id="context-voice-status" role="status" hidden></p>
+              </div>
+            </div>
+          </div>
         </div>
-      </header>
-      <div class="workspace-toolbar">
-        <div class="shell toolbar-layout">
+      </div>
+      <div class="shell" id="hero-solutions-slot"></div>
+    </section>
+    <section id="explorer" class="workspace" data-view="profile" aria-labelledby="workspace-heading" hidden>
+      <div class="shell workspace-head">
+        <header class="workspace-banner-inner">
+          <div class="workspace-title">
+            <a class="home-back" id="home-back" href="#hero" data-screen-link="home">Volver al buscador</a>
+            <h2 id="workspace-heading" tabindex="-1">Explorar comunidades</h2>
+            <a class="flow-back" id="change-origin" href="#hero" data-screen-link="home" hidden><span aria-hidden="true">←</span> Cambiar localidad</a>
+            <div id="workspace-guide-question"></div>
+          </div>
+          <div id="workspace-guide-slot" class="cauce-slot"></div>
+        </header>
+        <div class="workspace-toolbar toolbar-layout" id="workspace-tools">
           <button class="button secondary workspace-back" id="workspace-back" type="button" hidden>Volver a coincidencias</button>
-          <div class="toolbar-field">
-            <label for="origin-select">Comunidad de origen</label>
-            <div class="select-wrap">
-              <select id="origin-select" disabled>
-                <option value="">Cargando comunidades…</option>
-              </select>
+          <div class="toolbar-field" id="origin-country-field">
+            <label for="origin-country"><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"/></svg>País o territorio</label>
+            <div class="select-wrap country-filter">
+              <select id="origin-country" disabled><option value="">Todos los países</option></select>
+            </div>
+          </div>
+          <div class="toolbar-field toolbar-origin" id="workspace-origin-field">
+            <label for="origin-select"><svg class="ui-icon" aria-hidden="true"><use href="#icon-pin"/></svg>Comunidad de origen</label>
+            <div class="locality-picker">
+              <input id="origin-select" type="search" role="combobox" aria-autocomplete="list"
+                aria-controls="origin-options" aria-expanded="false" autocomplete="off" placeholder="Busca una localidad" disabled>
+              <div class="locality-popover" hidden>
+                <p class="locality-count" role="status"></p>
+                <div id="origin-options" class="locality-options" role="listbox" aria-label="Localidades disponibles"></div>
+              </div>
             </div>
           </div>
           <div id="lens-control" class="toolbar-field lens-control" hidden>
-            <label for="lens-select">Enfoque</label>
+            <label for="lens-select"><svg class="ui-icon" aria-hidden="true"><use href="#icon-layers"/></svg>Enfoque</label>
             <div class="select-wrap"><select id="lens-select" aria-describedby="lens-help"></select></div>
-            <span class="sr-only" id="lens-help">El enfoque determina qué indicadores tienen más peso.</span>
+            <span class="sr-only" id="lens-help">El enfoque determina qué indicadores se comparan.</span>
+          </div>
+          <div class="toolbar-field destination-control" id="destination-control" hidden>
+            <label for="destination-country"><svg class="ui-icon" aria-hidden="true"><use href="#icon-globe"/></svg>País de destino</label>
+            <div class="select-wrap country-filter">
+              <select id="destination-country"><option value="">Todos</option></select>
+            </div>
           </div>
           <button class="button primary" type="button" id="workspace-search" disabled>Ver comunidades parecidas</button>
         </div>
@@ -95,32 +188,66 @@
           <button id="tab-map" type="button" aria-pressed="false" aria-controls="workspace-map-pane">Mapa</button>
         </div>
         <div class="workspace-grid" id="workspace-grid" data-view="profile" data-mobile="results">
-          <section class="map-card workspace-map-pane" id="workspace-map-pane" aria-labelledby="workspace-map-title">
+          <section class="map-card workspace-map-pane" id="workspace-map-pane" aria-labelledby="workspace-map-title" aria-describedby="workspace-map-instruction">
             <div class="map-card-heading">
-              <h3 id="workspace-map-title">Mapa de comunidades</h3>
+              <h3><svg class="ui-icon" aria-hidden="true"><use href="#icon-layers"/></svg><span id="workspace-map-title">Mapa de comunidades</span></h3>
               <span class="map-count" id="workspace-count" hidden></span>
+              <div class="map-scope" id="map-scope" role="group" aria-label="Localidades que se muestran en el mapa" hidden>
+                <button type="button" data-result-mode="all" aria-controls="workspace-map workspace-panel" aria-pressed="true">Todas</button>
+                <button type="button" data-result-mode="top" aria-controls="workspace-map workspace-panel" aria-pressed="false">Top 10</button>
+              </div>
             </div>
+            <p class="cluster-chip map-cluster-label" id="workspace-map-group" hidden><span aria-hidden="true"></span><strong id="workspace-map-group-name"></strong></p>
             <div class="map-frame workspace-map" id="workspace-map" aria-label="Mapa del explorador">
               <p class="map-loading">Cargando el mapa…</p>
             </div>
-            <p class="map-instruction" id="workspace-map-instruction">Elige un punto del mapa o usa el selector.</p>
+            <p class="map-instruction" id="workspace-map-instruction">Toca una localidad para ver su clúster o búscala por nombre.</p>
+            <ul class="map-clusters" id="workspace-clusters" aria-label="Grupos ambientales" hidden></ul>
           </section>
-          <section id="workspace-panel" class="workspace-panel" aria-label="Información de las comunidades" aria-live="polite">
-            <div class="empty-state">
-              <h3 class="panel-title">Elige un punto de partida</h3>
-              <p>Selecciona una comunidad para consultar su perfil ambiental.</p>
-            </div>
-          </section>
+          <div class="workspace-side">
+            <section id="workspace-panel" class="workspace-panel" aria-label="Información de las comunidades" aria-live="polite">
+              <div class="empty-state">
+                <h3 class="panel-title">Elige un punto de partida</h3>
+                <p>Selecciona una comunidad para consultar su perfil ambiental.</p>
+              </div>
+            </section>
+            <div id="results-guide-slot" class="context-guide-slot"></div>
+          </div>
         </div>
+        <section class="environmental-solutions" id="workspace-solutions" aria-labelledby="solutions-heading" hidden>
+          <h2 id="solutions-heading">Soluciones ambientales</h2>
+          <div id="solutions-content"></div>
+        </section>
       </div>
     </section>
   </main>
-  <footer class="site-footer" id="workspace-footer" hidden>
+  <footer class="site-footer">
     <div class="shell footer-layout">
-      <span>AmbientIA · CoAfina</span>
-      <span>Exploración ambiental con datos de subcuenca</span>
+      <div class="footer-project"><strong>AmbientIA · CoAfina</strong><span>Exploración ambiental con datos de subcuenca</span></div>
+      <div class="footer-credits">
+        <span>Autor: <strong>Equipo Ciclón de Datos</strong></span>
+        <span>Potenciado por Codex</span>
+      </div>
     </div>
   </footer>
+  <div class="cauce-slot cauce-slot-floating" id="floating-guide-slot">
+    <button class="cauce-launcher" id="cauce-open" type="button" aria-haspopup="dialog" aria-controls="guide"
+      aria-label="Abrir el chat de Molinerito" title="Hablar con Molinerito" hidden>
+      <span class="cauce-launcher-bubble">
+        <strong aria-hidden="true">Molinerito</strong>
+        <span id="cauce-launcher-hint">¡Hola! ¿Te ayudo a explorar el mapa?</span>
+        <span class="cauce-launcher-cta" aria-hidden="true"><span>✦</span> Hablar con IA</span>
+      </span>
+      <span class="cauce-launcher-mascot">
+        <img src="assets/molinerito-reposo.png" width="90" height="90" alt="">
+        <img class="cauce-avatar-speaking" src="assets/molinerito.png" width="90" height="90" alt="">
+      </span>
+    </button>
+    <button class="cauce-inline-question" id="cauce-inline-question" type="button" aria-haspopup="dialog" aria-controls="guide" data-guide hidden>
+      <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 17l-3 4v-7a9 9 0 1 1 5 4.3Zm2-6h.01m4 0h.01m4 0h.01"/></svg>
+      <span id="cauce-inline-text"></span>
+    </button>
+  </div>
   <dialog class="info-dialog" id="sources" aria-labelledby="sources-title">
     <div class="dialog-top">
       <h2 id="sources-title">Fuentes y método</h2>
@@ -128,12 +255,65 @@
     </div>
     <div class="dialog-content" id="sources-content"></div>
   </dialog>
-  <dialog class="info-dialog" id="guide" aria-labelledby="guide-title">
+  <dialog class="info-dialog" id="solution-proposal" aria-labelledby="solution-proposal-title">
     <div class="dialog-top">
-      <h2 id="guide-title">Guía de AmbientIA</h2>
-      <form method="dialog"><button class="close-button" type="submit" aria-label="Cerrar guía">×</button></form>
+      <h2 id="solution-proposal-title">Proponer una solución</h2>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Cerrar propuesta">×</button></form>
     </div>
-    <div class="dialog-content" id="guide-content"></div>
+    <form class="dialog-content solution-proposal-form" id="solution-proposal-form">
+      <p><strong id="solution-proposal-place"></strong></p>
+      <p>Prepara un borrador para compartir con el equipo cuando se habilite el canal de aportes.</p>
+      <label>Problema ambiental <textarea name="problem" rows="2" maxlength="500" required></textarea></label>
+      <label>Qué hicieron <textarea name="action" rows="3" maxlength="1000" required></textarea></label>
+      <label>Enlace de respaldo (opcional) <input name="source" type="url" maxlength="500" placeholder="https://"></label>
+      <button class="button primary" type="submit">Copiar propuesta</button>
+      <p id="solution-proposal-status" class="source-note" role="status" hidden></p>
+      <label id="solution-proposal-output" hidden>Borrador <textarea rows="5" readonly></textarea></label>
+    </form>
+  </dialog>
+  <dialog class="cauce-dialog" id="guide" aria-labelledby="guide-title">
+    <header class="cauce-header">
+      <span class="cauce-avatar" aria-hidden="true">
+        <img src="assets/molinerito-reposo.png" width="72" height="72" alt="">
+        <img class="cauce-avatar-speaking" src="assets/molinerito.png" width="72" height="72" alt="">
+      </span>
+      <div class="cauce-header-title">
+        <h2 id="guide-title">Molinerito</h2>
+        <p id="cauce-mode">Guía de AmbientIA</p>
+        <details class="cauce-voice-options" id="cauce-voice-options" hidden>
+          <summary>Cambiar voz</summary>
+          <label class="sr-only" for="cauce-voice-select">Voz de Molinerito</label>
+          <select id="cauce-voice-select"></select>
+        </details>
+      </div>
+      <form method="dialog">
+        <button class="cauce-close" type="submit" aria-label="Cerrar guía" autofocus>×</button>
+      </form>
+    </header>
+    <p class="cauce-context" id="cauce-context" hidden></p>
+    <div class="cauce-log" id="cauce-log" role="log" aria-label="Conversación con Molinerito" aria-live="polite">
+      <article class="cauce-message" aria-label="Molinerito">
+        <p id="cauce-welcome">Hola, soy Molinerito. Te ayudo a explorar el mapa y entender qué se parece y qué cambia entre dos comunidades.</p>
+        <button class="cauce-listen" type="button" data-cauce-voice aria-pressed="false" hidden>Escuchar</button>
+      </article>
+    </div>
+    <div class="cauce-controls">
+      <p class="cauce-status" id="cauce-status" role="status" hidden></p>
+      <div class="cauce-prompts" role="group" aria-label="Preguntas sugeridas">
+        <button type="button" data-cauce-prompt="profile" hidden>Explica esta ficha</button>
+        <button type="button" data-cauce-prompt="example">Ver un ejemplo</button>
+        <button type="button" data-cauce-prompt="comparison" hidden>Explica esta coincidencia</button>
+        <button type="button" data-cauce-prompt="score">Entender el puntaje</button>
+        <button type="button" data-cauce-prompt="sources">Ver fuentes</button>
+      </div>
+      <form class="cauce-form" id="cauce-form">
+        <label class="sr-only" for="cauce-question">Tu pregunta para Molinerito</label>
+        <input type="text" id="cauce-question" placeholder="Pregunta por el mapa o los datos" maxlength="240" required>
+        <button class="cauce-mic" id="cauce-mic" type="button" aria-label="Dictar por voz" title="Dictar por voz"
+          aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
   </dialog>
   <noscript><p class="noscript">Activa JavaScript para consultar el mapa y las comparaciones de AmbientIA.</p></noscript>
 </body>

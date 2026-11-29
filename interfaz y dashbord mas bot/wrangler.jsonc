@@ -1,0 +1,8 @@
+{
+  "name": "ambientia-coafina",
+  "pages_build_output_dir": "./pages-assets",
+  "compatibility_date": "2026-11-28",
+  "ai": {
+    "binding": "AI"
+  }
+}

@@ -4,6 +4,10 @@
 /maquetas/
 /node_modules/
 /.wrangler/
+/pages-assets/
+/data-private/
+.dev.vars
+.dev.vars.*
 .env
 .env.*
 *.log

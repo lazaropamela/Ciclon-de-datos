@@ -1,0 +1,443 @@
+{
+  "catalogueRevision": "08995796dc4e7810b943bfa57b941a873fe296122144feb93f39b5c2dbfd1959",
+  "caseCommit": "94f22400f6c5a6a45f58181827bb41f36b390888",
+  "sources": {
+    "BM_Adaptacion_Urbana_Casos_Estudio_Nicaragua.pdf": {
+      "title": "Pro-Poor Urban Adaptation to Climate Change: Based on Case Studies in Kenya and Nicaragua (Social Development Notes No. 132)",
+      "author": "Caroline Moser, Andrew Norton, Alfredo Stein, Sophia Georgieva",
+      "publisher": "Banco Mundial",
+      "year": "2010",
+      "url": "https://documents1.worldbank.org/curated/en/473491468289804397/pdf/639080BRI0Pro000Box0361531B0PUBLIC0.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf": {
+      "title": "Adapting to Adversity: Poverty and Climate Risks in Latin America and the Caribbean",
+      "author": "Alejandro de la Fuente, Miki Khanh Doan, Samuel Freije-Rodríguez",
+      "publisher": "Banco Mundial",
+      "year": "2026",
+      "url": "https://documents1.worldbank.org/curated/en/099062626161597993/pdf/P506095-4299ea3d-d7ac-4469-b6b6-34ccf6b0793a.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf": {
+      "title": "A Catalogue of Nature-based Solutions for Urban Resilience",
+      "author": "World Bank Group",
+      "publisher": "Banco Mundial",
+      "year": "2021",
+      "url": "https://documents1.worldbank.org/curated/en/502101636360985715/pdf/A-Catalogue-of-Nature-based-Solutions-for-Urban-Resilience.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "BM_Hoja_de_Ruta_Accion_Climatica_LAC_2021_2025.pdf": {
+      "title": "Hoja de ruta para la acción climática en América Latina y el Caribe 2021–2025",
+      "author": "Grupo Banco Mundial",
+      "publisher": "Banco Mundial",
+      "year": "2022",
+      "url": "https://documents1.worldbank.org/curated/en/099720409072239232/pdf/P175739-3b207cc1-29b1-49cf-a7e0-099d63f371b7.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "BM_Manglares_Proteccion_Costera_Huracanes_Caribe.pdf": {
+      "title": "Mangroves as Coastal Protection for Local Economic Activities from Hurricanes in the Caribbean (PRWP 9863)",
+      "author": "Juan Jose Miranda, Luigi Butron, Chrissie Pantoja, Rashmin Gunasekera",
+      "publisher": "Banco Mundial",
+      "year": "2021",
+      "url": "https://documents1.worldbank.org/curated/en/174441638210732041/pdf/Mangroves-as-Coastal-Protection-for-Local-Economic-Activities-from-Hurricanes-in-the-Caribbean.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "BM_Manglares_Proteccion_Marejadas_Clima_Cambiante.pdf": {
+      "title": "Mangroves as Protection from Storm Surges in a Changing Climate (PRWP 7596)",
+      "author": "Brian Blankespoor, Susmita Dasgupta, Glenn-Marie Lange",
+      "publisher": "Banco Mundial",
+      "year": "2016",
+      "url": "https://documents1.worldbank.org/curated/en/703121468000269119/pdf/WPS7596.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/"
+    },
+    "BM_Soluciones_Basadas_Naturaleza_Resiliencia_Caribe.pdf": {
+      "title": "360° Resilience: A Guide to Prepare the Caribbean for a New Generation of Shocks — Nature-Based Solutions for Improving Resilience in the Caribbean",
+      "author": "Sara Valero, Juan Jose Miranda, Maja Murisic",
+      "publisher": "Banco Mundial / GFDRR / UE",
+      "year": "2021",
+      "url": "https://documents1.worldbank.org/curated/en/779381635295766132/pdf/360-Resilience-A-Guide-to-Prepare-the-Caribbean-for-a-New-Generation-of-Shocks-Nature-Based-Solutions-for-Improving-Resilience-in-the-Caribbean.pdf",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo"
+    },
+    "FAO_Guatemala_Haiti_Impacto_Sequia_2024.pdf": {
+      "title": "Guatemala y Haití: Análisis del impacto de la sequía, mayo–julio 2024",
+      "author": "FAO",
+      "publisher": "FAO",
+      "year": "2025",
+      "url": "https://openknowledge.fao.org/handle/20.500.14283/cd5026es",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "FAO_Guia_Alerta_Accion_Temprana_Sequia_Agricola.pdf": {
+      "title": "Guía práctica para la formulación de planes de alerta y acción temprana ante la sequía agrícola",
+      "author": "G. Fuganti, M. Minelli, O. Rojas",
+      "publisher": "FAO",
+      "year": "2020",
+      "url": "https://openknowledge.fao.org/handle/20.500.14283/cb0624es",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/deed.es"
+    }
+  },
+  "cases": [
+    {
+      "id": "NF-01",
+      "title": "Drenaje y protección vecinal frente a inundaciones",
+      "scope": "Estelí (barrios urbanos vulnerables)",
+      "country": "Nicaragua",
+      "problem": "Inundaciones urbanas, lluvias intensas y desborde de drenajes",
+      "action": "Reparación anual de techos, limpieza colectiva de drenajes comunitarios, zanjas, sacos de arena, muros de contención junto a ríos y puentes peatonales de madera sobre quebradas",
+      "outcome": "Reducción directa de anegamientos en viviendas y protección de herramientas de pequeños negocios mediante acción vecinal de bajo costo",
+      "source": "BM_Adaptacion_Urbana_Casos_Estudio_Nicaragua.pdf",
+      "page": "pp. 1-4",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [
+        "ni-3619194"
+      ],
+      "clusters": [
+        3
+      ]
+    },
+    {
+      "id": "NF-02",
+      "title": "Recuperación de laderas y movilidad por cable",
+      "scope": "Medellín (laderas urbanas - Jardín Circunvalar y Metrocable)",
+      "country": "Colombia",
+      "problem": "Deslizamientos en laderas, inundaciones urbanas, islas de calor y aislamiento de barrios",
+      "action": "Conversión de >65 ha de ladera degradada en espacio verde con árboles nativos, corredores verdes y transporte por cable (Metrocable)",
+      "outcome": "Estabilización de suelos frente a deslizamientos y lluvias, reducción de temperatura local y reducción del trayecto laboral a ~7 minutos",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 115",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [
+        "co-3674962"
+      ],
+      "clusters": [
+        4
+      ]
+    },
+    {
+      "id": "NF-03",
+      "title": "Drenaje sostenible con presupuesto participativo",
+      "scope": "Porto Alegre",
+      "country": "Brasil",
+      "problem": "Inundaciones pluviales y drenaje urbano deficiente",
+      "action": "Proyecto de regeneración verde e inclusiva (mejora de microdrenaje y permeabilidad del suelo) articulado con presupuesto participativo municipal (~20% del presupuesto)",
+      "outcome": "Priorización comunitaria directa de obras de drenaje sostenible y reducción de escorrentía en zonas de riesgo",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "pp. 117, 135",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [
+        "br-3452925"
+      ],
+      "clusters": [
+        1
+      ]
+    },
+    {
+      "id": "NF-04",
+      "title": "Planificación urbana con mapas de riesgo",
+      "scope": "El Progreso",
+      "country": "Honduras",
+      "problem": "Inundaciones y expansión urbana en zonas expuestas",
+      "action": "Evaluaciones de uso del suelo que integran datos de riesgo climático en la planificación urbana y zonificación restrictiva",
+      "outcome": "Evita nuevos asentamientos en zonas altamente inundables y guía la inversión preventiva municipal",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 117",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [
+        "hn-3610613"
+      ],
+      "clusters": [
+        3
+      ]
+    },
+    {
+      "id": "NF-05",
+      "title": "Seguridad de tenencia y obras de prevención vecinal",
+      "scope": "Favelas de Río de Janeiro, barrios de Rep. Dominicana, Medellín y Lima",
+      "country": "Brasil; Rep. Dominicana; Colombia; Perú",
+      "problem": "Deslizamientos e inundaciones en asentamientos informales",
+      "action": "Seguridad de tenencia y titulación de tierras como incentivo habilitador para inversiones vecinales",
+      "outcome": "Al contar con seguridad de tenencia, los hogares construyen muros de contención contra deslizamientos, zanjas de drenaje y medidas comunitarias de prevención",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 114",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "id": "NF-06",
+      "title": "Alertas y patrullas comunitarias contra la deforestación",
+      "scope": "Amazonía peruana (76 comunidades indígenas evaluadas)",
+      "country": "Perú",
+      "problem": "Deforestación y pérdida de cobertura arbórea frente a presiones climáticas y de uso de suelo",
+      "action": "Transferencia de alertas tempranas de deforestación de Global Forest Watch junto con capacitación a patrullas forestales comunitarias indígenas",
+      "outcome": "En evaluación aleatorizada sobre 39 de 76 comunidades, el sistema redujo significativamente la pérdida de cobertura arbórea",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 137",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0
+      ]
+    },
+    {
+      "id": "NF-07",
+      "title": "Cisternas familiares para cosechar agua de lluvia",
+      "scope": "Nordeste de Brasil (comunidades rurales semiáridas)",
+      "country": "Brasil",
+      "problem": "Sequía extrema y vulnerabilidad hídrica rural",
+      "action": "Construcción de cisternas familiares de captación de agua de lluvia evaluada en asignación aleatoria",
+      "outcome": "Menor vulnerabilidad a sequía y menor dependencia clientelista (-17% solicitudes de bienes privados; -38% en vínculos clientelistas)",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 140 (Recuadro 4.8)",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        2
+      ]
+    },
+    {
+      "id": "NF-08",
+      "title": "Seguros climáticos para agricultores y arrecifes",
+      "scope": "Nicaragua (432 agricultores asegurados) y Quintana Roo (México)",
+      "country": "Nicaragua; México",
+      "problem": "Huracanes, lluvias extremas y daño a arrecifes costeros",
+      "action": "Microseguro climático híbrido CCRIF + PMA para agricultores (Nicaragua) y seguro paramétrico para arrecifes del MAR Fund (Quintana Roo)",
+      "outcome": "Pagos rápidos tras huracanes Iota (2021) y Julia (2022) en Nicaragua, y financiamiento inmediato para resiembra de coral tras tormenta de 2020 en México",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "p. 88 (Recuadro 3.3)",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "NF-09",
+      "title": "Apoyo productivo a hogares rurales ante choques climáticos",
+      "scope": "Hogares rurales vulnerables en Paraguay (Tekoporã+Tenonderã) y Perú (Juntos+Haku Wiñay / Noa Jayatai)",
+      "country": "Paraguay; Perú",
+      "problem": "Choques climáticos sobre ingresos agrícolas rurales",
+      "action": "Programas de graduación productiva que combinan transferencias monetarias con activos, capacitación técnica y diversificación",
+      "outcome": "Fortalecen la capacidad de amortiguamiento y recuperación productiva frente a eventos climáticos adversos",
+      "source": "BM_Adapting_to_Adversity_Climate_Risks_LAC_2026.pdf",
+      "page": "pp. 98-99 (Recuadro 3.5)",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "NF-10",
+      "title": "Humedales, jardines de lluvia y espacios verdes",
+      "scope": "Bogotá (Parque Bicentenario; Humedal Usaquén; Río Bogotá)",
+      "country": "Colombia",
+      "problem": "Inundaciones del río Bogotá, escorrentía pluvial e islas de calor urbanas",
+      "action": "Puente/techo verde con especies nativas (4,600 m²), jardín de lluvia con agua reciclada (8,500 m²) y rehabilitación de ~175 ha de humedales y meandros",
+      "outcome": "Retención de crecidas fluviales, filtración de agua lluvia urbana y enfriamiento local mediante infraestructura verde multifuncional",
+      "source": "BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf",
+      "page": "pp. 95, 108, 179, 193",
+      "license": "CC BY 3.0 IGO (OKR) / Uso no comercial con atribución (PDF p. 2)",
+      "localityIds": [
+        "co-3688689"
+      ],
+      "clusters": [
+        4
+      ]
+    },
+    {
+      "id": "NF-11",
+      "title": "Corredores verdes, espacios barriales y chinampas",
+      "scope": "Ciudad de México (Azcapotzalco; Ferrocarril Cuernavaca; Xochimilco)",
+      "country": "México",
+      "problem": "Escorrentía urbana, calor extremo y presión hídrica periurbana",
+      "action": "Corredor forestal lineal (4.5 km), recuperación barrial de espacio público (San Pablo Xalpa) y granjas flotantes / chinampas con irrigación pasiva por canales",
+      "outcome": "Infiltración pluvial, reducción térmica urbana y preservación de agricultura resiliente conectada al sistema lacustre",
+      "source": "BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf",
+      "page": "pp. 109, 123, 136",
+      "license": "CC BY 3.0 IGO (OKR) / Uso no comercial con atribución (PDF p. 2)",
+      "localityIds": [
+        "mx-3530597",
+        "mx-3532497",
+        "mx-3514450"
+      ],
+      "clusters": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "NF-12",
+      "title": "Huertos comunitarios con agua tratada",
+      "scope": "Lima (Chacrita Productiva)",
+      "country": "Perú",
+      "problem": "Escasez hídrica urbana e inseguridad alimentaria periurbana",
+      "action": "Agricultura urbana comunitaria en espacios reducidos utilizando agua residual tratada para riego controlado",
+      "outcome": "Producción local de alimentos sin competir por agua potable municipal",
+      "source": "BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf",
+      "page": "p. 137",
+      "license": "CC BY 3.0 IGO (OKR) / Uso no comercial con atribución (PDF p. 2)",
+      "localityIds": [
+        "pe-3936456"
+      ],
+      "clusters": [
+        2
+      ]
+    },
+    {
+      "id": "NF-13",
+      "title": "Jardín de lluvia y bosque de bolsillo",
+      "scope": "São Paulo (Plaza das Araucárias)",
+      "country": "Brasil",
+      "problem": "Inundaciones repentinas urbanas por impermeabilización del suelo",
+      "action": "Jardín de lluvia y bosque de bolsillo (900 m²) construido con participación comunitaria",
+      "outcome": "Captura e infiltración de escorrentía pluvial en calle local reduciendo anegamientos",
+      "source": "BM_Catalogue_Nature_Based_Solutions_Urban_Resilience.pdf",
+      "page": "p. 151",
+      "license": "CC BY 3.0 IGO (OKR) / Uso no comercial con atribución (PDF p. 2)",
+      "localityIds": [
+        "br-3448439"
+      ],
+      "clusters": [
+        1
+      ]
+    },
+    {
+      "id": "NF-14",
+      "title": "Reúso de agua y sistemas silvopastoriles",
+      "scope": "Valle de México y zonas ganaderas de Colombia",
+      "country": "México; Colombia",
+      "problem": "Estrés hídrico agrícola, sequía estacional y degradación de suelos",
+      "action": "Reúso agrícola seguro de aguas residuales municipales (Valle de México) y sistemas silvopastoriles (Colombia)",
+      "outcome": "Aumento documentado de +25% en productividad lechera y menores costos de insumos en sistemas silvopastoriles",
+      "source": "BM_Hoja_de_Ruta_Accion_Climatica_LAC_2021_2025.pdf",
+      "page": "p. 10",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        2
+      ]
+    },
+    {
+      "id": "NF-15",
+      "title": "Manglares para proteger comunidades costeras",
+      "scope": "Cuba, Rep. Dominicana, Haití, Jamaica, Bahamas y Caribe insular",
+      "country": "Caribe (29 países y territorios)",
+      "problem": "Huracanes y marejadas ciclónicas sobre economía local costera",
+      "action": "Conservación y restauración de cinturones anchos de manglar (>= 0.25 km; óptimo > 1.26 km / prom. 2.3 km)",
+      "outcome": "Mientras áreas expuestas sin manglar pierden ~16.1% de actividad económica local tras huracanes, franjas anchas de manglar reducen el impacto a 1–6.5%",
+      "source": "BM_Manglares_Proteccion_Costera_Huracanes_Caribe.pdf",
+      "page": "pp. 3, 20",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0
+      ]
+    },
+    {
+      "id": "NF-16",
+      "title": "Defensas costeras con manglares y diques",
+      "scope": "Zonas costeras bajas expuestas de LAC y Caribe",
+      "country": "México; Jamaica; Nicaragua; Honduras; Cuba; Belice; Rep. Dominicana; Colombia",
+      "problem": "Marejadas ciclónicas e incremento del nivel del mar",
+      "action": "Franjas costeras de manglar, defensa híbrida manglar + dique/terraplén y rehabilitación de estanques camaroneros abandonados",
+      "outcome": "Atenuación documentada de marejadas costeras (ej. México 50%, Jamaica 46.1%, Nicaragua 44.9%, Honduras 34.8%, Cuba 22%, Rep. Dominicana 19.4%)",
+      "source": "BM_Manglares_Proteccion_Marejadas_Clima_Cambiante.pdf",
+      "page": "pp. 12, 26-29, 41-42",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0
+      ]
+    },
+    {
+      "id": "NF-17",
+      "title": "Viveros comunitarios de manglar en Isla de Chira",
+      "scope": "Isla de Chira (Golfo de Nicoya - comunidad pesquera de Montero)",
+      "country": "Costa Rica",
+      "problem": "Erosión costera, tormentas, degradación de pesquerías y pérdida de manglar",
+      "action": "2 viveros comunitarios de manglar liderados por mujeres de la comunidad pesquera (con Conservación Internacional) + ecoturismo marino",
+      "outcome": "Más de 8,000 plántulas replantadas con >90% de supervivencia, carbono azul de 413–1,335 MgC/ha y nuevos microemprendimientos de ecoturismo; además referencia de reducción de oleaje de 31% en manglares ($0.1/m² mediana)",
+      "source": "BM_Soluciones_Basadas_Naturaleza_Resiliencia_Caribe.pdf",
+      "page": "pp. 17-19, 31",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0
+      ]
+    },
+    {
+      "id": "NF-18",
+      "title": "Alertas comunitarias para crecidas y huracanes",
+      "scope": "Comunidades costeras y cuencas (ej. Río Grande Valley en Jamaica)",
+      "country": "Rep. Dominicana; Haití; Jamaica",
+      "problem": "Inundaciones repentinas y huracanes en el Caribe",
+      "action": "Sistemas comunitarios de alerta temprana (Cruz Roja Dominicana, alertas por SMS Lapli en Haití y alerta fluvial en Río Grande Valley, Jamaica)",
+      "outcome": "Mejora tiempos de evacuación y respuesta comunitaria anticipada antes de crecidas y tormentas",
+      "source": "BM_Soluciones_Basadas_Naturaleza_Resiliencia_Caribe.pdf",
+      "page": "pp. 62-64",
+      "license": "CC BY 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "NF-19",
+      "title": "Gestión del agua y cultivos tolerantes a la sequía",
+      "scope": "Corredor Seco de Guatemala (Chiquimula, El Progreso, Jalapa, Jutiapa, Totonicapán, Zacapa) y Sur de Haití",
+      "country": "Guatemala; Haití",
+      "problem": "Sequía agrícola mayo–julio 2024 vinculada a El Niño",
+      "action": "Sistemas comunitarios de gestión hídrica, agroforestería, mejora de riego, semillas tolerantes a sequía y bioinsumos locales",
+      "outcome": "Paquete de recuperación productiva y resiliencia hídrica adaptado a pequeños productores tras pérdida de cultivos",
+      "source": "FAO_Guatemala_Haiti_Impacto_Sequia_2024.pdf",
+      "page": "p. 3",
+      "license": "CC BY 4.0",
+      "localityIds": [],
+      "clusters": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": "NF-20",
+      "title": "Reservorios y cultivos tolerantes en el Corredor Seco",
+      "scope": "Municipios afectados por sequía agrícola (2014) en el Corredor Seco",
+      "country": "Nicaragua",
+      "problem": "Sequía agrícola en granos básicos (maíz y frijol)",
+      "action": "Construcción de pequeños reservorios para cosecha de agua, cobertura vegetal del suelo, siembra escalonada y sustitución de maíz por maicillo/sorgo",
+      "outcome": "Protege rendimientos mínimos y humedad del suelo durante canículas prolongadas usando cultivos tolerantes y almacenamiento predial",
+      "source": "FAO_Guia_Alerta_Accion_Temprana_Sequia_Agricola.pdf",
+      "page": "p. 75",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        3
+      ]
+    },
+    {
+      "id": "NF-21",
+      "title": "Alerta temprana de sequía en el altiplano de Puno",
+      "scope": "Altiplano de Puno",
+      "country": "Perú",
+      "problem": "Sequía estacional con pérdida crítica de forraje ganadero",
+      "action": "Monitoreo satelital de estrés agrícola ASIS-País para pronosticar sequía en avena forrajera con 2.5 meses de anticipación junto con protocolos de acción temprana (AAT-SA)",
+      "outcome": "Permite activar reservorios, mini-riego, manejo ganadero y preparación de reservas forrajeras antes del pico de déficit hídrico",
+      "source": "FAO_Guia_Alerta_Accion_Temprana_Sequia_Agricola.pdf",
+      "page": "pp. 75-77",
+      "license": "CC BY-NC-SA 3.0 IGO",
+      "localityIds": [],
+      "clusters": [
+        4
+      ]
+    }
+  ]
+}
