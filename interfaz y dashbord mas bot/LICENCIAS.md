@@ -34,7 +34,7 @@ El Equipo Ciclón de Datos ofrece bajo **CC0 1.0 Universal** las diez imágenes 
 
 | Archivo | Uso |
 | --- | --- |
-| `assets/hero.png` | Paisaje de portada, registrado como ilustración generada para AmbientIA. |
+| `assets/hero.png` y `assets/hero-57e385053c4a.webp` | El mismo paisaje generado para AmbientIA en PNG y WebP sin pérdida. Ambas versiones se ofrecen bajo CC0. |
 | `assets/molinerito.png`, `assets/molinerito-reposo.png` | Dos estados de Molinerito en la interfaz. |
 
 ### Ilustraciones temáticas generadas con IA

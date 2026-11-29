@@ -31,6 +31,8 @@ En **Aportes de la comunidad**, el botón **Contactar al equipo** abre el formul
 
 Desde esta carpeta, `node preparar-pages.cjs` genera `pages-assets/`. La carpeta de salida se reconstruye a partir de archivos enumerados y está ignorada por Git. `functions/api/guia.js` contiene la función de Molinerito y `_routes.json` dirige a la función únicamente `/api/guia`.
 
+La página precarga el catálogo y la portada WebP sin pérdida. `_headers` reserva la caché de un año para la URL de esa imagen, cuyo nombre contiene su huella SHA-256. Al cambiarla, usa una huella nueva, actualiza la URL en el HTML, el CSS, `_headers` y el listado de compilación, y vuelve a generar `pages-assets/` desde una salida limpia. [Caché de Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/#caching-and-performance)
+
 | Ajuste de Cloudflare Pages con GitHub | Valor |
 | --- | --- |
 | Repositorio del equipo | `lazaropamela/Ciclon-de-datos` |

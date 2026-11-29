@@ -27,6 +27,12 @@
   background: var(--canvas);
 }
 
+@supports (background-image: image-set(url("assets/hero.png") type("image/png"))) {
+  :root {
+    --hero-image: image-set(url("assets/hero-57e385053c4a.webp") type("image/webp"), url("assets/hero.png") type("image/png"));
+  }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-block-start: calc(var(--nav-height) + .45rem); }
