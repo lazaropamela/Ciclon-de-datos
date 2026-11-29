@@ -30,7 +30,7 @@ El proyecto [ambientia-coafina](https://ambientia-coafina.pages.dev/) usa carga 
 
 La cuenta de Cloudflare está sujeta a sus condiciones de servicio y a la cuota de Workers AI. El navegador usa `/api/guia` para interpretar ciertas preguntas. Los indicadores, los puntajes y la búsqueda de coincidencias se calculan con el catálogo del proyecto. [Cuotas de Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
-Molinerito consulta el mismo catálogo que el explorador. Las preguntas sobre clima se responden con los indicadores históricos de la subcuenca. Los casos propios incluyen el lugar, la medida, el resultado reportado y el enlace al informe. Si la localidad carece de un caso propio, Molinerito puede citar una experiencia del clúster y su similitud calculada. Cuando se necesita interpretar una pregunta en Cloudflare, Gemma selecciona el tipo de consulta y la aplicación verifica los datos que presenta.
+Molinerito consulta el mismo catálogo que el explorador. En Cloudflare, Gemma 4 interpreta las preguntas del chat y redacta las respuestas sobre temas generales. Para AmbientIA, la aplicación verifica la localidad y consulta los indicadores históricos, los puntajes y los casos. Las fichas incluyen el lugar, la medida, el resultado reportado y el enlace al informe. Cuando falta un caso propio, la guía puede citar una experiencia del clúster y su similitud calculada.
 
 Prueba con «¿Qué solución se aplicó en Lima, Perú?», «¿Cuál es la precipitación anual de Lima, Perú?» o «¿Qué solución se hizo en San Vicente de Cañete?».
 
