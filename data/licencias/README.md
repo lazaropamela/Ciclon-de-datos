@@ -1,9 +1,9 @@
 # Paquete de Licencias y Respaldos Oficiales (`GeoNames` + `BasinATLAS v1.0`)
 
-Esta carpeta concentra los respaldos documentales y avisos legales de las **dos fuentes de datos activas** que alimentan el modelo estadístico (`model/`) y la interfaz web (`web/`) de **AmbientIA (Reto 05 · CoAfina 2026)**: **GeoNames (`cities500` + ancla `3832594`)** y **BasinATLAS v1.0 (`HydroATLAS`)**.
+Esta carpeta reúne los respaldos de **GeoNames (`cities500` + ancla `3832594`)** y **BasinATLAS v1.0 (`HydroATLAS`)**, las bases de localidades y subcuencas que utiliza AmbientIA en el modelo y en el explorador.
 
 > **Separación clave entre código y datos:**
-> - El **código propio** de este repositorio se distribuye bajo **[MIT License](../LICENSE)**.
+> - El **código propio** de este repositorio se distribuye bajo **[MIT License](../../LICENSE)**.
 > - Los **datos de terceros y bases derivadas** conservan sus licencias originales (**CC BY 4.0** y **ODbL 1.0**). La presencia de columnas bajo **ODbL 1.0** aplica a las bases de datos derivadas que las incorporan y **no** obliga a relicenciar el código fuente bajo ODbL.
 
 ## Archivos incluidos en esta carpeta
@@ -20,6 +20,6 @@ Esta carpeta concentra los respaldos documentales y avisos legales de las **dos 
 
 ## Documento maestro de trazabilidad
 
-Para consultar el **inventario exacto columna por columna** usado en `model/` y `web/`, las **transformaciones aplicadas**, el **cumplimiento explícito de ODbL 1.0**, las **fuentes complementarias del repositorio** (`Noticias/`, `data/externos/` con **CHELSA v2.1** y **GHSL R2023A**, y `evidence/`) y las **huellas SHA-256**, abrir **[`../ATRIBUCIONES_Y_LICENCIAS.md`](../ATRIBUCIONES_Y_LICENCIAS.md)**.
+El documento maestro detalla las columnas utilizadas, las transformaciones, las bases derivadas bajo ODbL 1.0, las fuentes complementarias y las huellas SHA-256. Su primera sección reúne también las licencias del explorador, Molinerito, las ilustraciones y los informes. [Atribuciones y licencias de AmbientIA](../../ATRIBUCIONES_Y_LICENCIAS.md)
 
-*(Nota: el kit original de la retadora con sus propios avisos y verificador `verificar_copias.py` se conserva intacto sin modificaciones en [`../data/kit_ambientia/`](../data/kit_ambientia/).)*
+El kit original de la retadora conserva sus propios avisos y el verificador `verificar_copias.py`. [Kit de AmbientIA](../kit_ambientia/)
