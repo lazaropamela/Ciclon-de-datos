@@ -73,7 +73,6 @@ El equipo puede publicar un aporte revisado en `assets/aportes-comunitarios.json
 | Cloudflare Pages y Workers AI | [Términos de Cloudflare](https://www.cloudflare.com/terms/) | Servicios administrados. Sus condiciones y cuotas se aplican al alojamiento y a la inferencia. |
 | OpenAI Codex | [Términos de OpenAI](https://openai.com/policies/terms-of-use/) | Servicio de asistencia al desarrollo. El [cliente Codex CLI](https://github.com/openai/codex/blob/main/LICENSE) tiene licencia Apache 2.0. |
 | Informes de las soluciones | CC BY 3.0 IGO, CC BY 4.0 y CC BY-NC-SA 3.0 IGO, según la fuente | Las dos licencias BY son abiertas. La licencia BY-NC-SA y un aviso del Banco Mundial restringen el uso comercial. |
-| Ilustraciones del paisaje y Molinerito | Sin licencia abierta específica documentada | Recursos incluidos en la interfaz para revisión del equipo. |
-| Siete ilustraciones temáticas de soluciones y aportes (`assets/soluciones/*.jpg`) | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) | Generadas con IA para AmbientIA y disponibles para reutilización libre. |
+| Diez ilustraciones de la web | [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/deed.es) | Incluye las siete imágenes temáticas generadas con IA, el paisaje de portada y las dos imágenes de Molinerito. [Archivos y condiciones](LICENCIAS.md#ilustraciones-de-ambientia) |
 
 El inventario completo por archivo, los avisos de los informes y las licencias de las herramientas están en [LICENCIAS.md](LICENCIAS.md). La trazabilidad de las columnas de datos figura en [ATRIBUCIONES_Y_LICENCIAS.md](../ATRIBUCIONES_Y_LICENCIAS.md).
